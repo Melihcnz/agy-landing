@@ -23,39 +23,39 @@ const trustItems = [
 ] as const;
 ---
 
-<section aria-label="Öne çıkan özellikler" class="border-y border-white/[0.08] bg-[#0c0d0f]">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-9 sm:py-10">
+<section aria-label="Öne çıkan özellikler" class="section-band">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
       {
         trustItems.map((item) => (
           <div class="flex items-start gap-3.5">
-            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#15171a] text-zinc-300">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass-strong)] text-[var(--text-primary)]">
               {item.icon === 'shield' && (
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6.5v5.5c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V6.5L12 3Z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4" />
                 </svg>
               )}
               {item.icon === 'archive' && (
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M5 7v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7M9.5 11.5h5M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2H3V5Z" />
                 </svg>
               )}
               {item.icon === 'layers' && (
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
                 </svg>
               )}
               {item.icon === 'mail' && (
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2.5" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6" />
                 </svg>
               )}
             </div>
             <div>
-              <h2 class="text-sm font-semibold text-zinc-100">{item.title}</h2>
-              <p class="mt-1 text-xs leading-relaxed text-zinc-400">{item.description}</p>
+              <h2 class="text-sm font-semibold text-[var(--text-primary)]">{item.title}</h2>
+              <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{item.description}</p>
             </div>
           </div>
         ))

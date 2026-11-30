@@ -4,19 +4,22 @@ import { SITE } from '../config/site';
 
 <section class="py-24 sm:py-28">
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-    <div class="specular-top rounded-2xl border border-white/[0.10] bg-[#111315] px-6 py-14 sm:px-12 sm:py-16 text-center">
-      <div class="mx-auto max-w-xl">
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-white">
+    <div class="glass-panel relative overflow-hidden rounded-[32px] px-6 py-14 sm:px-12 sm:py-16 text-center">
+      <div class="pointer-events-none absolute -top-16 -right-12 h-60 w-60 rounded-full aura-orb-mint opacity-75" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-16 -left-12 h-56 w-56 rounded-full aura-orb-sand opacity-75" aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto max-w-xl">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
           Apartman ve site yönetiminizi düzenli hale getirin.
         </h2>
-        <p class="mt-4 text-base text-zinc-400 leading-relaxed">
+        <p class="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
           Aidat tahsilatı, A5 PDF makbuz, KVKK pano icmali ve belge arşivini 14 gün boyunca ücretsiz deneyin.
         </p>
 
-        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <a
             href={SITE.registerUrl}
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-[#05110a] hover:bg-emerald-400 transition-colors"
+            class="btn-primary inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
           >
             <span>14 Gün Ücretsiz Dene</span>
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -29,13 +32,13 @@ import { SITE } from '../config/site';
           </a>
           <a
             href={SITE.loginUrl}
-            class="inline-flex items-center justify-center rounded-lg border border-white/[0.12] bg-[#181b1f] px-6 py-3 text-sm font-medium text-zinc-200 hover:border-white/[0.22] hover:text-white transition-colors"
+            class="btn-soft inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-medium"
           >
             Giriş Yap
           </a>
         </div>
 
-        <p class="mt-4 text-xs text-zinc-500">
+        <p class="mt-5 text-xs text-[var(--text-muted)]">
           Kredi kartı gerekmez · 1 dakikada kurulum
         </p>
       </div>

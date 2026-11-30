@@ -6,21 +6,122 @@
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* ============================================================================
+   AÇIK TEMA (Varsayılan — Sıcak Kırık Beyaz, Adaçayı & Sıcak Kum Buzlu Cam)
+   ============================================================================ */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #f4f6f1;
+  --bg-section: #ebf0e8;
+  --bg-nav: rgba(244, 246, 241, 0.78);
+  --bg-glass: rgba(226, 237, 229, 0.56);
+  --bg-glass-strong: rgba(255, 255, 255, 0.78);
+  --bg-glass-inner: rgba(255, 255, 255, 0.62);
+  --bg-track: rgba(255, 255, 255, 0.54);
+  --bg-active-pill: #ffffff;
+  --text-active-pill: #1c3b34;
+
+  --border-hairline: rgba(28, 59, 52, 0.09);
+  --border-glass: rgba(255, 255, 255, 0.84);
+  --border-glass-outer: rgba(28, 59, 52, 0.10);
+  --border-glass-hover: rgba(28, 59, 52, 0.20);
+
+  --text-primary: #1c3b34;
+  --text-secondary: #4a6860;
+  --text-muted: #6f8880;
+
+  --cta-bg: #1e3f37;
+  --cta-hover: #142d27;
+  --cta-text: #f5f8f4;
+
+  --soft-pill-bg: #e7f0e2;
+  --soft-pill-hover: #dce9d6;
+  --soft-pill-text: #1c3b34;
+
+  --warm-pill-bg: #f6e9be;
+  --warm-pill-text: #1c3b34;
+
+  --accent-positive: #2d8f78;
+  --accent-positive-soft: rgba(45, 143, 120, 0.14);
+  --dot-inactive: rgba(28, 59, 52, 0.18);
+  --dot-active: #1c3b34;
+  --dot-active-glow: rgba(45, 143, 120, 0.35);
+
+  --orb-mint: rgba(115, 193, 170, 0.52);
+  --orb-sand: rgba(233, 204, 159, 0.56);
+  --orb-hero-a: rgba(140, 206, 186, 0.30);
+  --orb-hero-b: rgba(236, 212, 174, 0.32);
+
+  --shadow-glass: 0 24px 60px -24px rgba(55, 108, 92, 0.20), 0 4px 16px -6px rgba(28, 59, 52, 0.06);
+  --shadow-card: 0 14px 36px -22px rgba(45, 92, 78, 0.16), 0 2px 8px -4px rgba(28, 59, 52, 0.05);
+  --shadow-pill: 0 4px 14px -4px rgba(28, 59, 52, 0.12);
+}
+
+/* ============================================================================
+   KOYU TEMA (Derin Petrol-Teal, Buzlu Cam & Yumuşak Nane Aura)
+   ============================================================================ */
+[data-theme="dark"] {
+  --bg-canvas: #122733;
+  --bg-section: #0e202b;
+  --bg-nav: rgba(18, 39, 51, 0.78);
+  --bg-glass: rgba(255, 255, 255, 0.055);
+  --bg-glass-strong: rgba(255, 255, 255, 0.095);
+  --bg-glass-inner: rgba(13, 30, 41, 0.48);
+  --bg-track: rgba(255, 255, 255, 0.08);
+  --bg-active-pill: #a6dec8;
+  --text-active-pill: #0f2a26;
+
+  --border-hairline: rgba(255, 255, 255, 0.10);
+  --border-glass: rgba(255, 255, 255, 0.22);
+  --border-glass-outer: rgba(255, 255, 255, 0.14);
+  --border-glass-hover: rgba(166, 222, 200, 0.36);
+
+  --text-primary: #eef6f4;
+  --text-secondary: #a8c4c3;
+  --text-muted: #7b9ca0;
+
+  --cta-bg: #a6dec8;
+  --cta-hover: #bce9d7;
+  --cta-text: #0f2a26;
+
+  --soft-pill-bg: rgba(255, 255, 255, 0.09);
+  --soft-pill-hover: rgba(255, 255, 255, 0.14);
+  --soft-pill-text: #eaf4f1;
+
+  --warm-pill-bg: rgba(166, 222, 200, 0.18);
+  --warm-pill-text: #e6f6f0;
+
+  --accent-positive: #74d9bc;
+  --accent-positive-soft: rgba(116, 217, 188, 0.16);
+  --dot-inactive: rgba(255, 255, 255, 0.28);
+  --dot-active: #ffffff;
+  --dot-active-glow: rgba(255, 255, 255, 0.72);
+
+  --orb-mint: rgba(63, 192, 162, 0.46);
+  --orb-sand: rgba(38, 69, 98, 0.62);
+  --orb-hero-a: rgba(60, 185, 158, 0.22);
+  --orb-hero-b: rgba(41, 79, 112, 0.28);
+
+  --shadow-glass: 0 32px 72px -24px rgba(5, 15, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 20px 48px -24px rgba(5, 15, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-pill: 0 6px 18px -6px rgba(5, 16, 22, 0.45);
+}
+
 @layer base {
   html {
-    background-color: #090a0b;
-    color: #f4f4f5;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #090a0b;
-    color: #f4f4f5;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     overflow-x: hidden;
+    transition: background-color 240ms ease, color 240ms ease;
   }
 
   h1,
@@ -36,58 +137,165 @@
   }
 
   ::selection {
-    background-color: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
+    background-color: var(--accent-positive-soft);
+    color: var(--text-primary);
   }
 }
 
-/* Belirsiz nötr üst ışık — yeşil sis yok */
-.bg-subtle-top {
-  background-image: radial-gradient(
-    ellipse 60% 38% at 50% -10%,
-    rgba(255, 255, 255, 0.045),
-    transparent 70%
-  );
-}
-
-.surface-card {
-  background-color: #111315;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.surface-card-hover {
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-
-.surface-card-hover:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background-color: #14171a;
-}
-
-/* Çok belirsiz nötr üst ışık çizgisi */
-.specular-top {
+/* ============================================================================
+   BUZLU CAM YÜZEYLER & ORGANİK PASTEL AURA
+   ============================================================================ */
+.glass-panel {
   position: relative;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
 }
 
-.specular-top::before {
-  content: "";
-  position: absolute;
-  inset-inline: 12%;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.12) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
+.glass-card {
+  position: relative;
+  background-color: var(--bg-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-glass-outer);
+  box-shadow: var(--shadow-card);
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.glass-card-hover:hover {
+  border-color: var(--border-glass-hover);
+  transform: translateY(-1px);
+}
+
+.glass-card-featured {
+  position: relative;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-inner {
+  background-color: var(--bg-glass-inner);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Yumuşak organik aura küreleri (camın arkasından süzülen pastel ışık) */
+.aura-orb-mint {
+  background: radial-gradient(circle, var(--orb-mint) 0%, transparent 70%);
+  filter: blur(42px);
+}
+
+.aura-orb-sand {
+  background: radial-gradient(circle, var(--orb-sand) 0%, transparent 70%);
+  filter: blur(46px);
+}
+
+.hero-atmosphere {
+  background-image:
+    radial-gradient(ellipse 52% 48% at 78% 36%, var(--orb-hero-a), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 22% 18%, var(--orb-hero-b), transparent 74%);
+}
+
+/* Kapsül butonlar */
+.btn-primary {
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  box-shadow: var(--shadow-pill);
+  transition: background-color 180ms ease, transform 160ms ease, opacity 160ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--cta-hover);
+}
+
+.btn-soft {
+  background-color: var(--soft-pill-bg);
+  color: var(--soft-pill-text);
+  border: 1px solid var(--border-hairline);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.btn-soft:hover {
+  background-color: var(--soft-pill-hover);
+  border-color: var(--border-glass-hover);
+}
+
+/* Kapsül segment (Week | Month & Aylık | Yıllık & Mockup sekmeleri) */
+.capsule-track {
+  background-color: var(--bg-track);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.capsule-active {
+  background-color: var(--bg-active-pill);
+  color: var(--text-active-pill);
+  box-shadow: var(--shadow-pill);
+  font-weight: 600;
+}
+
+.capsule-inactive {
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.capsule-inactive:hover {
+  color: var(--text-primary);
+}
+
+/* Güneş / Ay tema butonu ikon görünürlüğü */
+.theme-icon-sun {
+  display: none;
+}
+
+.theme-icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+/* Ritim / Tahsilat nokta göstergesi (1. görsel esinlenmesi) */
+.rhythm-dot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 9999px;
+  background-color: var(--dot-inactive);
+}
+
+.rhythm-dot-filled {
+  background-color: var(--accent-positive);
+  opacity: 0.85;
+}
+
+.rhythm-dot-active {
+  width: 0.62rem;
+  height: 0.62rem;
+  background-color: var(--dot-active);
+  box-shadow: 0 0 12px 2px var(--dot-active-glow);
+}
+
+.section-band {
+  background-color: var(--bg-section);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .section-divider {
   height: 1px;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--border-hairline);
 }
 
 /* Native <details> marker cleanup */
@@ -120,13 +328,13 @@ details > summary::-webkit-details-marker {
 }
 
 .pricing-swap {
-  animation: pricingFadeSwap 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: pricingFadeSwap 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes panelFadeIn {
   from {
     opacity: 0;
-    transform: translateY(2px);
+    transform: translateY(3px);
   }
   to {
     opacity: 1;
@@ -135,12 +343,17 @@ details > summary::-webkit-details-marker {
 }
 
 .mockup-panel-enter {
-  animation: panelFadeIn 160ms ease-out;
+  animation: panelFadeIn 180ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body,
+  .glass-card,
+  .btn-primary,
+  .btn-soft,
   .pricing-swap,
   .mockup-panel-enter {
+    transition: none;
     animation: none;
   }
 }

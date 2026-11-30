@@ -12,25 +12,25 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
 
 <section id="fiyatlandirma" class="py-24 sm:py-28 scroll-mt-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <!-- Başlık & Aylık/Yıllık Geçiş Anahtarı -->
+    <!-- Başlık & Kapsül Aylık/Yıllık Geçiş Anahtarı -->
     <div class="mx-auto max-w-2xl text-center">
-      <p class="text-xs font-medium uppercase tracking-wider text-zinc-500">
+      <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
         Fiyatlandırma
       </p>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-white">
+      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
         Bina sayınıza göre şeffaf paketler.
       </h2>
-      <p class="mt-4 text-base text-zinc-400">
-        Tüm paketler <span class="mono-num text-zinc-200" data-trial-days>{trialDays}</span> günlük ücretsiz deneme içerir.
+      <p class="mt-4 text-base text-[var(--text-secondary)]">
+        Tüm paketler <span class="mono-num text-[var(--text-primary)] font-medium" data-trial-days>{trialDays}</span> günlük ücretsiz deneme içerir.
       </p>
 
-      <!-- Aylık / Yıllık (2 Ay Ücretsiz) Anahtarı — Varsayılan: Yıllık -->
-      <div class="mt-8 inline-flex items-center rounded-xl border border-white/[0.09] bg-[#111315] p-1" role="group" aria-label="Faturalandırma dönemi">
+      <!-- Kapsül Aylık / Yıllık (2 Ay Ücretsiz) Anahtarı — Varsayılan: Yıllık -->
+      <div class="capsule-track mt-8 inline-flex items-center rounded-full p-1.5" role="group" aria-label="Faturalandırma dönemi">
         <button
           type="button"
           data-cycle-btn="MONTHLY"
           aria-pressed="false"
-          class="rounded-lg px-4 py-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors cursor-pointer"
+          class="capsule-inactive rounded-full px-5 py-2 text-sm transition-all cursor-pointer"
         >
           Aylık
         </button>
@@ -38,18 +38,16 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
           type="button"
           data-cycle-btn="YEARLY"
           aria-pressed="true"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-[#05110a] transition-colors cursor-pointer"
+          class="capsule-active inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm transition-all cursor-pointer"
         >
           <span>Yıllık</span>
-          <span data-yearly-note class="text-xs font-medium text-[#05110a]/75">
-            (2 Ay Ücretsiz)
-          </span>
+          <span class="text-xs opacity-75 font-medium">(2 Ay Ücretsiz)</span>
         </button>
       </div>
     </div>
 
     <!-- 4 Paket Kartı (Canlı API ile birebir uyumlu fallback SSR, açılışta canlı senkron) -->
-    <div id="pricing-grid" class="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+    <div id="pricing-grid" class="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch">
       {
         plans.map((plan) => {
           const metrics = getPlanDisplayMetrics(plan, initialCycle);
@@ -58,84 +56,91 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
             <article
               data-plan-code={plan.code}
               class:list={[
-                'specular-top relative flex flex-col rounded-xl p-6 sm:p-7',
+                'relative flex flex-col rounded-[26px] p-6 sm:p-7',
                 isRecommended
-                  ? 'border border-white/[0.18] bg-[#15171a]'
-                  : 'surface-card surface-card-hover',
+                  ? 'glass-card-featured overflow-hidden'
+                  : 'glass-card glass-card-hover',
               ]}
             >
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="text-base font-semibold text-white">{plan.name}</h3>
-                  {isRecommended && (
-                    <span class="rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-[#090a0b] shrink-0">
-                      Önerilen
+              {isRecommended && (
+                <>
+                  <div class="pointer-events-none absolute -top-12 -right-8 h-40 w-40 rounded-full aura-orb-mint opacity-70" aria-hidden="true"></div>
+                  <div class="pointer-events-none absolute -bottom-10 -left-8 h-36 w-36 rounded-full aura-orb-sand opacity-65" aria-hidden="true"></div>
+                </>
+              )}
+
+              <div class="relative z-10 flex flex-col flex-1">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-base font-semibold text-[var(--text-primary)]">{plan.name}</h3>
+                    {isRecommended && (
+                      <span class="rounded-full bg-[var(--warm-pill-bg)] px-3 py-0.5 text-[11px] font-semibold text-[var(--warm-pill-text)] shrink-0">
+                        Önerilen
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] min-h-[2.25rem]">
+                    {plan.tagline}
+                  </p>
+                  <div class="mt-4 inline-flex items-center glass-inner rounded-full px-3 py-1 mono-num text-[11px] font-medium text-[var(--text-secondary)]">
+                    {formatLimitLabel(plan.maxBuildings, plan.maxUnits)}
+                  </div>
+                </div>
+
+                <div class="mt-6 pb-6 border-b border-[var(--border-hairline)]">
+                  <div class="flex items-baseline gap-1 flex-wrap">
+                    <span class="mono-num text-lg font-normal text-[var(--text-secondary)]">{metrics.symbol}</span>
+                    <span class="mono-num text-3xl sm:text-4xl font-light tracking-tight text-[var(--text-primary)]">
+                      {metrics.primaryAmount}
                     </span>
-                  )}
+                    <span class="text-sm text-[var(--text-muted)]">{metrics.periodSuffix}</span>
+                    {metrics.strikethroughAmount && (
+                      <span class="ml-1.5 mono-num text-sm text-[var(--text-muted)] line-through opacity-75">
+                        {metrics.strikethroughAmount}
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-2 text-xs text-[var(--text-muted)] min-h-[2.25rem] leading-relaxed">
+                    {metrics.savingsBadge
+                      ? `${metrics.billingSubtext} · ${metrics.savingsBadge}`
+                      : metrics.billingSubtext}
+                  </p>
                 </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-zinc-400 min-h-[2.25rem]">
-                  {plan.tagline}
-                </p>
-                <div class="mt-4 inline-flex items-center rounded-md border border-white/[0.08] bg-[#0d0f11] px-2.5 py-1 mono-num text-[11px] font-medium text-zinc-300">
-                  {formatLimitLabel(plan.maxBuildings, plan.maxUnits)}
+
+                <ul class="mt-6 space-y-3 flex-1">
+                  {plan.features.map((feature) => (
+                    <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+                      <svg
+                        class:list={[
+                          'h-4 w-4 shrink-0 mt-0.5',
+                          isRecommended ? 'text-[var(--accent-positive)]' : 'text-[var(--text-muted)]',
+                        ]}
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-8">
+                  <a
+                    href={buildRegisterUrl(plan.code, initialCycle)}
+                    class:list={[
+                      'inline-flex w-full items-center justify-center rounded-full px-4 py-3 text-sm',
+                      isRecommended ? 'btn-primary font-semibold' : 'btn-soft font-medium',
+                    ]}
+                  >
+                    {trialDays} Gün Ücretsiz Başla
+                  </a>
                 </div>
-              </div>
-
-              <div class="mt-6 pb-6 border-b border-white/[0.08]">
-                <div class="flex items-baseline gap-1 flex-wrap">
-                  <span class="mono-num text-lg font-semibold text-zinc-400">{metrics.symbol}</span>
-                  <span class="mono-num text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                    {metrics.primaryAmount}
-                  </span>
-                  <span class="text-sm text-zinc-500">{metrics.periodSuffix}</span>
-                  {metrics.strikethroughAmount && (
-                    <span class="ml-1.5 mono-num text-sm text-zinc-600 line-through">
-                      {metrics.strikethroughAmount}
-                    </span>
-                  )}
-                </div>
-                <p class="mt-2 text-xs text-zinc-500 min-h-[2.25rem] leading-relaxed">
-                  {metrics.savingsBadge
-                    ? `${metrics.billingSubtext} · ${metrics.savingsBadge}`
-                    : metrics.billingSubtext}
-                </p>
-              </div>
-
-              <ul class="mt-6 space-y-3 flex-1">
-                {plan.features.map((feature) => (
-                  <li class="flex items-start gap-2.5 text-sm text-zinc-300">
-                    <svg
-                      class:list={[
-                        'h-4 w-4 shrink-0 mt-0.5',
-                        isRecommended ? 'text-emerald-500' : 'text-zinc-500',
-                      ]}
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
-                        clip-rule="evenodd"
-                      />
-                    </svg>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div class="mt-8">
-                <a
-                  href={buildRegisterUrl(plan.code, initialCycle)}
-                  class:list={[
-                    'inline-flex w-full items-center justify-center rounded-lg px-4 py-2.5 text-sm transition-colors',
-                    isRecommended
-                      ? 'bg-emerald-500 font-semibold text-[#05110a] hover:bg-emerald-400'
-                      : 'border border-white/[0.12] bg-[#181b1f] font-medium text-zinc-100 hover:border-white/[0.22] hover:bg-[#1f2328]',
-                  ]}
-                >
-                  {trialDays} Gün Ücretsiz Başla
-                </a>
               </div>
             </article>
           );
@@ -143,8 +148,8 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
       }
     </div>
 
-    <p class="mt-8 text-center text-xs text-zinc-500">
-      Tüm paketlerde <span class="mono-num text-zinc-300" data-trial-days>{trialDays}</span> gün ücretsiz deneme · Kredi kartı gerekmez · Taahhütsüz
+    <p class="mt-8 text-center text-xs text-[var(--text-muted)]">
+      Tüm paketlerde <span class="mono-num text-[var(--text-primary)]" data-trial-days>{trialDays}</span> gün ücretsiz deneme · Kredi kartı gerekmez · Taahhütsüz
     </p>
   </div>
 </section>

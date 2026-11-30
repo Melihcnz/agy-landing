@@ -46,8 +46,8 @@ function createCheckIcon(isRecommended: boolean): SVGSVGElement {
   svg.setAttribute(
     'class',
     isRecommended
-      ? 'h-4 w-4 shrink-0 text-emerald-500 mt-0.5'
-      : 'h-4 w-4 shrink-0 text-zinc-500 mt-0.5',
+      ? 'h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5'
+      : 'h-4 w-4 shrink-0 text-[var(--text-muted)] mt-0.5',
   );
   svg.setAttribute('viewBox', '0 0 20 20');
   svg.setAttribute('fill', 'currentColor');
@@ -76,8 +76,23 @@ function buildPlanCard(
   const card = document.createElement('article');
   card.setAttribute('data-plan-code', plan.code);
   card.className = isRecommended
-    ? 'specular-top relative flex flex-col rounded-xl border border-white/[0.18] bg-[#15171a] p-6 sm:p-7'
-    : 'specular-top relative flex flex-col rounded-xl surface-card surface-card-hover p-6 sm:p-7';
+    ? 'glass-card-featured relative overflow-hidden flex flex-col rounded-[26px] p-6 sm:p-7'
+    : 'glass-card glass-card-hover relative flex flex-col rounded-[26px] p-6 sm:p-7';
+
+  if (isRecommended) {
+    const orbMint = document.createElement('div');
+    orbMint.className = 'pointer-events-none absolute -top-12 -right-8 h-40 w-40 rounded-full aura-orb-mint opacity-70';
+    orbMint.setAttribute('aria-hidden', 'true');
+    card.appendChild(orbMint);
+
+    const orbSand = document.createElement('div');
+    orbSand.className = 'pointer-events-none absolute -bottom-10 -left-8 h-36 w-36 rounded-full aura-orb-sand opacity-65';
+    orbSand.setAttribute('aria-hidden', 'true');
+    card.appendChild(orbSand);
+  }
+
+  const content = document.createElement('div');
+  content.className = 'relative z-10 flex flex-col flex-1';
 
   // Header
   const header = document.createElement('div');
@@ -85,69 +100,70 @@ function buildPlanCard(
   titleRow.className = 'flex items-center justify-between gap-2';
 
   const title = document.createElement('h3');
-  title.className = 'text-base font-semibold text-white';
+  title.className = 'text-base font-semibold text-[var(--text-primary)]';
   title.textContent = plan.name;
   titleRow.appendChild(title);
 
   if (isRecommended) {
     const recTag = document.createElement('span');
-    recTag.className = 'rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-[#090a0b] shrink-0';
+    recTag.className =
+      'rounded-full bg-[var(--warm-pill-bg)] px-3 py-0.5 text-[11px] font-semibold text-[var(--warm-pill-text)] shrink-0';
     recTag.textContent = 'Önerilen';
     titleRow.appendChild(recTag);
   }
   header.appendChild(titleRow);
 
   const tagline = document.createElement('p');
-  tagline.className = 'mt-1.5 text-xs leading-relaxed text-zinc-400 min-h-[2.25rem]';
+  tagline.className = 'mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] min-h-[2.25rem]';
   tagline.textContent = plan.tagline;
   header.appendChild(tagline);
 
   const limits = document.createElement('div');
   limits.className =
-    'mt-4 inline-flex items-center rounded-md border border-white/[0.08] bg-[#0d0f11] px-2.5 py-1 mono-num text-[11px] font-medium text-zinc-300';
+    'mt-4 inline-flex items-center glass-inner rounded-full px-3 py-1 mono-num text-[11px] font-medium text-[var(--text-secondary)]';
   limits.textContent = formatLimitLabel(plan.maxBuildings, plan.maxUnits);
   header.appendChild(limits);
-  card.appendChild(header);
+  content.appendChild(header);
 
   // Price Block
   const priceWrap = document.createElement('div');
   priceWrap.className = animatePrice
-    ? 'mt-6 pb-6 border-b border-white/[0.08] pricing-swap'
-    : 'mt-6 pb-6 border-b border-white/[0.08]';
+    ? 'mt-6 pb-6 border-b border-[var(--border-hairline)] pricing-swap'
+    : 'mt-6 pb-6 border-b border-[var(--border-hairline)]';
 
   const priceRow = document.createElement('div');
   priceRow.className = 'flex items-baseline gap-1 flex-wrap';
 
   const currencySpan = document.createElement('span');
-  currencySpan.className = 'mono-num text-lg font-semibold text-zinc-400';
+  currencySpan.className = 'mono-num text-lg font-normal text-[var(--text-secondary)]';
   currencySpan.textContent = metrics.symbol;
   priceRow.appendChild(currencySpan);
 
   const amountSpan = document.createElement('span');
-  amountSpan.className = 'mono-num text-3xl sm:text-4xl font-bold tracking-tight text-white';
+  amountSpan.className = 'mono-num text-3xl sm:text-4xl font-light tracking-tight text-[var(--text-primary)]';
   amountSpan.textContent = metrics.primaryAmount;
   priceRow.appendChild(amountSpan);
 
   const suffixSpan = document.createElement('span');
-  suffixSpan.className = 'text-sm text-zinc-500';
+  suffixSpan.className = 'text-sm text-[var(--text-muted)]';
   suffixSpan.textContent = metrics.periodSuffix;
   priceRow.appendChild(suffixSpan);
 
   if (metrics.strikethroughAmount) {
     const strike = document.createElement('span');
-    strike.className = 'ml-1.5 mono-num text-sm text-zinc-600 line-through';
+    strike.className = 'ml-1.5 mono-num text-sm text-[var(--text-muted)] line-through opacity-75';
     strike.textContent = metrics.strikethroughAmount;
     priceRow.appendChild(strike);
   }
   priceWrap.appendChild(priceRow);
 
   const subRow = document.createElement('p');
-  subRow.className = 'mt-2 text-xs text-zinc-500 min-h-[2.25rem] leading-relaxed';
+  subRow.className = 'mt-2 text-xs text-[var(--text-muted)] min-h-[2.25rem] leading-relaxed';
   subRow.textContent = metrics.savingsBadge
     ? `${metrics.billingSubtext} · ${metrics.savingsBadge}`
     : metrics.billingSubtext;
   priceWrap.appendChild(subRow);
-  card.appendChild(priceWrap);
+  content.appendChild(priceWrap);
 
   // Features List
   const featureList = document.createElement('ul');
@@ -155,14 +171,14 @@ function buildPlanCard(
 
   for (const feature of plan.features) {
     const li = document.createElement('li');
-    li.className = 'flex items-start gap-2.5 text-sm text-zinc-300';
+    li.className = 'flex items-start gap-2.5 text-sm text-[var(--text-secondary)]';
     li.appendChild(createCheckIcon(isRecommended));
     const text = document.createElement('span');
     text.textContent = feature;
     li.appendChild(text);
     featureList.appendChild(li);
   }
-  card.appendChild(featureList);
+  content.appendChild(featureList);
 
   // CTA Button
   const ctaWrap = document.createElement('div');
@@ -171,12 +187,13 @@ function buildPlanCard(
   const cta = document.createElement('a');
   cta.href = buildRegisterUrl(plan.code, cycle);
   cta.className = isRecommended
-    ? 'inline-flex w-full items-center justify-center rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-[#05110a] hover:bg-emerald-400 transition-colors'
-    : 'inline-flex w-full items-center justify-center rounded-lg border border-white/[0.12] bg-[#181b1f] px-4 py-2.5 text-sm font-medium text-zinc-100 hover:border-white/[0.22] hover:bg-[#1f2328] transition-colors';
+    ? 'btn-primary inline-flex w-full items-center justify-center rounded-full px-4 py-3 text-sm font-semibold'
+    : 'btn-soft inline-flex w-full items-center justify-center rounded-full px-4 py-3 text-sm font-medium';
   cta.textContent = `${trialDays} Gün Ücretsiz Başla`;
   ctaWrap.appendChild(cta);
-  card.appendChild(ctaWrap);
+  content.appendChild(ctaWrap);
 
+  card.appendChild(content);
   return card;
 }
 
@@ -185,15 +202,12 @@ export function initMockupTabs(): void {
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-mockup-panel]'));
   if (tabs.length === 0 || panels.length === 0) return;
 
-  const activeClasses = ['border-emerald-500', 'text-white', 'font-semibold'];
-  const inactiveClasses = ['border-transparent', 'text-zinc-400', 'hover:text-zinc-200', 'font-medium'];
-
   function activateTab(tabKey: string): void {
     for (const tab of tabs) {
       const isSelected = tab.dataset.mockupTab === tabKey;
       tab.setAttribute('aria-selected', String(isSelected));
-      for (const cls of activeClasses) tab.classList.toggle(cls, isSelected);
-      for (const cls of inactiveClasses) tab.classList.toggle(cls, !isSelected);
+      tab.classList.toggle('capsule-active', isSelected);
+      tab.classList.toggle('capsule-inactive', !isSelected);
     }
 
     for (const panel of panels) {
@@ -241,7 +255,7 @@ export function initPricingSection(): void {
     });
   }
 
-  // Hero 3 sekmeli panel önizlemesi
+  // Hero 3 sekmeli cam panel
   initMockupTabs();
 
   const grid = document.getElementById('pricing-grid');
@@ -257,28 +271,15 @@ export function initPricingSection(): void {
   let currentData: PublicPlansPayload = FALLBACK_PLANS_DATA;
 
   function updateToggleUI(): void {
-    const activeClasses = ['bg-emerald-500', 'text-[#05110a]', 'font-semibold'];
-    const inactiveClasses = ['text-zinc-400', 'hover:text-white', 'font-medium'];
-
     if (monthlyBtn && yearlyBtn) {
       const isMonthly = activeCycle === 'MONTHLY';
       monthlyBtn.setAttribute('aria-pressed', String(isMonthly));
       yearlyBtn.setAttribute('aria-pressed', String(!isMonthly));
 
-      for (const cls of activeClasses) {
-        monthlyBtn.classList.toggle(cls, isMonthly);
-        yearlyBtn.classList.toggle(cls, !isMonthly);
-      }
-      for (const cls of inactiveClasses) {
-        monthlyBtn.classList.toggle(cls, !isMonthly);
-        yearlyBtn.classList.toggle(cls, isMonthly);
-      }
-
-      const yearlyNote = yearlyBtn.querySelector<HTMLElement>('[data-yearly-note]');
-      if (yearlyNote) {
-        yearlyNote.classList.toggle('text-[#05110a]/75', !isMonthly);
-        yearlyNote.classList.toggle('text-zinc-500', isMonthly);
-      }
+      monthlyBtn.classList.toggle('capsule-active', isMonthly);
+      monthlyBtn.classList.toggle('capsule-inactive', !isMonthly);
+      yearlyBtn.classList.toggle('capsule-active', !isMonthly);
+      yearlyBtn.classList.toggle('capsule-inactive', isMonthly);
     }
   }
 
