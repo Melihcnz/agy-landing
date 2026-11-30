@@ -1,0 +1,153 @@
+---
+/**
+ * Açılır/katlanır (sıfır JS, semantik <details>) detaylı paket karşılaştırma matrisi.
+ */
+type CellValue = boolean | string;
+
+interface MatrixRow {
+  feature: string;
+  single: CellValue;
+  starter: CellValue;
+  pro: CellValue;
+  enterprise: CellValue;
+}
+
+interface MatrixCategory {
+  title: string;
+  rows: MatrixRow[];
+}
+
+const categories: MatrixCategory[] = [
+  {
+    title: 'Finans & KMK Muhasebe',
+    rows: [
+      { feature: 'Bina Limiti', single: '1 Bina', starter: '5 Bina', pro: '25 Bina', enterprise: '200 Bina' },
+      { feature: 'Bağımsız Bölüm (Daire) Limiti', single: '50 Daire', starter: '250 Daire', pro: '1.500 Daire', enterprise: '15.000 Daire' },
+      { feature: 'Aylık Aidat Tahakkuku & KMK m.20 Gecikme Takibi', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Otomatik FIFO Borç Mahsubu & Kısmi Ödeme', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Tek Tıkla A5 PDF Tahsilat Makbuzu', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Cari Kasa, Gelir-Gider & Dönem Bilanço Raporları', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Çoklu Bina Konsolide Portföy Görünümü', single: false, starter: true, pro: true, enterprise: true },
+    ],
+  },
+  {
+    title: 'Sakin Portalı & Operasyon',
+    rows: [
+      { feature: 'Sakin Mobil Portalı (Borç & Makbuz Görüntüleme)', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Sakin Havale Dekontu Yükleme & Tek Tıkla Onay', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Otomatik Aidat, Makbuz & Dekont E-posta Bildirimi', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Fotoğraflı Arıza / Bakım Talepleri', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Görevli Periyodik Kontrol Listesi & Kanıt Fotoğrafı', single: false, starter: true, pro: true, enterprise: true },
+      { feature: 'Şifreli Bulut Belge & Fatura Arşivi (Cloudflare R2)', single: true, starter: true, pro: true, enterprise: true },
+    ],
+  },
+  {
+    title: 'Güvenlik, KVKK & Denetim',
+    rows: [
+      { feature: 'KVKK Maskeli Apartman Pano İcmali (PDF)', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Şifreli TCKN Saklama & Şirket Bazlı Veri İzolasyonu', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'TR IBAN Mod-97 & Magic-Byte Dosya Doğrulaması', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Değiştirilemez Denetim Kayıtları (Audit Log)', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Salt Okunur Denetçi Erişimi', single: false, starter: true, pro: true, enterprise: true },
+      { feature: 'Çoklu Ekip Üyesi & Rol Bazlı Yetkilendirme', single: false, starter: true, pro: true, enterprise: true },
+      { feature: 'Tek Tıkla CSV / Excel Veri Dışa Aktarımı (Veri Kilidi Yok)', single: true, starter: true, pro: true, enterprise: true },
+    ],
+  },
+  {
+    title: 'Kurulum & Destek',
+    rows: [
+      { feature: '15 Dakikada Excel / CSV Toplu Veri Aktarımı', single: true, starter: true, pro: true, enterprise: true },
+      { feature: '14 Gün Ücretsiz Deneme (Kredi Kartı Gerekmez)', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'E-posta & Rehberli Kurulum Desteği', single: true, starter: true, pro: true, enterprise: true },
+      { feature: 'Öncelikli E-posta & Geçiş Desteği', single: false, starter: false, pro: true, enterprise: true },
+      { feature: 'Özel Devreye Alma & Hesap Yöneticisi', single: false, starter: false, pro: false, enterprise: true },
+    ],
+  },
+];
+---
+
+<div id="paket-karsilastirma" class="mt-12 scroll-mt-24">
+  <details class="group glass-card rounded-[26px] overflow-hidden">
+    <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 sm:px-8 py-5 select-none">
+      <div>
+        <span class="text-base font-semibold text-[var(--text-primary)]">
+          Tüm Paket Özelliklerini Karşılaştır
+        </span>
+        <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
+          Finans &amp; KMK Muhasebe · Sakin Portalı · Güvenlik, KVKK &amp; Denetim · Kurulum &amp; Destek
+        </p>
+      </div>
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-track)] text-[var(--text-primary)] transition-transform duration-200 group-open:rotate-180">
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+        </svg>
+      </span>
+    </summary>
+
+    <div class="border-t border-[var(--border-hairline)] overflow-x-auto">
+      <table class="w-full min-w-[700px] text-left border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-track)]">
+            <th scope="col" class="py-3.5 pl-6 sm:pl-8 pr-4 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] w-[40%]">
+              Özellik
+            </th>
+            <th scope="col" class="py-3.5 px-3 text-center text-xs font-semibold text-[var(--text-primary)]">
+              Tek Bina
+            </th>
+            <th scope="col" class="py-3.5 px-3 text-center text-xs font-semibold text-[var(--text-primary)]">
+              Standart
+            </th>
+            <th scope="col" class="py-3.5 px-3 text-center text-xs font-semibold text-[var(--text-primary)] bg-[var(--accent-positive-soft)]">
+              Profesyonel
+            </th>
+            <th scope="col" class="py-3.5 pl-3 pr-6 sm:pr-8 text-center text-xs font-semibold text-[var(--text-primary)]">
+              Kurumsal
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {
+            categories.map((category) => (
+              <>
+                <tr class="border-y border-[var(--border-hairline)] bg-[var(--bg-section)]/60">
+                  <th colspan="5" scope="colgroup" class="py-2.5 pl-6 sm:pl-8 pr-6 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+                    {category.title}
+                  </th>
+                </tr>
+                {category.rows.map((row) => (
+                  <tr class="border-b border-[var(--border-hairline)] last:border-b-0">
+                    <th scope="row" class="py-3 pl-6 sm:pl-8 pr-4 font-normal text-xs sm:text-sm text-[var(--text-secondary)]">
+                      {row.feature}
+                    </th>
+                    {([row.single, row.starter, row.pro, row.enterprise] as CellValue[]).map((val, colIdx) => (
+                      <td
+                        class:list={[
+                          'py-3 px-3 text-center text-xs',
+                          colIdx === 2 && 'bg-[var(--accent-positive-soft)]/55',
+                          colIdx === 3 && 'pr-6 sm:pr-8',
+                        ]}
+                      >
+                        {typeof val === 'string' ? (
+                          <span class="mono-num font-medium text-[var(--text-primary)]">{val}</span>
+                        ) : val ? (
+                          <span class="inline-flex items-center justify-center text-[var(--accent-positive)]" aria-label="Dahil">
+                            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                              <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                            </svg>
+                          </span>
+                        ) : (
+                          <span class="text-[var(--text-muted)] opacity-60" aria-label="Dahil değil">&mdash;</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>

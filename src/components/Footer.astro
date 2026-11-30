@@ -6,9 +6,9 @@ const currentYear = new Date().getFullYear();
 
 <footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
       <!-- Marka Özeti -->
-      <div class="lg:col-span-4 space-y-4">
+      <div class="sm:col-span-2 lg:col-span-4 space-y-4">
         <a href="/" class="inline-flex items-center gap-2.5">
           <span class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass-strong)]">
             <svg class="h-[18px] w-[18px]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -25,11 +25,19 @@ const currentYear = new Date().getFullYear();
           </span>
         </a>
         <p class="text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
-          Apartman ve site yöneticileri için aidat takibi, otomatik FIFO mahsup, A5 PDF makbuz ve KVKK uyumlu yönetim platformu.
+          Apartman ve site yöneticileri için KMK uyumlu aidat takibi, otomatik FIFO mahsup, A5 PDF makbuz ve KVKK maskeli yönetim platformu.
         </p>
-        <p class="mono-num text-xs text-[var(--text-muted)]">
-          yonetim.melihcanaz.tr
-        </p>
+        <div class="space-y-1 text-xs text-[var(--text-muted)]">
+          <p>
+            <a
+              href={`mailto:${SITE.company.email}`}
+              class="text-[var(--text-primary)] font-medium hover:opacity-80 transition-opacity"
+            >
+              {SITE.company.email}
+            </a>
+          </p>
+          <p class="mono-num">yonetim.melihcanaz.tr</p>
+        </div>
       </div>
 
       <!-- Ürün -->
@@ -37,7 +45,7 @@ const currentYear = new Date().getFullYear();
         <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Ürün</h3>
         <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
           {
-            SITE.navigation.map((item) => (
+            SITE.footerColumns.product.map((item) => (
               <li>
                 <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
                   {item.label}
@@ -45,21 +53,43 @@ const currentYear = new Date().getFullYear();
               </li>
             ))
           }
-          <li>
-            <a href={SITE.loginUrl} class="hover:text-[var(--text-primary)] transition-colors">
-              Panele Giriş Yap
-            </a>
-          </li>
-          <li>
-            <a href={SITE.registerUrl} class="hover:text-[var(--text-primary)] transition-colors">
-              14 Gün Ücretsiz Dene
-            </a>
-          </li>
+        </ul>
+      </div>
+
+      <!-- Ücretsiz Araçlar -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Ücretsiz Araçlar</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
+          {
+            SITE.footerColumns.tools.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Kurumsal & Güvenlik -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Kurumsal</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
+          {
+            SITE.footerColumns.company.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
 
       <!-- Yasal -->
-      <div class="lg:col-span-3">
+      <div class="lg:col-span-2">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Yasal</h3>
         <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
           {
@@ -73,32 +103,11 @@ const currentYear = new Date().getFullYear();
           }
         </ul>
       </div>
-
-      <!-- İletişim -->
-      <div class="lg:col-span-3">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">İletişim</h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
-          <li>
-            <a
-              href={`mailto:${SITE.company.email}`}
-              class="text-[var(--text-primary)] font-medium hover:opacity-80 transition-opacity"
-            >
-              {SITE.company.email}
-            </a>
-          </li>
-          <li class="text-xs text-[var(--text-muted)] leading-relaxed">
-            {SITE.company.legalName}
-          </li>
-          <li class="text-xs text-[var(--text-muted)] leading-relaxed">
-            {SITE.company.address}
-          </li>
-        </ul>
-      </div>
     </div>
 
     <div class="mt-12 pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
       <p>&copy; {currentYear} {SITE.brandName}. Tüm hakları saklıdır.</p>
-      <p>melihcanaz.tr</p>
+      <p class="truncate max-w-full">{SITE.company.legalName} · melihcanaz.tr</p>
     </div>
   </div>
 </footer>

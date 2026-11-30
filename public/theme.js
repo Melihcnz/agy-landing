@@ -41,7 +41,7 @@
   // İlk boyamadan önce temayı uygula (FOUC engelleme)
   applyTheme(getInitialTheme());
 
-  function bindToggles() {
+  function bindGlobalControls() {
     applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
@@ -56,11 +56,27 @@
         applyTheme(next);
       });
     });
+
+    // Tüm sayfalarda mobil menü linkine tıklanınca çekmeceyi kapat
+    var mobileDetails = document.getElementById('mobile-nav-details');
+    if (mobileDetails && mobileDetails.tagName === 'DETAILS') {
+      mobileDetails.querySelectorAll('[data-mobile-link]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileDetails.removeAttribute('open');
+        });
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && mobileDetails.hasAttribute('open')) {
+          mobileDetails.removeAttribute('open');
+        }
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bindToggles, { once: true });
+    document.addEventListener('DOMContentLoaded', bindGlobalControls, { once: true });
   } else {
-    bindToggles();
+    bindGlobalControls();
   }
 })();

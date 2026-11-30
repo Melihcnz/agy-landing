@@ -1,12 +1,14 @@
 ---
 import { SITE } from '../config/site';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-nav)] backdrop-blur-xl">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-[68px] items-center justify-between gap-4">
       <!-- Marka -->
-      <a href="/" class="flex items-center gap-2.5 group focus:outline-none">
+      <a href="/" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass-strong)] shadow-sm transition-colors">
           <svg class="h-[18px] w-[18px]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <path d="M16 48V24.5L32 15L48 24.5V48" stroke="var(--accent-positive)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -23,21 +25,30 @@ import { SITE } from '../config/site';
       </a>
 
       <!-- Masaüstü Gezinme -->
-      <nav aria-label="Ana menü" class="hidden md:flex items-center gap-8">
+      <nav aria-label="Ana menü" class="hidden lg:flex items-center gap-6">
         {
-          SITE.navigation.map((item) => (
-            <a
-              href={item.href}
-              class="text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              {item.label}
-            </a>
-          ))
+          SITE.navigation.map((item) => {
+            const isCurrent = item.href.startsWith('/') && !item.href.startsWith('/#') && currentPath === item.href;
+            return (
+              <a
+                href={item.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                class:list={[
+                  'text-sm transition-colors whitespace-nowrap',
+                  isCurrent
+                    ? 'font-semibold text-[var(--text-primary)]'
+                    : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })
         }
       </nav>
 
       <!-- Masaüstü Eylemler + Dairesel Tema Geçiş Butonu -->
-      <div class="hidden md:flex items-center gap-2.5">
+      <div class="hidden lg:flex items-center gap-2 shrink-0">
         <button
           type="button"
           data-theme-toggle
@@ -46,11 +57,9 @@ import { SITE } from '../config/site';
           title="Koyu temaya geç"
           class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass-strong)] text-[var(--text-primary)] hover:border-[var(--border-glass-hover)] transition-colors cursor-pointer"
         >
-          <!-- Açık temadayken Ay ikonu (koyuya geçmek için) -->
           <svg class="theme-icon-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
           </svg>
-          <!-- Koyu temadayken Güneş ikonu (2. görseldeki zarif güneş stili) -->
           <svg class="theme-icon-sun h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
@@ -59,20 +68,20 @@ import { SITE } from '../config/site';
 
         <a
           href={SITE.loginUrl}
-          class="btn-soft rounded-full px-4 py-2 text-sm font-medium"
+          class="btn-soft rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap"
         >
           Giriş Yap
         </a>
         <a
           href={SITE.registerUrl}
-          class="btn-primary inline-flex items-center rounded-full px-4.5 py-2 text-sm font-semibold"
+          class="btn-primary inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap"
         >
           14 Gün Ücretsiz Dene
         </a>
       </div>
 
-      <!-- Mobil: Tema Butonu + Zero-JS Menü Çekmecesi -->
-      <div class="flex md:hidden items-center gap-2">
+      <!-- Mobil & Tablet: Tema Butonu + Zero-JS Menü Çekmecesi -->
+      <div class="flex lg:hidden items-center gap-2">
         <button
           type="button"
           data-theme-toggle
@@ -103,18 +112,27 @@ import { SITE } from '../config/site';
             </svg>
           </summary>
 
-          <div class="fixed inset-x-0 top-[68px] z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-xl shadow-xl">
-            <div class="mx-auto max-w-7xl px-4 py-4 space-y-1.5">
+          <div class="fixed inset-x-0 top-[68px] z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/96 backdrop-blur-xl shadow-xl">
+            <div class="mx-auto max-w-7xl px-4 py-4 space-y-1">
               {
-                SITE.navigation.map((item) => (
-                  <a
-                    href={item.href}
-                    data-mobile-link
-                    class="block rounded-2xl px-3.5 py-2.5 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-glass-strong)] hover:text-[var(--text-primary)]"
-                  >
-                    {item.label}
-                  </a>
-                ))
+                SITE.navigation.map((item) => {
+                  const isCurrent = item.href.startsWith('/') && !item.href.startsWith('/#') && currentPath === item.href;
+                  return (
+                    <a
+                      href={item.href}
+                      data-mobile-link
+                      aria-current={isCurrent ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-2xl px-3.5 py-2.5 text-sm transition-colors',
+                        isCurrent
+                          ? 'bg-[var(--bg-glass-strong)] font-semibold text-[var(--text-primary)]'
+                          : 'font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-glass-strong)] hover:text-[var(--text-primary)]',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })
               }
               <div class="pt-3 mt-3 border-t border-[var(--border-hairline)] flex flex-col gap-2">
                 <a

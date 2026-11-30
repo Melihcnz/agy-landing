@@ -1,0 +1,160 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const pageTitle = 'Güvenlik, KVKK & Sistem Mimarisi | AgyProp';
+const pageDescription =
+  'AgyProp apartman ve site yönetim yazılımının şirket bazlı veri izolasyonu, şifreli TCKN, KVKK maskeli pano icmali, değiştirilemez denetim kayıtları, TR IBAN Mod-97 ve Magic-Byte dosya güvenliği mimarisi.';
+
+const pillars = [
+  {
+    code: '01',
+    title: 'Şirket & Bina Bazlı Veri İzolasyonu',
+    description:
+      'Her yönetim şirketi ve her apartman mantıksal kiracı (multi-tenant) sınırlarıyla birbirinden ayrılır. Kasa bakiyeleri, sakin kayıtları, makbuzlar ve arşiv belgeleri sunucu tarafında şirket/bina kapsamına göre doğrulanır; çapraz erişim engellenir.',
+  },
+  {
+    code: '02',
+    title: 'KVKK Uyumlu Şifreli TCKN & Maskeli Pano İcmali',
+    description:
+      'Hassas kimlik alanları (TCKN) veritabanında şifrelenerek saklanır. Bina girişindeki duyuru panosuna asılan borç-alacak listeleri, sakin ad-soyadları otomatik maskelenmiş ("A*** Y*****") KVKK uyumlu PDF formatında üretilir.',
+  },
+  {
+    code: '03',
+    title: 'Değiştirilemez Denetim Kayıtları (Audit Log)',
+    description:
+      'Bina ve şirket kapsamındaki her aidat tahakkuku, FIFO tahsilatı, dekont onayı, iptal veya tutar güncellemesi kullanıcı, rol ve zaman damgasıyla kalıcı denetim günlüğüne işlenir. Denetçiler kayıt değiştirmeden tüm geçmişi inceleyebilir.',
+  },
+  {
+    code: '04',
+    title: 'TR IBAN Mod-97 & Magic-Byte Dosya Güvenliği',
+    description:
+      'Bina banka hesaplarında Türkiye IBAN uzunluğu ve Mod-97 sağlama doğrulaması yapılır. Yüklenen dekont, fatura ve karar defteri dosyaları yalnızca uzantısına göre değil, gerçek ikili dosya imzasına (Magic-Byte) göre denetlenerek şifreli Cloudflare R2 arşivine alınır.',
+  },
+  {
+    code: '05',
+    title: 'Tam Veri Sahipliği — Veri Kilidi Yok',
+    description:
+      'Apartmanınızın ve müşterilerinizin tüm verileri size aittir. Daire listelerini, tahsilat dökümlerini, icmalleri ve faturaları dilediğiniz zaman tek tıkla CSV / Excel veya PDF olarak dışa aktarabilirsiniz.',
+  },
+  {
+    code: '06',
+    title: '634 Sayılı KMK Uyumlu Finansal Altyapı',
+    description:
+      'Kat Mülkiyeti Kanunu Madde 20 kapsamındaki aidat gecikme tazminatı hesaplaması, dönem bazlı borç takibi, şeffaf FIFO mahsup ve numaralı A5 tahsilat makbuzu düzeniyle genel kurul denetimlerine uyumludur.',
+  },
+] as const;
+
+const technicalSpecs = [
+  { area: 'Aktarım Güvenliği', detail: 'Uçtan uca TLS/HTTPS şifreleme, HSTS ve sıkı İçerik Güvenlik Politikası (CSP)' },
+  { area: 'Belge & Dekont Arşivi', detail: 'Magic-Byte imza doğrulamalı, erişim kontrollü Cloudflare R2 şifreli bulut depolama' },
+  { area: 'Erişim & Yetkilendirme', detail: 'Şirket/bina kapsamlı rol bazlı erişim (Yönetici, Ekip Üyesi, Görevli, Salt Okunur Denetçi, Sakin)' },
+  { area: 'Finansal Doğrulama', detail: 'TR IBAN Mod-97 kontrolü, kuruş bazlı FIFO mahsup ve zaman damgalı denetim günlüğü' },
+  { area: 'Yasal Uyum & Dışa Aktarım', detail: '6698 sayılı KVKK maskeli icmal, 634 sayılı KMK m.20 uyumu, tek tıkla CSV / Excel / PDF dışa aktarım' },
+] as const;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/guvenlik">
+  <!-- Üst Başlık -->
+  <section class="hero-atmosphere border-b border-[var(--border-hairline)]">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <nav aria-label="Sayfa yolu" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--text-primary)] transition-colors">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--text-primary)]">Güvenlik &amp; KVKK</span>
+      </nav>
+
+      <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+        Güvenlik, KVKK &amp; Sistem Mimarisi
+      </p>
+      <h1 class="mt-3 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.12] text-[var(--text-primary)] max-w-3xl">
+        Yönetim kurulları ve denetçiler için şeffaf güvenlik mimarisi.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
+        Apartman ve site finansal kayıtları ile sakin kişisel verilerinin nasıl korunduğunu, izole edildiğini ve denetlendiğini tek sayfada inceleyin.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/kvkk" class="btn-soft rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium">
+          KVKK Aydınlatma Metni
+        </a>
+        <a href="/gizlilik-politikasi" class="btn-soft rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium">
+          Gizlilik &amp; Çerez Politikası
+        </a>
+        <a href="/iletisim" class="btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold">
+          Güvenlik Sorusu İlet
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Güvenlik & Mimari İlkesi -->
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          pillars.map((pillar) => (
+            <article class="glass-card glass-card-hover rounded-[26px] p-6 sm:p-8 flex flex-col">
+              <span class="mono-num inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--warm-pill-bg)] text-xs font-semibold text-[var(--warm-pill-text)]">
+                {pillar.code}
+              </span>
+              <h2 class="mt-5 text-lg font-semibold text-[var(--text-primary)]">
+                {pillar.title}
+              </h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {pillar.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Teknik Özet Tablosu -->
+      <div class="mt-14 glass-card rounded-[26px] overflow-hidden">
+        <div class="border-b border-[var(--border-hairline)] px-6 sm:px-8 py-5">
+          <h2 class="text-base font-semibold text-[var(--text-primary)]">Teknik Güvenlik Özeti</h2>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">
+            Yönetim kurulu karar toplantılarında ve denetim süreçlerinde referans olarak paylaşılabilir.
+          </p>
+        </div>
+        <dl class="divide-y divide-[var(--border-hairline)]">
+          {
+            technicalSpecs.map((spec) => (
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 px-6 sm:px-8 py-4">
+                <dt class="sm:col-span-4 text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+                  {spec.area}
+                </dt>
+                <dd class="sm:col-span-8 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {spec.detail}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <!-- Alt CTA -->
+      <div class="mt-14 glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-10">
+        <div class="pointer-events-none absolute -top-14 -right-10 h-48 w-48 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+              Yönetim kurulunuz için canlı demo veya teknik bilgi mi gerekiyor?
+            </h2>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">
+              14 gün ücretsiz deneyin ya da doğrudan kurumsal ekibimizle iletişime geçin.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a href={SITE.registerUrl} class="btn-primary rounded-full px-6 py-3 text-sm font-semibold text-center">
+              14 Gün Ücretsiz Dene
+            </a>
+            <a href="/iletisim" class="btn-soft rounded-full px-5 py-3 text-sm font-medium text-center">
+              İletişime Geç
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

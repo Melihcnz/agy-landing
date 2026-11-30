@@ -307,6 +307,56 @@ details > summary::-webkit-details-marker {
   display: none;
 }
 
+/* Çift temalı form girdileri ve sliderlar */
+.glass-input {
+  background-color: var(--bg-glass-inner);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent-positive);
+  box-shadow: 0 0 0 3px var(--accent-positive-soft);
+}
+
+.glass-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--border-hairline);
+  cursor: pointer;
+}
+
+.glass-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--cta-bg);
+  border: 2px solid var(--bg-active-pill);
+  box-shadow: var(--shadow-pill);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.glass-range::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.glass-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--cta-bg);
+  border: 2px solid var(--bg-active-pill);
+  box-shadow: var(--shadow-pill);
+  cursor: pointer;
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

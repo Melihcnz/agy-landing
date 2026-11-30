@@ -5,6 +5,8 @@ import {
   formatLimitLabel,
   getPlanDisplayMetrics,
 } from '../config/pricing';
+import PlanCalculator from './PlanCalculator.astro';
+import PricingComparison from './PricingComparison.astro';
 
 const initialCycle: BillingCycle = 'YEARLY';
 const { plans, trialDays } = FALLBACK_PLANS_DATA;
@@ -46,8 +48,13 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
       </div>
     </div>
 
+    <!-- İnteraktif Daire Başı Maliyet & Paket Bulucu -->
+    <div class="mt-12">
+      <PlanCalculator />
+    </div>
+
     <!-- 4 Paket Kartı (Canlı API ile birebir uyumlu fallback SSR, açılışta canlı senkron) -->
-    <div id="pricing-grid" class="mt-14 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+    <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch">
       {
         plans.map((plan) => {
           const metrics = getPlanDisplayMetrics(plan, initialCycle);
@@ -151,10 +158,13 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
     <p class="mt-8 text-center text-xs text-[var(--text-muted)]">
       Tüm paketlerde <span class="mono-num text-[var(--text-primary)]" data-trial-days>{trialDays}</span> gün ücretsiz deneme · Kredi kartı gerekmez · Taahhütsüz
     </p>
+
+    <!-- Açılır/Katlanır Detaylı Paket Karşılaştırma Matrisi -->
+    <PricingComparison />
   </div>
 </section>
 
 <script>
-  import { initPricingSection } from '../scripts/pricing';
-  initPricingSection();
+  import { initInteractiveFeatures } from '../scripts/interactive';
+  initInteractiveFeatures();
 </script>

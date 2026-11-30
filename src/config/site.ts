@@ -23,36 +23,59 @@ export const SITE = {
   seo: {
     defaultTitle: 'AgyProp — Apartman ve Site Yönetim Yazılımı',
     defaultDescription:
-      'Apartman ve site yöneticileri için otomatik FIFO aidat takibi, tek tıkla A5 PDF makbuz, KVKK maskeli pano icmali, sakin dekont onayı ve R2 belge arşivi. 14 gün ücretsiz deneyin.',
+      'Apartman ve site yöneticileri için otomatik FIFO aidat takibi, tek tıkla A5 PDF makbuz, KVKK maskeli pano icmali, sakin dekont onayı ve şifreli bulut arşivi. 14 gün ücretsiz deneyin.',
     ogImage: '/og-image.png',
     ogImageAlt: 'AgyProp — Apartman ve Site Yönetim Yazılımı',
   },
 
   /**
    * TODO: PayTR / iyzico ve yasal uyum için firma bilgilerinizi buradan güncelleyin.
-   * Tüm yasal sayfalar (/kvkk, /gizlilik-politikasi, /mesafeli-satis-sozlesmesi, /iptal-ve-iade)
-   * ve footer bu nesneyi otomatik olarak kullanır.
+   * Tüm yasal sayfalar (/kvkk, /gizlilik-politikasi, /mesafeli-satis-sozlesmesi, /iptal-ve-iade),
+   * iletişim sayfası ve footer bu nesneyi otomatik olarak kullanır.
    */
   company: {
-    legalName: 'AgyProp Yazılım (Melih Canaz)',
+    legalName: '[TODO: Şirket Ünvanı / Şahıs İşletmesi Adı]',
     tradeName: 'AgyProp',
-    taxOffice: 'Kuruluş aşamasındadır',
-    taxNumber: 'Kuruluş aşamasındadır',
-    mersisNumber: 'Bulunmamaktadır',
-    address: 'Atakum / Samsun, Türkiye',
-    phone: 'E-posta üzerinden destek verilmektedir',
+    taxOffice: '[TODO: Vergi Dairesi]',
+    taxNumber: '[TODO: Vergi Kimlik No / TCKN]',
+    mersisNumber: '[TODO: MERSİS No (Varsa)]',
+    address: '[TODO: Açık İşletme Adresi, İlçe / İl, Türkiye]',
+    phone: '[TODO: +90 (5XX) XXX XX XX]',
     email: 'iletisim@melihcanaz.tr',
     supportEmail: 'iletisim@melihcanaz.tr',
     kvkkEmail: 'iletisim@melihcanaz.tr',
-    legalLastUpdated: '23 Kasım 2026',
+    workingHours: 'Pazartesi – Cuma, 09:00 – 18:00 (TSİ)',
+    legalLastUpdated: '30 Kasım 2026',
   },
 
   navigation: [
     { label: 'Özellikler', href: '/#ozellikler' },
-    { label: 'Nasıl Çalışır?', href: '/#nasil-calisir' },
     { label: 'Fiyatlandırma', href: '/#fiyatlandirma' },
-    { label: 'SSS', href: '/#sss' },
+    { label: 'Güvenlik & KVKK', href: '/guvenlik' },
+    { label: 'Gecikme Hesapla', href: '/araclar/gecikme-tazminati' },
+    { label: 'İletişim', href: '/iletisim' },
   ],
+
+  footerColumns: {
+    product: [
+      { label: 'Özellikler', href: '/#ozellikler' },
+      { label: 'Rol Bazlı Ürün Turu', href: '/#roller' },
+      { label: 'Paket Bulucu', href: '/#paket-bulucu' },
+      { label: 'Fiyatlandırma', href: '/#fiyatlandirma' },
+      { label: 'Sıkça Sorulan Sorular', href: '/#sss' },
+    ],
+    tools: [
+      { label: 'KMK Gecikme Tazminatı Hesapla', href: '/araclar/gecikme-tazminati' },
+      { label: 'Daire Başı Maliyet Hesapla', href: '/#paket-bulucu' },
+      { label: 'Paket Karşılaştırma Matrisi', href: '/#paket-karsilastirma' },
+    ],
+    company: [
+      { label: 'Güvenlik & KVKK Mimarisi', href: '/guvenlik' },
+      { label: 'İletişim & Kurumsal Teklif', href: '/iletisim' },
+      { label: 'Panele Giriş Yap', href: 'https://yonetim.melihcanaz.tr/login' },
+      { label: '14 Gün Ücretsiz Dene', href: 'https://yonetim.melihcanaz.tr/register' },
+    ],
+  },
 
   legalLinks: [
     { label: 'KVKK Aydınlatma Metni', href: '/kvkk' },

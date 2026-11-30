@@ -1,0 +1,199 @@
+---
+import { buildRegisterUrl, type BillingCycle } from '../config/site';
+import { FALLBACK_PLANS_DATA, formatLimitLabel, getPlanDisplayMetrics } from '../config/pricing';
+
+const initialBuildings = 1;
+const initialUnits = 48;
+const initialCycle: BillingCycle = 'YEARLY';
+const initialPlan = FALLBACK_PLANS_DATA.plans[0];
+const initialMetrics = getPlanDisplayMetrics(initialPlan, initialCycle);
+const initialMonthlyBasis = Math.round(initialPlan.yearlyPriceKurus / 12 / 100);
+const initialPerUnit = (initialMonthlyBasis / initialUnits).toLocaleString('tr-TR', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+---
+
+<div id="paket-bulucu" class="mb-14 scroll-mt-24">
+  <div class="glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-9">
+    <div class="pointer-events-none absolute -top-16 right-8 h-52 w-52 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-16 left-8 h-48 w-48 rounded-full aura-orb-sand opacity-60" aria-hidden="true"></div>
+
+    <div id="plan-calculator" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Sol: Bina & Daire Girdileri -->
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+            Paket Bulucu &amp; Daire Başı Maliyet
+          </p>
+          <h3 class="mt-2 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+            Portföyünüze en uygun paketi ve daire başı maliyeti hesaplayın.
+          </h3>
+        </div>
+
+        <!-- Hızlı Senaryo Seçenekleri -->
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-calc-preset-buildings="1"
+            data-calc-preset-units="48"
+            class="btn-soft rounded-full px-3 py-1.5 text-xs font-medium mono-num cursor-pointer"
+          >
+            1 Bina · 48 Daire
+          </button>
+          <button
+            type="button"
+            data-calc-preset-buildings="4"
+            data-calc-preset-units="180"
+            class="btn-soft rounded-full px-3 py-1.5 text-xs font-medium mono-num cursor-pointer"
+          >
+            4 Bina · 180 Daire
+          </button>
+          <button
+            type="button"
+            data-calc-preset-buildings="18"
+            data-calc-preset-units="900"
+            class="btn-soft rounded-full px-3 py-1.5 text-xs font-medium mono-num cursor-pointer"
+          >
+            18 Bina · 900 Daire
+          </button>
+          <button
+            type="button"
+            data-calc-preset-buildings="60"
+            data-calc-preset-units="4000"
+            class="btn-soft rounded-full px-3 py-1.5 text-xs font-medium mono-num cursor-pointer"
+          >
+            60 Bina · 4.000 Daire
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Bina Sayısı -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="calc-buildings-input" class="text-sm font-medium text-[var(--text-primary)]">
+                Bina Sayısı
+              </label>
+              <input
+                id="calc-buildings-input"
+                type="number"
+                min="1"
+                max="200"
+                step="1"
+                value={initialBuildings}
+                class="glass-input mono-num w-24 rounded-full px-3 py-1 text-right text-sm font-semibold"
+              />
+            </div>
+            <input
+              id="calc-buildings-range"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="0"
+              aria-label="Bina sayısı kaydırıcısı"
+              class="glass-range w-full"
+            />
+            <div class="flex justify-between mono-num text-[11px] text-[var(--text-muted)]">
+              <span>1</span>
+              <span>25</span>
+              <span>200 bina</span>
+            </div>
+          </div>
+
+          <!-- Toplam Daire Sayısı -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="calc-units-input" class="text-sm font-medium text-[var(--text-primary)]">
+                Toplam Daire Sayısı
+              </label>
+              <input
+                id="calc-units-input"
+                type="number"
+                min="10"
+                max="15000"
+                step="1"
+                value={initialUnits}
+                class="glass-input mono-num w-28 rounded-full px-3 py-1 text-right text-sm font-semibold"
+              />
+            </div>
+            <input
+              id="calc-units-range"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="14"
+              aria-label="Toplam daire sayısı kaydırıcısı"
+              class="glass-range w-full"
+            />
+            <div class="flex justify-between mono-num text-[11px] text-[var(--text-muted)]">
+              <span>10</span>
+              <span>1.500</span>
+              <span>15.000 daire</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tahmini Aylık Zaman Tasarrufu -->
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          Excel ve WhatsApp takibine kıyasla tahakkuk, dekont eşleştirme ve makbuz üretiminde tahmini
+          <strong data-calc-time-saved class="mono-num text-[var(--text-primary)] font-semibold">~5 saat / ay</strong>
+          zaman tasarrufu.
+        </p>
+      </div>
+
+      <!-- Sağ: Hesaplanan En Ekonomik Paket Özeti -->
+      <div class="lg:col-span-5">
+        <div class="glass-inner rounded-[22px] p-5 sm:p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                Size En Ekonomik Paket
+              </p>
+              <h4 data-calc-plan-name class="mt-1 text-xl font-semibold text-[var(--text-primary)]">
+                {initialPlan.name}
+              </h4>
+              <p data-calc-plan-limits class="mt-1 mono-num text-xs text-[var(--text-secondary)]">
+                {formatLimitLabel(initialPlan.maxBuildings, initialPlan.maxUnits)}
+              </p>
+            </div>
+            <span data-calc-cycle-badge class="rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--warm-pill-text)] shrink-0">
+              Yıllık · 2 Ay Ücretsiz
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 border-y border-[var(--border-hairline)] py-4">
+            <div>
+              <p class="text-[11px] text-[var(--text-muted)]">Daire Başı Aylık</p>
+              <p data-calc-per-unit class="mt-1 mono-num text-2xl font-light tracking-tight text-[var(--text-primary)]">
+                ₺{initialPerUnit}
+              </p>
+              <p class="text-[11px] text-[var(--text-muted)]">/ daire</p>
+            </div>
+            <div class="border-l border-[var(--border-hairline)] pl-3">
+              <p class="text-[11px] text-[var(--text-muted)]">Paket Tutarı</p>
+              <p data-calc-total-price class="mt-1 mono-num text-2xl font-light tracking-tight text-[var(--text-primary)]">
+                {initialMetrics.symbol}{initialMetrics.primaryAmount}<span class="text-xs text-[var(--text-muted)]">/ay</span>
+              </p>
+              <p data-calc-billing-note class="text-[11px] text-[var(--text-muted)]">
+                {initialMetrics.billingSubtext}
+              </p>
+            </div>
+          </div>
+
+          <a
+            data-calc-cta
+            href={buildRegisterUrl(initialPlan.code, initialCycle)}
+            class="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+          >
+            <span data-calc-cta-label>{initialPlan.name} ile 14 Gün Ücretsiz Başla</span>
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
