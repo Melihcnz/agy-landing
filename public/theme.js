@@ -21,7 +21,7 @@
 
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', isDark ? '#122733' : '#f4f6f1');
+      meta.setAttribute('content', isDark ? '#070B14' : '#F6FAFF');
     }
 
     var buttons = document.querySelectorAll('[data-theme-toggle]');

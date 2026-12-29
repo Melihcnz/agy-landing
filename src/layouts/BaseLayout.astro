@@ -2,6 +2,7 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import AntigravityField from '../components/AntigravityField.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
@@ -34,7 +35,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4f6f1" />
+    <meta name="theme-color" content="#F6FAFF" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -69,7 +70,10 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       ))
     }
   </head>
-  <body class="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
+  <body class="relative min-h-screen flex flex-col text-[var(--text-primary)] antialiased">
+    <!-- Kesintisiz atmosferik gökyüzü/buz mavisi arka plan + dalgalı nokta matrisi -->
+    <AntigravityField />
+
     <a
       href="#icerik"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:px-4 focus:py-2 focus:text-sm focus:font-semibold btn-primary"
@@ -79,7 +83,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <Navbar />
 
-    <main id="icerik" class="flex-1">
+    <main id="icerik" class="relative z-10 flex-1">
       <slot />
     </main>
 

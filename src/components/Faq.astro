@@ -6,9 +6,9 @@ const faqs = [
       'Hayır. E-posta adresinizle hesabınızı açıp kredi kartı bilgisi girmeden 14 gün boyunca tüm özellikleri kendi binalarınızla test edebilirsiniz. Deneme sonunda devam etmek isterseniz dilediğiniz paketi seçebilirsiniz.',
   },
   {
-    question: 'Otomatik FIFO mahsup nasıl çalışır?',
+    question: 'Otomatik FIFO mahsup ve çoklu kasa nasıl çalışır?',
     answer:
-      'Bir daireden toplu veya kısmi ödeme geldiğinde AgyProp tutarı en eski açık aidat döneminden başlayarak sırayla borçlara dağıtır. Hangi dönemin kapandığı ve kalan bakiye otomatik hesaplanarak denetim kaydına işlenir.',
+      'Bir daireden toplu veya kısmi ödeme geldiğinde AgyProp tutarı en eski açık aidat döneminden başlayarak sırayla borçlara dağıtır. Banka, nakit ve demirbaş fonu kasaları birbirinden ayrı izlenir ve her işlem denetim kaydına işlenir.',
   },
   {
     question: 'KVKK maskeli pano icmali ne işe yarar?',
@@ -16,14 +16,14 @@ const faqs = [
       'Apartman girişindeki duyuru panosuna borç-alacak listesi asarken sakinlerin açık ad-soyad bilgilerini paylaşmak KVKK açısından risk oluşturur. AgyProp tek tıkla "A*** Y*****" biçiminde maskelenmiş, yazıcıya hazır pano icmali üretir.',
   },
   {
-    question: 'Belgelerimiz ve makbuzlarımız nerede saklanıyor?',
+    question: 'Web paneli dışında Android ve iOS mobil uygulaması var mı?',
     answer:
-      'Yüklediğiniz fatura, karar defteri, sözleşme ve sakin dekontları şifreli bağlantı üzerinden Cloudflare R2 nesne depolama arşivinde saklanır. İstediğiniz zaman tarihe veya binaya göre arayıp indirebilirsiniz.',
+      'Evet. AgyProp web yönetim panelinin yanı sıra Android ve iOS native mobil uygulamasıyla eşzamanlı çalışır. Yöneticiler sahadan dekont onaylayabilir, sakinler borç ve makbuzlarını mobil uygulamadan anlık bildirimle izleyebilir.',
   },
   {
-    question: 'Birden fazla apartman veya siteyi tek hesaptan yönetebilir miyim?',
+    question: 'Belgelerimiz, ihale tekliflerimiz ve makbuzlarımız nerede saklanıyor?',
     answer:
-      'Evet. Standart, Profesyonel ve Kurumsal paketler çoklu bina yönetimi için tasarlanmıştır. Her binanın kasası, aidat planı, sakin listesi ve belgeleri birbirinden tamamen izole tutulur.',
+      'Yüklediğiniz fatura, karar defteri, 3 teklifli ihale dosyaları ve sakin dekontları şifreli bağlantı üzerinden Cloudflare R2 nesne depolama arşivinde saklanır. İstediğiniz zaman tarihe veya binaya göre arayıp indirebilirsiniz.',
   },
   {
     question: 'Paketimi sonradan yükseltebilir veya aboneliğimi iptal edebilir miyim?',
@@ -33,13 +33,11 @@ const faqs = [
 ] as const;
 ---
 
-<section id="sss" class="section-band scroll-mt-20">
-  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-24 sm:py-28">
-    <div>
-      <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-        Sıkça Sorulan Sorular
-      </p>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+<section id="sss" class="py-20 sm:py-28 scroll-mt-20">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal>
+      <p class="editorial-kicker">Sıkça Sorulan Sorular</p>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
         Merak edilenler.
       </h2>
     </div>
@@ -47,10 +45,15 @@ const faqs = [
     <div class="mt-12 space-y-3">
       {
         faqs.map((faq, idx) => (
-          <details class="group glass-card rounded-[22px] px-6 py-5" open={idx === 0}>
+          <details
+            class="faq-item group glass-card rounded-3xl px-6 py-5"
+            open={idx === 0}
+            data-reveal
+            data-reveal-delay={idx > 0 ? String(Math.min(idx, 3)) : undefined}
+          >
             <summary class="flex cursor-pointer items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-[var(--text-primary)] select-none">
               <span>{faq.question}</span>
-              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--bg-track)] text-[var(--text-secondary)] transition-transform duration-200 group-open:rotate-180">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-track)] text-[var(--text-primary)] transition-transform duration-200 group-open:rotate-180">
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path
                     fill-rule="evenodd"
@@ -60,7 +63,7 @@ const faqs = [
                 </svg>
               </span>
             </summary>
-            <div class="pt-3.5 pr-8 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <div class="faq-answer pt-3.5 pr-8 text-sm leading-relaxed text-[var(--text-secondary)]">
               {faq.answer}
             </div>
           </details>

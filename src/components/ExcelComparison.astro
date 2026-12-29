@@ -1,6 +1,6 @@
 ---
 /**
- * "Excel + WhatsApp vs. AgyProp" 2 kolonlu buzlu cam karşılaştırma bloğu.
+ * "Excel + WhatsApp vs. AgyProp" 2 kolonlu Monokrom Editorial karşılaştırma bloğu.
  */
 const legacyItems = [
   {
@@ -19,22 +19,22 @@ const legacyItems = [
       'Her tahsilatta ayrı makbuz doldurmak, koçan saklamak ve kopyasını aramak düzenli zaman kaybına yol açar.',
   },
   {
-    title: 'WhatsApp’ta kaybolan dekontlar',
+    title: 'WhatsApp’ta kaybolan dekontlar & teklifler',
     description:
-      'Sohbet gruplarına gönderilen dekont görselleri karışır; ay sonunda kasa mutabakatı zorlaşır.',
+      'Sohbet gruplarına gönderilen dekontlar ve usta teklifleri karışır; ay sonunda kasa mutabakatı zorlaşır.',
   },
   {
     title: 'Kayıt ve denetim eksikliği',
     description:
-      'Hangi kaydın ne zaman değiştirildiği izlenemez; genel kurul öncesi rapor hazırlamak uzun sürer.',
+      'Hangi kaydın ne zaman değiştirildiği izlenemez; genel kurul öncesi nakit akışı raporu hazırlamak uzun sürer.',
   },
 ] as const;
 
 const agypropItems = [
   {
-    title: 'Otomatik FIFO borç mahsubu',
+    title: 'Çoklu kasa ve otomatik FIFO borç mahsubu',
     description:
-      'Gelen ödeme en eski açık dönemden başlayarak kuruşu kuruşuna kapatılır; kalan bakiye anında güncellenir.',
+      'Gelen ödeme en eski açık dönemden başlayarak kuruşu kuruşuna kapatılır; banka, nakit ve fon bakiyeleri anında güncellenir.',
   },
   {
     title: 'KVKK maskeli pano icmali',
@@ -42,14 +42,14 @@ const agypropItems = [
       'Sakin adları otomatik maskelenmiş (A*** Y*****), ilan panosuna asmaya hazır PDF icmal tek tıkla alınır.',
   },
   {
-    title: 'Numaralı A5 PDF makbuz',
+    title: 'Numaralı A5 PDF makbuz & 3 teklifli ihale',
     description:
-      'Tahsilat işlendiğinde yazıcıya hazır A5 PDF makbuz oluşturulur ve sakinlere e-posta ile iletilir.',
+      'Tahsilatta A5 PDF makbuz anında iletilir; bina onarımlarında 3 tedarikçi teklifi şeffafça karşılaştırılıp arşivlenir.',
   },
   {
-    title: 'Merkezi dekont onayı ve Şifreli Bulut Arşivi',
+    title: 'Merkezi dekont onayı ve Web / Android / iOS senkronu',
     description:
-      'Sakinler dekontlarını sisteme yükler; onaylanan kayıtlar ve faturalar Cloudflare bulut arşivinde şifreli saklanır.',
+      'Sakinler dekontlarını mobil uygulamadan yükler; onaylanan kayıtlar ve faturalar Cloudflare bulut arşivinde şifreli saklanır.',
   },
   {
     title: '15 dakikada Excel’den geçiş ve denetim günlüğü',
@@ -59,26 +59,26 @@ const agypropItems = [
 ] as const;
 ---
 
-<section aria-labelledby="karsilastirma-baslik" class="py-24 sm:py-28">
+<section aria-labelledby="karsilastirma-baslik" class="py-20 sm:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl">
-      <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-        Karşılaştırma
-      </p>
-      <h2 id="karsilastirma-baslik" class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+    <div class="max-w-2xl" data-reveal>
+      <p class="editorial-kicker">Karşılaştırma</p>
+      <h2 id="karsilastirma-baslik" class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
         Excel ve WhatsApp yerine düzenli kayıt sistemi.
       </h2>
       <p class="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
-        Her ay tekrarlanan hesap kontrolü, kayıp dekont ve pano hazırlığı iş yükünü azaltın.
+        Her ay tekrarlanan hesap kontrolü, kayıp dekont ve pano hazırlığı iş yükünü geride bırakın.
       </p>
     </div>
 
     <div class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
       <!-- Sol Kolon: Mevcut Yöntem -->
-      <div class="glass-card rounded-[26px] p-6 sm:p-8 flex flex-col">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col" data-reveal data-reveal-delay="1">
         <div class="border-b border-[var(--border-hairline)] pb-5">
-          <p class="text-xs font-medium text-[var(--text-muted)]">Mevcut Yöntem</p>
-          <h3 class="mt-1 text-lg font-semibold text-[var(--text-primary)]">Excel, WhatsApp ve el makbuzu</h3>
+          <p class="mono-num text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Mevcut Yöntem</p>
+          <h3 class="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            Excel, WhatsApp ve el makbuzu
+          </h3>
         </div>
 
         <ul class="mt-6 space-y-5 flex-1">
@@ -96,21 +96,25 @@ const agypropItems = [
         </ul>
       </div>
 
-      <!-- Sağ Kolon: AgyProp (Buzlu cam + pastel aura) -->
-      <div class="glass-card-featured overflow-hidden rounded-[26px] p-6 sm:p-8 flex flex-col">
-        <div class="pointer-events-none absolute -top-12 -right-8 h-48 w-48 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -bottom-12 left-8 h-44 w-44 rounded-full aura-orb-sand opacity-60" aria-hidden="true"></div>
-
-        <div class="relative z-10 border-b border-[var(--border-hairline)] pb-5">
-          <p class="text-xs font-medium text-[var(--accent-positive)]">AgyProp</p>
-          <h3 class="mt-1 text-lg font-semibold text-[var(--text-primary)]">Tek panelde otomatik apartman yönetimi</h3>
+      <!-- Sağ Kolon: AgyProp -->
+      <div class="glass-card-featured rounded-3xl p-6 sm:p-8 flex flex-col" data-reveal data-reveal-delay="2">
+        <div class="border-b border-[var(--border-hairline)] pb-5 flex items-center justify-between gap-2">
+          <div>
+            <p class="mono-num text-[11px] uppercase tracking-wider text-[var(--text-primary)] font-semibold">AgyProp</p>
+            <h3 class="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+              Tek platformda otomatik apartman yönetimi
+            </h3>
+          </div>
+          <span class="mono-num rounded-full bg-[var(--cta-bg)] px-3 py-1 text-[10px] font-semibold text-[var(--cta-text)] shrink-0">
+            Önerilen
+          </span>
         </div>
 
-        <ul class="relative z-10 mt-6 space-y-5 flex-1">
+        <ul class="mt-6 space-y-5 flex-1">
           {
             agypropItems.map((item) => (
               <li class="flex items-start gap-3">
-                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-positive)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <svg class="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-primary)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
                 </svg>
                 <div>

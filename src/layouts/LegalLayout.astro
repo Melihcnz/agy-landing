@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { SITE } from '../config/site';
+import TrustLegalNav from '../components/TrustLegalNav.astro';
+import { SITE, getVerifiedCompanyDetails, hasPendingLegalDetails } from '../config/site';
 
 interface Props {
   title: string;
@@ -11,49 +12,36 @@ interface Props {
 
 const { title, description, summary, canonicalPath } = Astro.props;
 const fullTitle = `${title} | ${SITE.brandName}`;
+const verified = getVerifiedCompanyDetails();
+const hasPendingDetails = hasPendingLegalDetails();
+const siteHost = SITE.siteUrl.replace(/^https?:\/\//, '');
 ---
 
 <BaseLayout title={fullTitle} description={description} canonicalPath={canonicalPath}>
   <section class="hero-atmosphere border-b border-[var(--border-hairline)]">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-16 sm:pb-12">
-      <nav aria-label="Sayfa yolu" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+      <nav aria-label="Sayfa yolu" class="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted)]">
         <a href="/" class="hover:text-[var(--text-primary)] transition-colors">Ana Sayfa</a>
         <span aria-hidden="true">/</span>
-        <span class="text-[var(--text-secondary)]">Yasal Belgeler</span>
+        <a href="/guvenlik" class="hover:text-[var(--text-primary)] transition-colors">Güvenlik &amp; KVKK</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--text-primary)] font-medium" aria-current="page">{title}</span>
       </nav>
 
-      <h1 class="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+      <p class="editorial-kicker">
+        Güvenlik &amp; Yasal Belgeler
+      </p>
+      <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
         {title}
       </h1>
-      <p class="mt-3 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
+      <p class="mt-3.5 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
         {summary}
       </p>
       <p class="mt-3 mono-num text-xs text-[var(--text-muted)]">
         Son güncelleme: {SITE.company.legalLastUpdated}
       </p>
 
-      <!-- Yasal sayfalar arası geçiş -->
-      <div class="mt-8 flex flex-wrap gap-2">
-        {
-          SITE.legalLinks.map((item) => {
-            const isActive = canonicalPath === item.href || canonicalPath === `${item.href}/`;
-            return (
-              <a
-                href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                class:list={[
-                  'rounded-full px-4 py-2 text-xs transition-colors',
-                  isActive
-                    ? 'btn-primary font-semibold'
-                    : 'btn-soft font-medium',
-                ]}
-              >
-                {item.label}
-              </a>
-            );
-          })
-        }
-      </div>
+      <TrustLegalNav currentPath={canonicalPath} />
     </div>
   </section>
 
@@ -61,58 +49,101 @@ const fullTitle = `${title} | ${SITE.brandName}`;
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <!-- Sağlayıcı / Veri Sorumlusu Bilgi Kartı -->
       <aside class="lg:col-span-4 lg:sticky lg:top-24">
-        <div class="glass-card rounded-[24px] p-6">
+        <div class="glass-card rounded-3xl p-6">
           <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Hizmet Sağlayıcı Bilgileri
           </h2>
-          <dl class="mt-4 space-y-3 text-sm">
-            <div>
-              <dt class="text-xs text-[var(--text-muted)]">Ünvan</dt>
-              <dd class="mt-0.5 font-medium text-[var(--text-primary)]">{SITE.company.legalName}</dd>
-            </div>
+          <dl class="mt-4 space-y-3.5 text-sm">
             <div>
               <dt class="text-xs text-[var(--text-muted)]">Marka / Platform</dt>
-              <dd class="mt-0.5 text-[var(--text-secondary)]">{SITE.company.tradeName} ({SITE.siteUrl.replace('https://', '')})</dd>
+              <dd class="mt-0.5 font-medium text-[var(--text-primary)]">
+                {SITE.company.tradeName} ({siteHost})
+              </dd>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <dt class="text-xs text-[var(--text-muted)]">Vergi Dairesi</dt>
-                <dd class="mt-0.5 text-[var(--text-secondary)]">{SITE.company.taxOffice}</dd>
-              </div>
-              <div>
-                <dt class="text-xs text-[var(--text-muted)]">Vergi No / TCKN</dt>
-                <dd class="mt-0.5 text-[var(--text-secondary)] mono-num">{SITE.company.taxNumber}</dd>
-              </div>
-            </div>
-            <div>
-              <dt class="text-xs text-[var(--text-muted)]">MERSİS</dt>
-              <dd class="mt-0.5 text-[var(--text-secondary)] mono-num">{SITE.company.mersisNumber}</dd>
-            </div>
-            <div>
-              <dt class="text-xs text-[var(--text-muted)]">Adres</dt>
-              <dd class="mt-0.5 text-[var(--text-secondary)] leading-relaxed">{SITE.company.address}</dd>
-            </div>
-            <div>
-              <dt class="text-xs text-[var(--text-muted)]">Telefon</dt>
-              <dd class="mt-0.5 text-[var(--text-secondary)] mono-num">{SITE.company.phone}</dd>
-            </div>
+            {
+              verified.legalName && (
+                <div>
+                  <dt class="text-xs text-[var(--text-muted)]">Ünvan</dt>
+                  <dd class="mt-0.5 font-medium text-[var(--text-primary)] leading-snug">{verified.legalName}</dd>
+                </div>
+              )
+            }
+            {
+              verified.taxOffice && (
+                <div>
+                  <dt class="text-xs text-[var(--text-muted)]">Vergi Dairesi</dt>
+                  <dd class="mt-0.5 text-[var(--text-secondary)]">{verified.taxOffice}</dd>
+                </div>
+              )
+            }
+            {
+              verified.taxNumber && (
+                <div>
+                  <dt class="text-xs text-[var(--text-muted)]">Vergi No / TCKN</dt>
+                  <dd class="mt-0.5 text-[var(--text-secondary)] mono-num">{verified.taxNumber}</dd>
+                </div>
+              )
+            }
+            {
+              verified.mersisNumber && (
+                <div>
+                  <dt class="text-xs text-[var(--text-muted)]">MERSİS</dt>
+                  <dd class="mt-0.5 text-[var(--text-secondary)] mono-num break-all">{verified.mersisNumber}</dd>
+                </div>
+              )
+            }
+            {
+              verified.address && (
+                <div>
+                  <dt class="text-xs text-[var(--text-muted)]">Adres</dt>
+                  <dd class="mt-0.5 text-[var(--text-secondary)] leading-relaxed">{verified.address}</dd>
+                </div>
+              )
+            }
+            {
+              verified.phone && (
+                <div>
+                  <dt class="text-xs text-[var(--text-muted)]">Telefon</dt>
+                  <dd class="mt-0.5 text-[var(--text-secondary)] mono-num">{verified.phone}</dd>
+                </div>
+              )
+            }
             <div>
               <dt class="text-xs text-[var(--text-muted)]">E-posta</dt>
               <dd class="mt-0.5">
                 <a
                   href={`mailto:${SITE.company.email}`}
-                  class="text-[var(--text-primary)] font-medium underline underline-offset-4 decoration-[var(--border-glass-hover)] hover:decoration-[var(--text-primary)] transition-colors"
+                  class="mono-num text-xs sm:text-sm text-[var(--text-primary)] font-medium underline underline-offset-4 decoration-[var(--border-glass-hover)] hover:decoration-[var(--text-primary)] transition-colors break-all"
                 >
                   {SITE.company.email}
                 </a>
               </dd>
             </div>
+            <div>
+              <dt class="text-xs text-[var(--text-muted)]">Web</dt>
+              <dd class="mt-0.5">
+                <a
+                  href={SITE.siteUrl}
+                  class="mono-num text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-glass-hover)] hover:decoration-[var(--text-primary)] transition-colors break-all"
+                >
+                  {SITE.siteUrl}
+                </a>
+              </dd>
+            </div>
           </dl>
+
+          {
+            hasPendingDetails && (
+              <p class="mt-5 pt-4 border-t border-[var(--border-hairline)] text-xs leading-relaxed text-[var(--text-muted)]">
+                Ticari ünvan, vergi ve fatura bilgileri abonelik sözleşmesi aşamasında paylaşılır.
+              </p>
+            )
+          }
         </div>
       </aside>
 
       <!-- Doküman İçeriği -->
-      <article class="lg:col-span-8 glass-card rounded-[24px] p-6 sm:p-10 legal-prose">
+      <article class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-10 legal-prose">
         <slot />
       </article>
     </div>

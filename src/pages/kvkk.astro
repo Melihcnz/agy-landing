@@ -1,6 +1,15 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { SITE } from '../config/site';
+import {
+  SITE,
+  getDisplayLegalName,
+  getVerifiedCompanyDetails,
+  hasPendingLegalDetails,
+} from '../config/site';
+
+const legalDisplayName = getDisplayLegalName('formal');
+const verified = getVerifiedCompanyDetails();
+const hasPendingDetails = hasPendingLegalDetails();
 ---
 
 <LegalLayout
@@ -11,10 +20,14 @@ import { SITE } from '../config/site';
 >
   <h2>1. Veri Sorumlusunun Kimliği</h2>
   <p>
-    6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, <strong>{SITE.brandName}</strong> ({SITE.siteUrl} ve {SITE.appUrl}) platformu kapsamında toplanan kişisel verileriniz, veri sorumlusu sıfatıyla <strong>{SITE.company.legalName}</strong> (“Şirket”) tarafından aşağıda açıklanan kapsamda işlenebilecektir.
+    6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, <strong>{SITE.brandName}</strong> ({SITE.siteUrl} ve {SITE.appUrl}) platformu kapsamında toplanan kişisel verileriniz, veri sorumlusu sıfatıyla <strong>{legalDisplayName}</strong> (“Sağlayıcı”) tarafından aşağıda açıklanan kapsamda işlenebilecektir.
   </p>
   <p>
-    Kurumsal ünvan, vergi kimlik, adres ve iletişim bilgileri bu sayfadaki “Hizmet Sağlayıcı Bilgileri” bölümünde yer almaktadır. Apartman ve site yöneticileri tarafından sisteme kaydedilen kat maliki/sakin verileri bakımından ilgili bina/site yönetimi “Veri Sorumlusu”, {SITE.brandName} ise teknik altyapıyı sağlayan “Veri İşleyen” sıfatını taşır.
+    {
+      hasPendingDetails
+        ? 'Hizmet sağlayıcı iletişim bilgileri bu sayfadaki “Hizmet Sağlayıcı Bilgileri” bölümünde yer almakta olup ticari ünvan, vergi ve fatura bilgileri abonelik sözleşmesi aşamasında paylaşılır.'
+        : 'Kurumsal ünvan, vergi kimlik, adres ve iletişim bilgileri bu sayfadaki “Hizmet Sağlayıcı Bilgileri” bölümünde yer almaktadır.'
+    } Apartman ve site yöneticileri tarafından sisteme kaydedilen kat maliki/sakin verileri bakımından ilgili bina/site yönetimi “Veri Sorumlusu”, {SITE.brandName} ise teknik altyapıyı sağlayan “Veri İşleyen” sıfatını taşır.
   </p>
 
   <h2>2. İşlenen Kişisel Veri Kategorileri</h2>
@@ -59,7 +72,7 @@ import { SITE } from '../config/site';
   </p>
 
   <h2>7. İlgili Kişinin KVKK Madde 11 Kapsamındaki Hakları</h2>
-  <p>KVKK’nın 11. maddesi uyarınca veri sorumlusu olarak Şirketimize başvurarak:</p>
+  <p>KVKK’nın 11. maddesi uyarınca veri sorumlusu olarak tarafımıza başvurarak:</p>
   <ul>
     <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme,</li>
     <li>İşlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
@@ -71,6 +84,6 @@ import { SITE } from '../config/site';
 
   <h2>8. Başvuru Yöntemi</h2>
   <p>
-    Yukarıda sayılan haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca kimliğinizi tevsik edici bilgilerle birlikte <a href={`mailto:${SITE.company.kvkkEmail}`}>{SITE.company.kvkkEmail}</a> e-posta adresine veya hizmet sağlayıcı adresimize yazılı olarak iletebilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+    Yukarıda sayılan haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca kimliğinizi tevsik edici bilgilerle birlikte <a href={`mailto:${SITE.company.kvkkEmail}`}>{SITE.company.kvkkEmail}</a> e-posta adresine{verified.address ? ' veya hizmet sağlayıcı adresimize' : ''} yazılı olarak iletebilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
   </p>
 </LegalLayout>

@@ -1,0 +1,52 @@
+---
+/**
+ * Hafif Lightbox (Tam Boyut Ekran Görüntüsü Büyütme) Katmanı:
+ * - [data-lightbox-trigger] butonlarına tıklandığında açılır
+ * - Escape tuşu, kapatma butonu veya arka plan tıklaması ile kapanır
+ * - Sıkı CSP uyumlu: JS davranışı src/scripts/interactive.ts içinde yönetilir
+ */
+---
+
+<div
+  id="product-lightbox"
+  data-lightbox
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="lightbox-title"
+  hidden
+  class="product-lightbox fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
+>
+  <div
+    data-lightbox-backdrop
+    class="product-lightbox-backdrop absolute inset-0 bg-[#06080e]/88 backdrop-blur-md"
+    aria-hidden="true"
+  ></div>
+
+  <div class="product-lightbox-dialog relative z-10 flex max-h-full max-w-full flex-col items-center">
+    <div class="mb-3 flex w-full items-center justify-between gap-4 px-1">
+      <div class="min-w-0">
+        <p id="lightbox-title" data-lightbox-title class="text-sm font-medium text-[#f5f5f2] truncate"></p>
+        <p data-lightbox-subtitle class="text-xs text-[#9ca3af] truncate"></p>
+      </div>
+      <button
+        type="button"
+        data-lightbox-close
+        aria-label="Önizlemeyi kapat"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-[#f5f5f2] hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+      >
+        <span>Kapat</span>
+        <kbd class="mono-num hidden sm:inline rounded border border-white/20 px-1.5 py-0.5 text-[10px] text-[#cbd5e1]">
+          ESC
+        </kbd>
+      </button>
+    </div>
+
+    <figure class="overflow-hidden rounded-2xl border border-white/15 bg-[#0b0d12] shadow-[0_36px_100px_-16px_rgba(0,0,0,0.85)]">
+      <img
+        data-lightbox-image
+        alt=""
+        class="block max-h-[80dvh] max-w-[92vw] w-auto h-auto object-contain select-none"
+      />
+    </figure>
+  </div>
+</div>

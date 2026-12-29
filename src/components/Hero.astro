@@ -1,51 +1,175 @@
 ---
 import { SITE } from '../config/site';
 import DashboardMockup from './DashboardMockup.astro';
+
+interface ModuleIconItem {
+  label: string;
+  href: string;
+  icon: 'vault' | 'units' | 'parking' | 'chart' | 'tender' | 'scale' | 'shield' | 'mobile';
+  showcaseTab?: string;
+}
+
+const moduleIcons: readonly ModuleIconItem[] = [
+  { label: 'Çoklu Kasa', href: '#ozellikler', showcaseTab: 'ana-ekran', icon: 'vault' },
+  { label: 'Daire & Bölümler', href: '#ozellikler', showcaseTab: 'daire-ve-bolumler', icon: 'units' },
+  { label: 'Araç & Otopark', href: '#ozellikler', showcaseTab: 'arac-ve-otopark', icon: 'parking' },
+  { label: 'Analiz', href: '#ozellikler', showcaseTab: 'analiz-ve-grafikler', icon: 'chart' },
+  { label: '3 Teklif İhale', href: '#ozellikler', showcaseTab: 'teklif-ve-ihale', icon: 'tender' },
+  { label: 'KMK Uyumu', href: '/araclar/gecikme-tazminati', icon: 'scale' },
+  { label: 'KVKK Maske', href: '/guvenlik', icon: 'shield' },
+  { label: 'Android & iOS', href: '#mobil-uygulama', icon: 'mobile' },
+];
 ---
 
-<section class="relative overflow-hidden hero-atmosphere">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28 lg:pt-28 lg:pb-32">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-      <!-- Sol: Ferah Başlık, Açıklama & Kapsül CTA -->
-      <div class="lg:col-span-6 text-left">
-        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-[-0.03em] leading-[1.09] text-[var(--text-primary)]">
-          Apartman ve site yönetimini tek panelde sadeleştirin.
-        </h1>
+<section class="relative pt-14 sm:pt-20 lg:pt-22 pb-16 sm:pb-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <!-- Referans Görsel 1: Ferah, Orta Kalınlıkta Siyah Başlık + Tek Siyah Hap + Metin Linki + Beyaz Geçiş Şeridi -->
+    <div class="mx-auto max-w-4xl text-center">
+      <h1 class="mx-auto text-[clamp(2.35rem,5.2vw,4.35rem)] font-medium tracking-[-0.038em] leading-[1.08] text-[var(--text-primary)]">
+        <span class="block lg:whitespace-nowrap">Apartman ve site yönetimini</span>
+        <span class="block lg:whitespace-nowrap">tek platformda sadeleştirin.</span>
+      </h1>
 
-        <p class="mt-6 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl">
-          Aidat tahakkuku, otomatik FIFO borç mahsubu, A5 PDF tahsilat makbuzu ve KVKK uyumlu pano icmali tek sistemde. Excel tablolarını ve dağınık dekont takibini bırakın.
-        </p>
+      <p class="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed font-normal">
+        Çoklu kasa, otomatik FIFO borç kapama, 3 teklifli ihale, nakit akışı analizleri ve KVKK maskeli raporlama — Web, Android ve iOS’ta eşzamanlı.
+      </p>
 
-        <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <a
-            href={SITE.registerUrl}
-            class="btn-primary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
-          >
-            <span>14 Gün Ücretsiz Dene</span>
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </a>
-          <a
-            href="#fiyatlandirma"
-            class="btn-soft inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-medium"
-          >
-            Paketleri İncele
-          </a>
-        </div>
-
-        <p class="mt-5 text-xs text-[var(--text-muted)]">
-          14 gün ücretsiz deneme · Kredi kartı gerekmez · İstediğiniz zaman iptal
-        </p>
+      <!-- Ana Aksiyon: 1 Dolgun Siyah Hap + Sade Metin Aksiyonu -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <a
+          href={SITE.registerUrl}
+          class="btn-primary inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium"
+        >
+          <span>Ücretsiz Başla</span>
+          <span aria-hidden="true" class="text-sm leading-none">&#8595;</span>
+        </a>
+        <a
+          href={SITE.appUrl}
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] hover:opacity-70 transition-opacity py-2"
+        >
+          <span>Web panelini aç</span>
+          <span aria-hidden="true" class="text-xs">&#8599;</span>
+        </a>
       </div>
 
-      <!-- Sağ: Buzlu Cam & Pastel Aura 3 Sekmeli Panel -->
-      <div class="lg:col-span-6">
-        <DashboardMockup />
+      <!-- Beyaz Yumuşak Gölgeli Tek Satır Yuvarlak Hap Geçiş Şeridi -->
+      <div class="mt-8 flex justify-center">
+        <a
+          href="#nasil-calisir"
+          class="group inline-flex max-w-full items-center gap-3 rounded-full border border-[var(--border-glass-outer)] bg-[var(--bg-elevated)] py-2 pl-2.5 pr-2 shadow-[var(--shadow-card)] backdrop-blur-md transition-all hover:border-[var(--border-glass-hover)] hover:shadow-[var(--shadow-glass)]"
+        >
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-track)] text-[var(--text-primary)]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path stroke-linecap="round" d="M4 10h16M10 4v16" />
+            </svg>
+          </span>
+          <span class="text-left text-xs sm:text-[13.5px] font-medium text-[var(--text-primary)] leading-snug">
+            Mevcut Excel tablolarınızdan dakikalar içinde AgyProp’a geçin
+          </span>
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-track)] text-[var(--text-primary)] transition-transform group-hover:translate-x-0.5">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Referans Görsel 1 & 2: İlk Ekranın Altından İçeri Taşan Yüzen Koyu Obsidyen Ürün Penceresi -->
+    <div id="ozellikler" class="mt-12 sm:mt-14 scroll-mt-24">
+      <DashboardMockup />
+    </div>
+
+    <!-- Referans Görsel 2: Ortalı Beyaz Hap Buton -->
+    <div class="mt-9 flex justify-center">
+      <a
+        href="#roller"
+        class="btn-soft inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-medium shadow-[var(--shadow-card)]"
+      >
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M4 3.2a.75.75 0 0 1 1.13-.65l8.2 4.8a.75.75 0 0 1 0 1.3l-8.2 4.8A.75.75 0 0 1 4 12.8V3.2Z" />
+        </svg>
+        <span>Canlı Turu İncele</span>
+      </a>
+    </div>
+
+    <!-- Referans Görsel 2: 8 Adet Beyaz Yuvarlak Kare Modül İkon Şeridi -->
+    <div class="mx-auto mt-14 sm:mt-16 max-w-4xl">
+      <div class="grid grid-cols-4 lg:grid-cols-8 gap-x-3 gap-y-6 sm:gap-x-5">
+        {
+          moduleIcons.map((item) => (
+            <a
+              href={item.href}
+              data-showcase-jump={item.showcaseTab}
+              class="group flex flex-col items-center gap-2.5 text-center focus:outline-none"
+            >
+              <span class="module-icon-tile flex h-14 w-14 items-center justify-center rounded-2xl">
+                {item.icon === 'vault' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path stroke-linecap="round" d="M3 10h18M7 15h4" />
+                  </svg>
+                )}
+                {item.icon === 'units' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 20V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14M3 20h18" />
+                    <path stroke-linecap="round" d="M9 8.5h1.5M13.5 8.5H15M9 12.5h1.5M13.5 12.5H15M10.5 20v-3.5h3V20" />
+                  </svg>
+                )}
+                {item.icon === 'parking' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 11.5 6.8 6.8A2 2 0 0 1 8.67 5.5h6.66a2 2 0 0 1 1.87 1.3L19 11.5" />
+                    <rect x="3.5" y="11.5" width="17" height="6" rx="2" />
+                    <path stroke-linecap="round" d="M6.5 17.5V19M17.5 17.5V19M7 14.5h1.5M15.5 14.5H17" />
+                  </svg>
+                )}
+                {item.icon === 'scale' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16M7 20h10M5 8h14M6 8l-2.5 5.5a3 3 0 0 0 5 0L6 8Zm12 0-2.5 5.5a3 3 0 0 0 5 0L18 8Z" />
+                  </svg>
+                )}
+                {item.icon === 'tender' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3" />
+                    <rect x="9" y="3" width="6" height="4" rx="1.2" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 13 2 2 4-4" />
+                  </svg>
+                )}
+                {item.icon === 'chart' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4M12 15V7M17 15v-6" />
+                  </svg>
+                )}
+                {item.icon === 'shield' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6.2V12c0 4.8 3.2 8.7 7.5 10 4.3-1.3 7.5-5.2 7.5-10V6.2L12 3Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.8 1.8 3.6-3.8" />
+                  </svg>
+                )}
+                {item.icon === 'mobile' && (
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                    <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+                    <path stroke-linecap="round" d="M10.5 18h3" />
+                  </svg>
+                )}
+              </span>
+              <span class="text-[11.5px] font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors leading-tight">
+                {item.label}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 text-center">
+        <a
+          href="#moduller"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+        >
+          <span>Tüm özelliklere göz at</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     </div>
   </div>

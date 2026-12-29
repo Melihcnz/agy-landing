@@ -1,53 +1,44 @@
 ---
 import { SITE } from '../config/site';
 
-const currentYear = new Date().getFullYear();
+const resourceLinks = [
+  { label: 'Güvenlik & KVKK', href: '/guvenlik' },
+  { label: 'Fiyatlandırma', href: '/#fiyatlandirma' },
+  { label: 'Panele Giriş', href: SITE.loginUrl },
+  { label: 'Ücretsiz Başla', href: SITE.registerUrl },
+  { label: 'İletişim', href: '/iletisim' },
+] as const;
+
+const bottomLegalLinks = [
+  { label: 'AgyProp Hakkında', href: '/guvenlik' },
+  { label: 'KMK Araçları', href: '/araclar/gecikme-tazminati' },
+  { label: 'KVKK', href: '/kvkk' },
+  { label: 'Gizlilik', href: '/gizlilik-politikasi' },
+  { label: 'Şartlar', href: '/mesafeli-satis-sozlesmesi' },
+] as const;
 ---
 
-<footer class="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-      <!-- Marka Özeti -->
-      <div class="sm:col-span-2 lg:col-span-4 space-y-4">
-        <a href="/" class="inline-flex items-center gap-2.5">
-          <span class="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-glass-strong)]">
-            <svg class="h-[18px] w-[18px]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <path d="M16 48V24.5L32 15L48 24.5V48" stroke="var(--accent-positive)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M12 48H52" stroke="var(--accent-positive)" stroke-width="4" stroke-linecap="round" />
-              <rect x="25" y="26" width="5" height="5" rx="1.2" fill="var(--text-primary)" />
-              <rect x="34" y="26" width="5" height="5" rx="1.2" fill="var(--text-primary)" />
-              <rect x="25" y="34" width="5" height="5" rx="1.2" fill="var(--accent-positive)" />
-              <rect x="34" y="34" width="5" height="5" rx="1.2" fill="var(--accent-positive)" />
-            </svg>
-          </span>
-          <span class="font-display text-base font-semibold tracking-tight text-[var(--text-primary)]">
-            {SITE.brandName}
-          </span>
-        </a>
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
-          Apartman ve site yöneticileri için KMK uyumlu aidat takibi, otomatik FIFO mahsup, A5 PDF makbuz ve KVKK maskeli yönetim platformu.
-        </p>
-        <div class="space-y-1 text-xs text-[var(--text-muted)]">
-          <p>
-            <a
-              href={`mailto:${SITE.company.email}`}
-              class="text-[var(--text-primary)] font-medium hover:opacity-80 transition-opacity"
-            >
-              {SITE.company.email}
-            </a>
-          </p>
-          <p class="mono-num">yonetim.melihcanaz.tr</p>
-        </div>
-      </div>
+<footer class="footer-sky-atmosphere relative z-10 overflow-hidden">
+  <!-- Footer Üzerinde Parıldayan İnce Beyaz Dalgalı Nokta Perdesi (Yalnızca Görünürken Aktif) -->
+  <canvas
+    data-antigravity-field
+    class="pointer-events-none absolute inset-0 z-0 block h-full w-full select-none"
+    aria-hidden="true"
+  ></canvas>
 
-      <!-- Ürün -->
-      <div class="lg:col-span-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Ürün</h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
+  <!-- Üst Bölüm: Referans Görseldeki Gibi Kompakt Ortalı 3 Sade Link Sütunu -->
+  <div class="relative z-10 mx-auto max-w-6xl px-6 sm:px-8 pt-20 sm:pt-28 pb-10 sm:pb-14">
+    <div class="mx-auto grid max-w-3xl grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-12 lg:translate-x-10">
+      <!-- Sütun 1: Ürün -->
+      <div>
+        <h3 class="text-[13px] font-normal text-[var(--text-primary)]/75">
+          Ürün
+        </h3>
+        <ul class="mt-5 space-y-2.5 text-[13px] font-medium text-[var(--text-primary)]">
           {
             SITE.footerColumns.product.map((item) => (
               <li>
-                <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
+                <a href={item.href} class="hover:opacity-65 transition-opacity">
                   {item.label}
                 </a>
               </li>
@@ -56,14 +47,16 @@ const currentYear = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Ücretsiz Araçlar -->
-      <div class="lg:col-span-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Ücretsiz Araçlar</h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
+      <!-- Sütun 2: KMK Araçları -->
+      <div>
+        <h3 class="text-[13px] font-normal text-[var(--text-primary)]/75">
+          KMK Araçları
+        </h3>
+        <ul class="mt-5 space-y-2.5 text-[13px] font-medium text-[var(--text-primary)]">
           {
             SITE.footerColumns.tools.map((item) => (
               <li>
-                <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
+                <a href={item.href} class="hover:opacity-65 transition-opacity">
                   {item.label}
                 </a>
               </li>
@@ -72,30 +65,16 @@ const currentYear = new Date().getFullYear();
         </ul>
       </div>
 
-      <!-- Kurumsal & Güvenlik -->
-      <div class="lg:col-span-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Kurumsal</h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
+      <!-- Sütun 3: Kaynaklar -->
+      <div>
+        <h3 class="text-[13px] font-normal text-[var(--text-primary)]/75">
+          Kaynaklar
+        </h3>
+        <ul class="mt-5 space-y-2.5 text-[13px] font-medium text-[var(--text-primary)]">
           {
-            SITE.footerColumns.company.map((item) => (
+            resourceLinks.map((item) => (
               <li>
-                <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <!-- Yasal -->
-      <div class="lg:col-span-2">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">Yasal</h3>
-        <ul class="mt-4 space-y-2.5 text-sm text-[var(--text-secondary)]">
-          {
-            SITE.legalLinks.map((item) => (
-              <li>
-                <a href={item.href} class="hover:text-[var(--text-primary)] transition-colors">
+                <a href={item.href} class="hover:opacity-65 transition-opacity">
                   {item.label}
                 </a>
               </li>
@@ -104,10 +83,89 @@ const currentYear = new Date().getFullYear();
         </ul>
       </div>
     </div>
+  </div>
 
-    <div class="mt-12 pt-6 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-      <p>&copy; {currentYear} {SITE.brandName}. Tüm hakları saklıdır.</p>
-      <p class="truncate max-w-full">{SITE.company.legalName} · melihcanaz.tr</p>
+  <!-- İmza Detay: Referans AntigravitY Oranında Dev, Düz Saf Siyah, Son Harfleri Havalanan AgyProp -->
+  <div class="relative z-10 mx-auto w-[86%] max-w-[1360px] pt-6 sm:pt-10 pb-14 sm:pb-20 lg:pb-24" aria-hidden="true">
+    <svg
+      viewBox="0 0 1000 264"
+      preserveAspectRatio="xMidYMid meet"
+      class="block w-full h-auto overflow-visible select-none text-[var(--text-primary)]"
+      role="presentation"
+      data-footer-wordmark
+    >
+      <g
+        fill="currentColor"
+        style="font-family: var(--font-display); font-weight: 500; font-size: 222px; letter-spacing: -0.045em;"
+      >
+        <text data-wm-stem x="56" y="206">AgyPr</text>
+        <g transform="translate(0, -10) rotate(-3 718 158)">
+          <text data-wm-o x="646" y="206">o</text>
+        </g>
+        <g transform="translate(2, -32) rotate(5.8 858 154)">
+          <text data-wm-p x="790" y="206">p</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Tam Genişlikte Çok İnce Yatay Çizgi + Tek Satır Alt Çubuk -->
+  <div class="relative z-10 w-full border-t border-[var(--border-hairline)]">
+    <div class="mx-auto max-w-[1380px] px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Sol: Büyük AgyProp + Sade Yatay Yasal Linkler -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-6 gap-y-2">
+        <a
+          href="/"
+          class="font-display text-[17px] font-medium tracking-[-0.025em] text-[var(--text-primary)] mr-1"
+        >
+          {SITE.brandName}
+        </a>
+        {
+          bottomLegalLinks.map((item) => (
+            <a
+              href={item.href}
+              class="text-[12.5px] font-normal text-[var(--text-primary)]/85 hover:text-[var(--text-primary)] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Sağ: Referanstaki Gibi Sade Dolgun Monokrom İkonlar -->
+      <div class="flex items-center gap-4 text-[var(--text-primary)]">
+        <a
+          href={SITE.appUrl}
+          aria-label="AgyProp Web Paneli"
+          title="yonetim.melihcanaz.tr"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-md hover:opacity-65 transition-opacity"
+        >
+          <svg class="h-[15px] w-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.5 9h17M3.5 15h17M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+          </svg>
+        </a>
+        <a
+          href={`mailto:${SITE.company.email}`}
+          aria-label="E-posta ile iletişim"
+          title={SITE.company.email}
+          class="inline-flex h-7 w-7 items-center justify-center rounded-md hover:opacity-65 transition-opacity"
+        >
+          <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4.5 5A2.5 2.5 0 0 0 2 7.5v9A2.5 2.5 0 0 0 4.5 19h15a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 19.5 5h-15Zm0 2h15a.5.5 0 0 1 .27.08L12 12.26 4.23 7.08A.5.5 0 0 1 4.5 7Z" />
+          </svg>
+        </a>
+        <a
+          href="/guvenlik"
+          aria-label="Güvenlik ve KVKK Mimarisi"
+          title="Güvenlik ve KVKK"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-md hover:opacity-65 transition-opacity"
+        >
+          <svg class="h-[16px] w-[16px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.25 4.25 5.6v5.95c0 5.05 3.3 9.45 7.75 10.7 4.45-1.25 7.75-5.65 7.75-10.7V5.6L12 2.25Zm3.53 7.53a.75.75 0 0 0-1.06-1.06l-3.72 3.72-1.47-1.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l4.25-4.25Z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </footer>

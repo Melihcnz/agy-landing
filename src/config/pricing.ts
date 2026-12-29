@@ -180,3 +180,44 @@ export function getPlanDisplayMetrics(plan: PublicPlan, cycle: BillingCycle) {
     savingsBadge: null as string | null,
   };
 }
+
+/**
+ * SSR (PlanCalculator.astro) ve CSR (interactive.ts) arasında kuruş bazlı
+ * aylık maliyet ve slider ölçeği için tek doğru kaynak.
+ * - Bina slider'ı: 0 -> 1, 50 -> 25 (orta etiket), 100 -> 200
+ * - Daire slider'ı: 0 -> 10, 25 -> 250, 50 -> 1.500 (orta etiket), 100 -> 15.000
+ */
+export function getMonthlyBasisKurus(plan: PublicPlan, cycle: BillingCycle): number {
+  const monthlyKurus = Math.max(0, plan.monthlyPriceKurus);
+  if (cycle === 'YEARLY') {
+    const yearlyKurus = plan.yearlyPriceKurus > 0 ? plan.yearlyPriceKurus : monthlyKurus * 10;
+    return Math.round(yearlyKurus / 12);
+  }
+  return monthlyKurus;
+}
+
+export function sliderToBuildings(pos: number): number {
+  const clamped = Math.max(0, Math.min(100, pos));
+  if (clamped <= 50) return Math.round(1 + (clamped / 50) * 24);
+  return Math.round(25 + ((clamped - 50) / 50) * 175);
+}
+
+export function buildingsToSlider(val: number): number {
+  const clamped = Math.max(1, Math.min(200, val));
+  if (clamped <= 25) return Math.round(((clamped - 1) / 24) * 50);
+  return Math.round(50 + ((clamped - 25) / 175) * 50);
+}
+
+export function sliderToUnits(pos: number): number {
+  const clamped = Math.max(0, Math.min(100, pos));
+  if (clamped <= 25) return Math.round((10 + (clamped / 25) * 240) / 2) * 2;
+  if (clamped <= 50) return Math.round((250 + ((clamped - 25) / 25) * 1250) / 10) * 10;
+  return Math.round((1500 + ((clamped - 50) / 50) * 13500) / 100) * 100;
+}
+
+export function unitsToSlider(val: number): number {
+  const clamped = Math.max(10, Math.min(15000, val));
+  if (clamped <= 250) return Math.round(((clamped - 10) / 240) * 25);
+  if (clamped <= 1500) return Math.round(25 + ((clamped - 250) / 1250) * 25);
+  return Math.round(50 + ((clamped - 1500) / 13500) * 50);
+}

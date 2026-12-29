@@ -1,10 +1,15 @@
 import { SITE, buildRegisterUrl, type BillingCycle } from '../config/site';
 import {
   FALLBACK_PLANS_DATA,
+  buildingsToSlider,
   formatCurrencySymbol,
   formatKurusToAmount,
   formatLimitLabel,
+  getMonthlyBasisKurus,
   getPlanDisplayMetrics,
+  sliderToBuildings,
+  sliderToUnits,
+  unitsToSlider,
   type PublicPlan,
   type PublicPlansApiResponse,
   type PublicPlansPayload,
@@ -64,13 +69,300 @@ function flashButtonLabel(button: HTMLButtonElement, successText: string): void 
 }
 
 /* ============================================================================
-   1. SEKMELİ PANELLER (Hero 3-Sekme & Rol Bazlı Ürün Turu)
+   0. YUMUŞAK SCROLL-REVEAL & NAVBAR AKTİF BÖLÜM VURGUSU
+   ============================================================================ */
+function initScrollReveal(): void {
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  if (targets.length === 0) return;
+
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+    return;
+  }
+
+  function revealElement(el: HTMLElement): void {
+    if (!el.classList.contains('reveal-ready')) return;
+    el.classList.remove('reveal-ready');
+    el.classList.add('reveal-animating');
+
+    let cleaned = false;
+    const cleanup = (): void => {
+      if (cleaned) return;
+      cleaned = true;
+      el.classList.remove('reveal-animating');
+      el.removeEventListener('transitionend', onTransitionEnd);
+    };
+
+    const onTransitionEnd = (event: TransitionEvent): void => {
+      if (event.target !== el) return;
+      if (event.propertyName === 'opacity' || event.propertyName === 'transform') {
+        cleanup();
+      }
+    };
+
+    el.addEventListener('transitionend', onTransitionEnd);
+    // Güvenli temizlik (maks. gecikme 275ms + geçiş 480ms + pay)
+    window.setTimeout(cleanup, 900);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        observer.unobserve(el);
+        revealElement(el);
+      }
+    },
+    { threshold: 0.04, rootMargin: '0px 0px -24px 0px' },
+  );
+
+  // Gözlemci alt eşiğiyle (-24px) hizalı katlama sınırı; görünür alandakileri asla gizleme
+  const foldY = Math.max(0, window.innerHeight - 16);
+  for (const el of targets) {
+    if (el.getBoundingClientRect().top > foldY) {
+      el.classList.add('reveal-ready');
+      observer.observe(el);
+    }
+  }
+}
+
+function initNavbarScrollSpy(): void {
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
+  if (navLinks.length === 0) return;
+
+  const sectionMap = new Map<string, HTMLAnchorElement>();
+  const sections: HTMLElement[] = [];
+
+  for (const link of navLinks) {
+    const id = link.dataset.navSection;
+    if (!id) continue;
+    const sectionEl = document.getElementById(id);
+    if (sectionEl) {
+      sectionMap.set(id, link);
+      sections.push(sectionEl);
+    }
+  }
+
+  if (sections.length === 0) return;
+
+  let rafScheduled = false;
+
+  function syncActiveLink(): void {
+    rafScheduled = false;
+    const headerOffset = 104;
+    const probeY = headerOffset + window.innerHeight * 0.22;
+    let activeId: string | null = null;
+
+    for (const sec of sections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom > headerOffset) {
+        activeId = sec.id;
+      }
+    }
+
+    for (const [id, link] of sectionMap.entries()) {
+      link.classList.toggle('is-active', activeId !== null && id === activeId);
+    }
+  }
+
+  function scheduleSync(): void {
+    if (rafScheduled) return;
+    rafScheduled = true;
+    window.requestAnimationFrame(syncActiveLink);
+  }
+
+  window.addEventListener('scroll', scheduleSync, { passive: true });
+  window.addEventListener('resize', scheduleSync, { passive: true });
+  syncActiveLink();
+}
+
+/* ============================================================================
+   1. GERÇEK ÜRÜN VİTRİNİ SEKMELERİ (Opacity Geçişli) & LIGHTBOX
+   ============================================================================ */
+function initProductShowcase(): void {
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]'));
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-showcase-slide]'));
+  if (tabs.length === 0 || slides.length === 0) return;
+
+  const descriptionEl = document.querySelector<HTMLElement>('[data-showcase-description]');
+  const expandBtn = document.querySelector<HTMLButtonElement>('[data-showcase-expand]');
+  const jumpLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-showcase-jump]'));
+
+  function activateSlide(slideKey: string, centerTab = false): void {
+    let activeTab: HTMLButtonElement | null = null;
+    for (const tab of tabs) {
+      const isSelected = tab.dataset.showcaseTab === slideKey;
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.classList.toggle('capsule-active', isSelected);
+      tab.classList.toggle('capsule-inactive', !isSelected);
+      if (isSelected) activeTab = tab;
+    }
+
+    if (centerTab && activeTab && typeof activeTab.scrollIntoView === 'function') {
+      activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    for (const slide of slides) {
+      const isTarget = slide.dataset.showcaseSlide === slideKey;
+      slide.classList.toggle('is-active', isTarget);
+      slide.setAttribute('aria-hidden', String(!isTarget));
+      const trigger = slide.querySelector<HTMLButtonElement>('[data-lightbox-trigger]');
+      if (trigger) {
+        trigger.tabIndex = isTarget ? 0 : -1;
+      }
+
+      if (isTarget) {
+        const img = slide.querySelector<HTMLImageElement>('img');
+        if (img && img.loading === 'lazy' && !img.complete) {
+          img.loading = 'eager';
+        }
+        if (descriptionEl && slide.dataset.slideDescription) {
+          descriptionEl.textContent = slide.dataset.slideDescription;
+        }
+        if (expandBtn) {
+          if (slide.dataset.slideSrc) expandBtn.dataset.lightboxSrc = slide.dataset.slideSrc;
+          if (slide.dataset.slideAlt) expandBtn.dataset.lightboxAlt = slide.dataset.slideAlt;
+          if (slide.dataset.slideTitle) expandBtn.dataset.lightboxTitle = slide.dataset.slideTitle;
+          if (slide.dataset.slideDescription) {
+            expandBtn.dataset.lightboxSubtitle = slide.dataset.slideDescription;
+          }
+        }
+      }
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.showcaseTab;
+      if (key) activateSlide(key, true);
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex: number | null = null;
+      if (event.key === 'ArrowRight') {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === 'Home') {
+        nextIndex = 0;
+      } else if (event.key === 'End') {
+        nextIndex = tabs.length - 1;
+      }
+      if (nextIndex === null) return;
+      event.preventDefault();
+      const nextTab = tabs[nextIndex];
+      const nextKey = nextTab?.dataset.showcaseTab;
+      if (nextTab && nextKey) {
+        activateSlide(nextKey, true);
+        nextTab.focus();
+      }
+    });
+  });
+
+  jumpLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const targetTab = link.dataset.showcaseJump;
+      if (!targetTab) return;
+      event.preventDefault();
+      activateSlide(targetTab, true);
+      const showcaseAnchor = document.getElementById('ozellikler');
+      showcaseAnchor?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+function initProductLightbox(): void {
+  const modal = document.querySelector<HTMLElement>('[data-lightbox]');
+  if (!modal) return;
+
+  const imgEl = modal.querySelector<HTMLImageElement>('[data-lightbox-image]');
+  const titleEl = modal.querySelector<HTMLElement>('[data-lightbox-title]');
+  const subtitleEl = modal.querySelector<HTMLElement>('[data-lightbox-subtitle]');
+  const closeBtn = modal.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+  const backdrop = modal.querySelector<HTMLElement>('[data-lightbox-backdrop]');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]'));
+
+  if (!imgEl || triggers.length === 0) return;
+
+  let activeTrigger: HTMLButtonElement | null = null;
+  let closeTimer: number | null = null;
+
+  const prefersReducedMotion = (): boolean =>
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function openLightbox(trigger: HTMLButtonElement): void {
+    const src = trigger.dataset.lightboxSrc;
+    if (!src || !modal || !imgEl) return;
+
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+
+    activeTrigger = trigger;
+    imgEl.src = src;
+    imgEl.alt = trigger.dataset.lightboxAlt ?? '';
+    if (titleEl) titleEl.textContent = trigger.dataset.lightboxTitle ?? '';
+    if (subtitleEl) subtitleEl.textContent = trigger.dataset.lightboxSubtitle ?? '';
+
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+
+    window.requestAnimationFrame(() => {
+      modal.classList.add('is-open');
+      closeBtn?.focus();
+    });
+  }
+
+  function closeLightbox(): void {
+    if (!modal || modal.hidden) return;
+    modal.classList.remove('is-open');
+    document.documentElement.style.overflow = '';
+
+    const finishClose = (): void => {
+      modal.hidden = true;
+      if (imgEl) imgEl.removeAttribute('src');
+      activeTrigger?.focus();
+      activeTrigger = null;
+    };
+
+    if (prefersReducedMotion()) {
+      finishClose();
+    } else {
+      closeTimer = window.setTimeout(() => {
+        closeTimer = null;
+        finishClose();
+      }, 220);
+    }
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => openLightbox(trigger));
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) {
+      event.preventDefault();
+      closeLightbox();
+    }
+  });
+}
+
+/* ============================================================================
+   1B. SEKMELİ PANELLER (Rol Bazlı Ürün Turu)
    ============================================================================ */
 function initTabGroup(
   tabSelector: string,
   panelSelector: string,
-  tabDataAttr: 'mockupTab' | 'roleTab',
-  panelDataAttr: 'mockupPanel' | 'rolePanel',
+  tabDataAttr: 'roleTab',
+  panelDataAttr: 'rolePanel',
 ): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(tabSelector));
   const panels = Array.from(document.querySelectorAll<HTMLElement>(panelSelector));
@@ -159,7 +451,7 @@ function createCheckIcon(isRecommended: boolean): SVGSVGElement {
   svg.setAttribute(
     'class',
     isRecommended
-      ? 'h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5'
+      ? 'h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5'
       : 'h-4 w-4 shrink-0 text-[var(--text-muted)] mt-0.5',
   );
   svg.setAttribute('viewBox', '0 0 20 20');
@@ -190,41 +482,32 @@ function buildPlanCard(
   const card = document.createElement('article');
   card.setAttribute('data-plan-code', plan.code);
   card.className = isRecommended
-    ? 'glass-card-featured relative overflow-hidden flex flex-col rounded-[26px] p-6 sm:p-7'
-    : 'glass-card glass-card-hover relative flex flex-col rounded-[26px] p-6 sm:p-7';
+    ? 'glass-card-featured relative flex flex-col rounded-3xl p-6 sm:p-7'
+    : 'glass-card glass-card-hover relative flex flex-col rounded-3xl p-6 sm:p-7';
 
   if (isCalculatorMatch) {
-    card.classList.add('ring-2', 'ring-[var(--accent-positive)]');
-  }
-
-  if (isRecommended) {
-    const orbMint = document.createElement('div');
-    orbMint.className = 'pointer-events-none absolute -top-12 -right-8 h-40 w-40 rounded-full aura-orb-mint opacity-70';
-    orbMint.setAttribute('aria-hidden', 'true');
-    card.appendChild(orbMint);
-
-    const orbSand = document.createElement('div');
-    orbSand.className = 'pointer-events-none absolute -bottom-10 -left-8 h-36 w-36 rounded-full aura-orb-sand opacity-65';
-    orbSand.setAttribute('aria-hidden', 'true');
-    card.appendChild(orbSand);
+    card.classList.add(
+      'border-[var(--text-primary)]',
+      'shadow-[0_0_0_4px_var(--accent-positive-soft)]',
+    );
   }
 
   const content = document.createElement('div');
-  content.className = 'relative z-10 flex flex-col flex-1';
+  content.className = 'flex flex-col flex-1';
 
   const header = document.createElement('div');
   const titleRow = document.createElement('div');
   titleRow.className = 'flex items-center justify-between gap-2';
 
   const title = document.createElement('h3');
-  title.className = 'text-base font-semibold text-[var(--text-primary)]';
+  title.className = 'text-base font-semibold tracking-[-0.015em] text-[var(--text-primary)]';
   title.textContent = plan.name;
   titleRow.appendChild(title);
 
   if (isRecommended) {
     const recTag = document.createElement('span');
     recTag.className =
-      'rounded-full bg-[var(--warm-pill-bg)] px-3 py-0.5 text-[11px] font-semibold text-[var(--warm-pill-text)] shrink-0';
+      'rounded-full bg-[var(--cta-bg)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--cta-text)] shrink-0';
     recTag.textContent = 'Önerilen';
     titleRow.appendChild(recTag);
   }
@@ -256,7 +539,7 @@ function buildPlanCard(
   priceRow.appendChild(currencySpan);
 
   const amountSpan = document.createElement('span');
-  amountSpan.className = 'mono-num text-3xl sm:text-4xl font-light tracking-tight text-[var(--text-primary)]';
+  amountSpan.className = 'mono-num text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[var(--text-primary)]';
   amountSpan.textContent = metrics.primaryAmount;
   priceRow.appendChild(amountSpan);
 
@@ -267,7 +550,7 @@ function buildPlanCard(
 
   if (metrics.strikethroughAmount) {
     const strike = document.createElement('span');
-    strike.className = 'ml-1.5 mono-num text-sm text-[var(--text-muted)] line-through opacity-75';
+    strike.className = 'ml-1.5 mono-num text-sm text-[var(--text-muted)] line-through opacity-70';
     strike.textContent = metrics.strikethroughAmount;
     priceRow.appendChild(strike);
   }
@@ -311,35 +594,6 @@ function buildPlanCard(
   return card;
 }
 
-// Kademeli slider eşlemesi: küçük apartmanlarda ince ayar, büyük portföylerde tam aralık
-function sliderToBuildings(pos: number): number {
-  const clamped = Math.max(0, Math.min(100, pos));
-  if (clamped <= 35) return Math.round(1 + (clamped / 35) * 9); // 1..10
-  if (clamped <= 70) return Math.round(10 + ((clamped - 35) / 35) * 25); // 10..35
-  return Math.round(35 + ((clamped - 70) / 30) * 165); // 35..200
-}
-
-function buildingsToSlider(val: number): number {
-  const clamped = Math.max(1, Math.min(200, val));
-  if (clamped <= 10) return Math.round(((clamped - 1) / 9) * 35);
-  if (clamped <= 35) return Math.round(35 + ((clamped - 10) / 25) * 35);
-  return Math.round(70 + ((clamped - 35) / 165) * 30);
-}
-
-function sliderToUnits(pos: number): number {
-  const clamped = Math.max(0, Math.min(100, pos));
-  if (clamped <= 35) return Math.round((10 + (clamped / 35) * 240) / 2) * 2; // 10..250
-  if (clamped <= 70) return Math.round((250 + ((clamped - 35) / 35) * 1250) / 10) * 10; // 250..1500
-  return Math.round((1500 + ((clamped - 70) / 30) * 13500) / 100) * 100; // 1500..15000
-}
-
-function unitsToSlider(val: number): number {
-  const clamped = Math.max(10, Math.min(15000, val));
-  if (clamped <= 250) return Math.round(((clamped - 10) / 240) * 35);
-  if (clamped <= 1500) return Math.round(35 + ((clamped - 250) / 1250) * 35);
-  return Math.round(70 + ((clamped - 1500) / 13500) * 30);
-}
-
 function findCheapestFittingPlan(
   plans: PublicPlan[],
   buildings: number,
@@ -372,7 +626,6 @@ function initPricingAndCalculator(): void {
   const yearlyBtn = document.querySelector<HTMLButtonElement>('[data-cycle-btn="YEARLY"]');
   const trialDaySpans = document.querySelectorAll<HTMLElement>('[data-trial-days]');
 
-  // Hesaplayıcı elemanları
   const buildingsInput = document.getElementById('calc-buildings-input') as HTMLInputElement | null;
   const buildingsRange = document.getElementById('calc-buildings-range') as HTMLInputElement | null;
   const unitsInput = document.getElementById('calc-units-input') as HTMLInputElement | null;
@@ -381,12 +634,15 @@ function initPricingAndCalculator(): void {
   const calcPlanLimits = document.querySelector<HTMLElement>('[data-calc-plan-limits]');
   const calcCycleBadge = document.querySelector<HTMLElement>('[data-calc-cycle-badge]');
   const calcPerUnit = document.querySelector<HTMLElement>('[data-calc-per-unit]');
+  const calcPerUnitSuffix = document.querySelector<HTMLElement>('[data-calc-per-unit-suffix]');
   const calcTotalPrice = document.querySelector<HTMLElement>('[data-calc-total-price]');
+  const calcTotalSuffix = document.querySelector<HTMLElement>('[data-calc-total-suffix]');
   const calcBillingNote = document.querySelector<HTMLElement>('[data-calc-billing-note]');
   const calcTimeSaved = document.querySelector<HTMLElement>('[data-calc-time-saved]');
   const calcCta = document.querySelector<HTMLAnchorElement>('[data-calc-cta]');
   const calcCtaLabel = document.querySelector<HTMLElement>('[data-calc-cta-label]');
   const presetBtns = document.querySelectorAll<HTMLButtonElement>('[data-calc-preset-buildings]');
+  const solutionLinks = document.querySelectorAll<HTMLAnchorElement>('[data-solution-buildings]');
 
   let activeCycle: BillingCycle = 'YEARLY';
   let currentData: PublicPlansPayload = FALLBACK_PLANS_DATA;
@@ -406,10 +662,21 @@ function initPricingAndCalculator(): void {
     }
   }
 
+  function syncPresetButtons(): void {
+    presetBtns.forEach((btn) => {
+      const b = Number(btn.dataset.calcPresetBuildings ?? '0');
+      const u = Number(btn.dataset.calcPresetUnits ?? '0');
+      const isActive = b === buildingsCount && u === unitsCount;
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.classList.toggle('capsule-active', isActive);
+      btn.classList.toggle('btn-soft', !isActive);
+    });
+  }
+
   function updateCalculatorUI(): PublicPlan | null {
+    syncPresetButtons();
     const matched = findCheapestFittingPlan(currentData.plans, buildingsCount, unitsCount, activeCycle);
 
-    // Excel/WhatsApp'a kıyasla makul tahmini aylık zaman tasarrufu (saat)
     const estimatedHours = Math.max(3, Math.round(unitsCount * 0.085 + buildingsCount * 0.9));
     if (calcTimeSaved) {
       calcTimeSaved.textContent = `~${trIntFormatter.format(estimatedHours)} saat / ay`;
@@ -426,7 +693,9 @@ function initPricingAndCalculator(): void {
         calcPlanLimits.textContent = `${trIntFormatter.format(buildingsCount)} Bina · ${trIntFormatter.format(unitsCount)} Daire`;
       }
       if (calcPerUnit) calcPerUnit.textContent = 'Özel Teklif';
+      if (calcPerUnitSuffix) calcPerUnitSuffix.hidden = true;
       if (calcTotalPrice) calcTotalPrice.textContent = 'İletişime Geçin';
+      if (calcTotalSuffix) calcTotalSuffix.hidden = true;
       if (calcBillingNote) calcBillingNote.textContent = 'Yüksek hacimli portföyler için özel plan';
       if (calcCta) calcCta.href = '/iletisim';
       if (calcCtaLabel) calcCtaLabel.textContent = 'Kurumsal Teklif Hazırla';
@@ -434,18 +703,17 @@ function initPricingAndCalculator(): void {
     }
 
     const metrics = getPlanDisplayMetrics(matched, activeCycle);
-    const monthlyKurusBasis =
-      activeCycle === 'YEARLY'
-        ? Math.round((matched.yearlyPriceKurus > 0 ? matched.yearlyPriceKurus : matched.monthlyPriceKurus * 10) / 12)
-        : matched.monthlyPriceKurus;
+    const monthlyKurusBasis = getMonthlyBasisKurus(matched, activeCycle);
     const perUnitLira = monthlyKurusBasis / 100 / Math.max(1, unitsCount);
 
     if (calcPlanName) calcPlanName.textContent = matched.name;
     if (calcPlanLimits) calcPlanLimits.textContent = formatLimitLabel(matched.maxBuildings, matched.maxUnits);
     if (calcPerUnit) calcPerUnit.textContent = `${metrics.symbol}${trDecimalFormatter.format(perUnitLira)}`;
+    if (calcPerUnitSuffix) calcPerUnitSuffix.hidden = false;
     if (calcTotalPrice) {
-      calcTotalPrice.textContent = `${metrics.symbol}${metrics.primaryAmount}/ay`;
+      calcTotalPrice.textContent = `${metrics.symbol}${metrics.primaryAmount}`;
     }
+    if (calcTotalSuffix) calcTotalSuffix.hidden = false;
     if (calcBillingNote) {
       calcBillingNote.textContent = metrics.savingsBadge
         ? `${metrics.billingSubtext} · ${metrics.savingsBadge}`
@@ -479,8 +747,8 @@ function initPricingAndCalculator(): void {
   }
 
   function setCalculatorValues(nextBuildings: number, nextUnits: number): void {
-    buildingsCount = Math.max(1, Math.min(200, Math.round(nextBuildings)));
-    unitsCount = Math.max(10, Math.min(15000, Math.round(nextUnits)));
+    buildingsCount = Math.max(1, Math.min(10000, Math.round(nextBuildings)));
+    unitsCount = Math.max(1, Math.min(200000, Math.round(nextUnits)));
     if (buildingsInput) buildingsInput.value = String(buildingsCount);
     if (buildingsRange) buildingsRange.value = String(buildingsToSlider(buildingsCount));
     if (unitsInput) unitsInput.value = String(unitsCount);
@@ -500,7 +768,17 @@ function initPricingAndCalculator(): void {
   buildingsInput?.addEventListener('input', () => {
     const raw = Number(buildingsInput.value);
     if (!Number.isFinite(raw) || raw < 1) return;
-    buildingsCount = Math.min(200, Math.round(raw));
+    buildingsCount = Math.min(10000, Math.round(raw));
+    if (buildingsRange) buildingsRange.value = String(buildingsToSlider(buildingsCount));
+    userTouchedCalculator = true;
+    render(false);
+  });
+
+  buildingsInput?.addEventListener('change', () => {
+    const raw = Number(buildingsInput.value);
+    const normalized = !Number.isFinite(raw) || raw < 1 ? 1 : Math.min(10000, Math.round(raw));
+    buildingsCount = normalized;
+    buildingsInput.value = String(normalized);
     if (buildingsRange) buildingsRange.value = String(buildingsToSlider(buildingsCount));
     userTouchedCalculator = true;
     render(false);
@@ -517,7 +795,17 @@ function initPricingAndCalculator(): void {
   unitsInput?.addEventListener('input', () => {
     const raw = Number(unitsInput.value);
     if (!Number.isFinite(raw) || raw < 1) return;
-    unitsCount = Math.max(10, Math.min(15000, Math.round(raw)));
+    unitsCount = Math.min(200000, Math.round(raw));
+    if (unitsRange) unitsRange.value = String(unitsToSlider(unitsCount));
+    userTouchedCalculator = true;
+    render(false);
+  });
+
+  unitsInput?.addEventListener('change', () => {
+    const raw = Number(unitsInput.value);
+    const normalized = !Number.isFinite(raw) || raw < 1 ? 1 : Math.min(200000, Math.round(raw));
+    unitsCount = normalized;
+    unitsInput.value = String(normalized);
     if (unitsRange) unitsRange.value = String(unitsToSlider(unitsCount));
     userTouchedCalculator = true;
     render(false);
@@ -528,6 +816,24 @@ function initPricingAndCalculator(): void {
       const b = Number(btn.dataset.calcPresetBuildings ?? '1');
       const u = Number(btn.dataset.calcPresetUnits ?? '48');
       setCalculatorValues(b, u);
+    });
+  });
+
+  // "Kime Göre AgyProp?" kartlarından Paket Bulucu'ya preset doldurup kaydırma
+  solutionLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const b = Number(link.dataset.solutionBuildings ?? '1');
+      const u = Number(link.dataset.solutionUnits ?? '48');
+      setCalculatorValues(b, u);
+
+      const target = document.getElementById('paket-bulucu');
+      if (target) {
+        event.preventDefault();
+        const prefersReduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      }
     });
   });
 
@@ -545,12 +851,10 @@ function initPricingAndCalculator(): void {
     render(true);
   });
 
-  // İlk slider pozisyonlarını senkronla
   if (buildingsRange) buildingsRange.value = String(buildingsToSlider(buildingsCount));
   if (unitsRange) unitsRange.value = String(unitsToSlider(unitsCount));
   updateCalculatorUI();
 
-  // Canlı fiyatları tek doğru kaynaktan çek; aktif MONTHLY/YEARLY seçimini koruyarak güncelle
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), 6000);
 
@@ -707,7 +1011,271 @@ function initKmkCalculator(): void {
 }
 
 /* ============================================================================
-   4. KURUMSAL İLETİŞİM & TEKLİF HAZIRLAYICI (Gerçek mailto + Kopyala)
+   4. KMK ORTAK GİDER & ARSA PAYI DAĞITIM HESAPLAYICISI
+   ============================================================================ */
+type DistributionMode = 'SHARE' | 'EQUAL';
+
+function initExpenseDistributionCalculator(): void {
+  const root = document.getElementById('expense-calculator');
+  if (!root) return;
+
+  const titleInput = document.getElementById('exp-title') as HTMLInputElement | null;
+  const totalInput = document.getElementById('exp-total') as HTMLInputElement | null;
+  const shareBtn = root.querySelector<HTMLButtonElement>('[data-exp-mode="SHARE"]');
+  const equalBtn = root.querySelector<HTMLButtonElement>('[data-exp-mode="EQUAL"]');
+  const shareHint = root.querySelector<HTMLElement>('[data-exp-share-hint]');
+  const rowsContainer = document.getElementById('exp-rows');
+  const addRowBtn = document.getElementById('exp-add-row') as HTMLButtonElement | null;
+
+  const totalDisplay = root.querySelector<HTMLElement>('[data-exp-total-display]');
+  const countDisplay = root.querySelector<HTMLElement>('[data-exp-count]');
+  const shareSumDisplay = root.querySelector<HTMLElement>('[data-exp-share-sum]');
+  const footShare = root.querySelector<HTMLElement>('[data-exp-foot-share]');
+  const footTotal = root.querySelector<HTMLElement>('[data-exp-foot-total]');
+  const roundingNote = root.querySelector<HTMLElement>('[data-exp-rounding-note]');
+  const resultBody = document.getElementById('exp-result-body');
+  const summaryBox = document.getElementById('exp-summary-text') as HTMLTextAreaElement | null;
+  const copyBtn = document.getElementById('exp-copy-btn') as HTMLButtonElement | null;
+
+  if (!rowsContainer || !resultBody) return;
+  const rowsEl: HTMLElement = rowsContainer;
+  const bodyEl: HTMLElement = resultBody;
+
+  let mode: DistributionMode = 'SHARE';
+
+  function updateModeButtons(): void {
+    const isShare = mode === 'SHARE';
+    if (shareBtn && equalBtn) {
+      shareBtn.setAttribute('aria-pressed', String(isShare));
+      equalBtn.setAttribute('aria-pressed', String(!isShare));
+      shareBtn.classList.toggle('capsule-active', isShare);
+      shareBtn.classList.toggle('capsule-inactive', !isShare);
+      equalBtn.classList.toggle('capsule-active', !isShare);
+      equalBtn.classList.toggle('capsule-inactive', isShare);
+    }
+
+    if (shareHint) {
+      shareHint.textContent = isShare
+        ? 'Her dairenin arsa payını veya m² değerini girin.'
+        : 'Eşit paylaşımda tüm dairelere aynı oran uygulanır.';
+    }
+
+    rowsEl.querySelectorAll<HTMLInputElement>('[data-exp-share]').forEach((input) => {
+      input.disabled = !isShare;
+      input.classList.toggle('opacity-50', !isShare);
+    });
+  }
+
+  function recalculate(): void {
+    const expenseTitle = titleInput?.value.trim() || 'Ortak Alan Gideri';
+    const totalLira = Math.max(0, Number(totalInput?.value.replace(',', '.') ?? '0') || 0);
+    const totalKurus = Math.round(totalLira * 100);
+
+    const rowNodes = Array.from(rowsEl.querySelectorAll<HTMLElement>('[data-exp-row]'));
+    const items = rowNodes.map((row, idx) => {
+      const labelEl = row.querySelector<HTMLInputElement>('[data-exp-label]');
+      const shareEl = row.querySelector<HTMLInputElement>('[data-exp-share]');
+      const label = labelEl?.value.trim() || `D-${String(idx + 1).padStart(2, '0')}`;
+      const rawShare = Math.max(0, Number(shareEl?.value.replace(',', '.') ?? '0') || 0);
+      return { label, share: mode === 'EQUAL' ? 1 : rawShare };
+    });
+
+    const unitCount = items.length;
+    const totalWeight = items.reduce((acc, item) => acc + item.share, 0);
+
+    // Kuruş bazlı dağıtım + son satırda şeffaf yuvarlama dengelemesi
+    const sharesKurus = items.map((item) => {
+      if (totalWeight <= 0) return 0;
+      return Math.round((totalKurus * item.share) / totalWeight);
+    });
+
+    const sumBeforeBalance = sharesKurus.reduce((acc, v) => acc + v, 0);
+    const deltaKurus = totalWeight > 0 && unitCount > 0 ? totalKurus - sumBeforeBalance : 0;
+    if (unitCount > 0 && deltaKurus !== 0) {
+      sharesKurus[unitCount - 1] = Math.max(0, sharesKurus[unitCount - 1] + deltaKurus);
+    }
+
+    const totalDistributedKurus = sharesKurus.reduce((acc, v) => acc + v, 0);
+
+    // Tablo satırlarını güvenli DOM API ile oluştur
+    const fragment = document.createDocumentFragment();
+    const summaryLines: string[] = [];
+
+    items.forEach((item, index) => {
+      const pct = totalWeight > 0 ? (item.share / totalWeight) * 100 : 0;
+      const amountLira = sharesKurus[index] / 100;
+
+      const tr = document.createElement('tr');
+
+      const tdLabel = document.createElement('td');
+      tdLabel.className = 'py-2.5 pl-4 pr-2 font-medium text-[var(--text-primary)]';
+      tdLabel.textContent = item.label;
+      tr.appendChild(tdLabel);
+
+      const tdShare = document.createElement('td');
+      tdShare.className = 'py-2.5 px-2 text-right mono-num text-[var(--text-secondary)]';
+      tdShare.textContent = mode === 'EQUAL' ? 'Eşit' : trIntFormatter.format(item.share);
+      tr.appendChild(tdShare);
+
+      const tdPct = document.createElement('td');
+      tdPct.className = 'py-2.5 px-2 text-right mono-num text-[var(--text-secondary)]';
+      tdPct.textContent = `%${trDecimalFormatter.format(pct)}`;
+      tr.appendChild(tdPct);
+
+      const tdAmount = document.createElement('td');
+      tdAmount.className = 'py-2.5 pl-2 pr-4 text-right mono-num font-semibold text-[var(--text-primary)]';
+      tdAmount.textContent = `₺${trDecimalFormatter.format(amountLira)}`;
+      tr.appendChild(tdAmount);
+
+      fragment.appendChild(tr);
+
+      const shareLabel = mode === 'EQUAL' ? `%${trDecimalFormatter.format(pct)}` : `Pay: ${item.share} · %${trDecimalFormatter.format(pct)}`;
+      summaryLines.push(`- ${item.label} (${shareLabel}): ₺${trDecimalFormatter.format(amountLira)}`);
+    });
+
+    bodyEl.replaceChildren(fragment);
+
+    const formattedTotal = `₺${trDecimalFormatter.format(totalDistributedKurus / 100)}`;
+    if (totalDisplay) totalDisplay.textContent = `₺${trDecimalFormatter.format(totalKurus / 100)}`;
+    if (countDisplay) countDisplay.textContent = trIntFormatter.format(unitCount);
+    if (shareSumDisplay) {
+      shareSumDisplay.textContent = mode === 'EQUAL' ? 'Eşit' : trIntFormatter.format(totalWeight);
+    }
+    if (footShare) {
+      footShare.textContent = mode === 'EQUAL' ? `${unitCount} eşit` : trIntFormatter.format(totalWeight);
+    }
+    if (footTotal) footTotal.textContent = formattedTotal;
+
+    const deltaSign = deltaKurus > 0 ? '+' : '-';
+    const deltaFormatted = `${deltaSign}₺${trDecimalFormatter.format(Math.abs(deltaKurus) / 100)}`;
+
+    if (roundingNote) {
+      if (totalWeight <= 0) {
+        roundingNote.textContent = 'Dağıtım hesaplamak için en az bir daireye 0’dan büyük pay değeri girin.';
+      } else if (deltaKurus === 0) {
+        roundingNote.textContent = 'Tüm daire payları tam kuruşa bölündü; yuvarlama farkı oluşmadı.';
+      } else {
+        roundingNote.textContent = `Kuruş yuvarlama farkı (${deltaFormatted}) toplam tutarın birebir eşleşmesi için son daire satırında şeffaf biçimde dengelendi.`;
+      }
+    }
+
+    if (summaryBox) {
+      const methodLabel =
+        mode === 'EQUAL'
+          ? `Eşit Paylaşım (${unitCount} Daire)`
+          : `Arsa Payı / m² (Toplam Pay: ${trIntFormatter.format(totalWeight)})`;
+      const balanceSuffix =
+        deltaKurus === 0
+          ? ''
+          : ` (${deltaFormatted} kuruş yuvarlama farkı son satırda dengelendi)`;
+
+      summaryBox.value = [
+        'Ortak Gider Dağıtım Duyurusu (KMK m.20)',
+        `Gider Kalemi: ${expenseTitle}`,
+        `Toplam Tutar: ₺${trDecimalFormatter.format(totalKurus / 100)}`,
+        `Dağıtım Yöntemi: ${methodLabel}`,
+        '',
+        ...summaryLines,
+        '',
+        `Toplam Dağıtılan: ${formattedTotal}${balanceSuffix}`,
+      ].join('\n');
+    }
+  }
+
+  function bindRowEvents(row: HTMLElement): void {
+    row.querySelectorAll<HTMLInputElement>('input').forEach((input) => {
+      input.addEventListener('input', recalculate);
+    });
+    const removeBtn = row.querySelector<HTMLButtonElement>('[data-exp-remove]');
+    removeBtn?.addEventListener('click', () => {
+      const currentRows = rowsEl.querySelectorAll('[data-exp-row]');
+      if (currentRows.length <= 1) return;
+      row.remove();
+      recalculate();
+    });
+  }
+
+  function createNewRow(): HTMLElement {
+    const nextNumber = rowsEl.querySelectorAll('[data-exp-row]').length + 1;
+    const row = document.createElement('div');
+    row.setAttribute('data-exp-row', '');
+    row.className = 'grid grid-cols-12 gap-2 items-center';
+
+    const labelInput = document.createElement('input');
+    labelInput.type = 'text';
+    labelInput.setAttribute('data-exp-label', '');
+    labelInput.setAttribute('aria-label', 'Daire adı');
+    labelInput.value = `D-${String(nextNumber).padStart(2, '0')}`;
+    labelInput.className = 'glass-input col-span-6 rounded-xl px-3 py-2 text-xs';
+    row.appendChild(labelInput);
+
+    const shareInput = document.createElement('input');
+    shareInput.type = 'number';
+    shareInput.min = '0';
+    shareInput.step = '1';
+    shareInput.setAttribute('data-exp-share', '');
+    shareInput.setAttribute('aria-label', 'Arsa payı veya metrekare');
+    shareInput.value = '100';
+    shareInput.disabled = mode === 'EQUAL';
+    shareInput.className =
+      mode === 'EQUAL'
+        ? 'glass-input mono-num col-span-4 rounded-xl px-3 py-2 text-right text-xs opacity-50'
+        : 'glass-input mono-num col-span-4 rounded-xl px-3 py-2 text-right text-xs';
+    row.appendChild(shareInput);
+
+    const btnWrap = document.createElement('div');
+    btnWrap.className = 'col-span-2 flex justify-end';
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.setAttribute('data-exp-remove', '');
+    delBtn.setAttribute('aria-label', 'Daireyi kaldır');
+    delBtn.className = 'btn-soft inline-flex h-8 w-8 items-center justify-center rounded-full text-xs cursor-pointer';
+    delBtn.textContent = '×';
+    btnWrap.appendChild(delBtn);
+    row.appendChild(btnWrap);
+
+    bindRowEvents(row);
+    return row;
+  }
+
+  rowsEl.querySelectorAll<HTMLElement>('[data-exp-row]').forEach(bindRowEvents);
+
+  addRowBtn?.addEventListener('click', () => {
+    const newRow = createNewRow();
+    rowsEl.appendChild(newRow);
+    recalculate();
+  });
+
+  shareBtn?.addEventListener('click', () => {
+    if (mode === 'SHARE') return;
+    mode = 'SHARE';
+    updateModeButtons();
+    recalculate();
+  });
+
+  equalBtn?.addEventListener('click', () => {
+    if (mode === 'EQUAL') return;
+    mode = 'EQUAL';
+    updateModeButtons();
+    recalculate();
+  });
+
+  titleInput?.addEventListener('input', recalculate);
+  totalInput?.addEventListener('input', recalculate);
+
+  copyBtn?.addEventListener('click', () => {
+    if (!summaryBox) return;
+    void copyTextWithFallback(summaryBox.value).then((ok) => {
+      if (ok) flashButtonLabel(copyBtn, 'Kopyalandı ✓');
+    });
+  });
+
+  updateModeButtons();
+  recalculate();
+}
+
+/* ============================================================================
+   5. KURUMSAL İLETİŞİM & TEKLİF HAZIRLAYICI (Gerçek mailto + Kopyala)
    ============================================================================ */
 function initContactBuilder(): void {
   const root = document.getElementById('contact-builder');
@@ -784,12 +1352,15 @@ function initContactBuilder(): void {
 }
 
 export function initInteractiveFeatures(): void {
-  initTabGroup('[data-mockup-tab]', '[data-mockup-panel]', 'mockupTab', 'mockupPanel');
+  initScrollReveal();
+  initNavbarScrollSpy();
+  initProductShowcase();
+  initProductLightbox();
   initTabGroup('[data-role-tab]', '[data-role-panel]', 'roleTab', 'rolePanel');
   initPricingAndCalculator();
   initKmkCalculator();
+  initExpenseDistributionCalculator();
   initContactBuilder();
 }
 
-// Re-export helpers so pricing utils remain tree-shakeable if imported directly
 export { formatCurrencySymbol, formatKurusToAmount };

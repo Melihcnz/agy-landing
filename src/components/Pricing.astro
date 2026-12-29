@@ -12,18 +12,16 @@ const initialCycle: BillingCycle = 'YEARLY';
 const { plans, trialDays } = FALLBACK_PLANS_DATA;
 ---
 
-<section id="fiyatlandirma" class="py-24 sm:py-28 scroll-mt-20">
+<section id="fiyatlandirma" class="py-20 sm:py-28 scroll-mt-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Başlık & Kapsül Aylık/Yıllık Geçiş Anahtarı -->
-    <div class="mx-auto max-w-2xl text-center">
-      <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-        Fiyatlandırma
-      </p>
-      <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="editorial-kicker">Fiyatlandırma &amp; Hesaplayıcılar</p>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
         Bina sayınıza göre şeffaf paketler.
       </h2>
       <p class="mt-4 text-base text-[var(--text-secondary)]">
-        Tüm paketler <span class="mono-num text-[var(--text-primary)] font-medium" data-trial-days>{trialDays}</span> günlük ücretsiz deneme içerir.
+        Tüm paketler <span class="mono-num text-[var(--text-primary)] font-semibold" data-trial-days>{trialDays}</span> günlük ücretsiz deneme içerir.
       </p>
 
       <!-- Kapsül Aylık / Yıllık (2 Ay Ücretsiz) Anahtarı — Varsayılan: Yıllık -->
@@ -49,39 +47,34 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
     </div>
 
     <!-- İnteraktif Daire Başı Maliyet & Paket Bulucu -->
-    <div class="mt-12">
+    <div class="mt-14" data-reveal data-reveal-delay="1">
       <PlanCalculator />
     </div>
 
     <!-- 4 Paket Kartı (Canlı API ile birebir uyumlu fallback SSR, açılışta canlı senkron) -->
     <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6 items-stretch">
       {
-        plans.map((plan) => {
+        plans.map((plan, idx) => {
           const metrics = getPlanDisplayMetrics(plan, initialCycle);
           const isRecommended = plan.isRecommended;
           return (
             <article
               data-plan-code={plan.code}
+              data-reveal
+              data-reveal-delay={idx > 0 ? String(idx) : undefined}
               class:list={[
-                'relative flex flex-col rounded-[26px] p-6 sm:p-7',
+                'relative flex flex-col rounded-3xl p-6 sm:p-7',
                 isRecommended
-                  ? 'glass-card-featured overflow-hidden'
+                  ? 'glass-card-featured'
                   : 'glass-card glass-card-hover',
               ]}
             >
-              {isRecommended && (
-                <>
-                  <div class="pointer-events-none absolute -top-12 -right-8 h-40 w-40 rounded-full aura-orb-mint opacity-70" aria-hidden="true"></div>
-                  <div class="pointer-events-none absolute -bottom-10 -left-8 h-36 w-36 rounded-full aura-orb-sand opacity-65" aria-hidden="true"></div>
-                </>
-              )}
-
-              <div class="relative z-10 flex flex-col flex-1">
+              <div class="flex flex-col flex-1">
                 <div>
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-base font-semibold text-[var(--text-primary)]">{plan.name}</h3>
+                    <h3 class="text-base font-semibold tracking-[-0.015em] text-[var(--text-primary)]">{plan.name}</h3>
                     {isRecommended && (
-                      <span class="rounded-full bg-[var(--warm-pill-bg)] px-3 py-0.5 text-[11px] font-semibold text-[var(--warm-pill-text)] shrink-0">
+                      <span class="rounded-full bg-[var(--cta-bg)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--cta-text)] shrink-0">
                         Önerilen
                       </span>
                     )}
@@ -97,12 +90,12 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
                 <div class="mt-6 pb-6 border-b border-[var(--border-hairline)]">
                   <div class="flex items-baseline gap-1 flex-wrap">
                     <span class="mono-num text-lg font-normal text-[var(--text-secondary)]">{metrics.symbol}</span>
-                    <span class="mono-num text-3xl sm:text-4xl font-light tracking-tight text-[var(--text-primary)]">
+                    <span class="mono-num text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[var(--text-primary)]">
                       {metrics.primaryAmount}
                     </span>
                     <span class="text-sm text-[var(--text-muted)]">{metrics.periodSuffix}</span>
                     {metrics.strikethroughAmount && (
-                      <span class="ml-1.5 mono-num text-sm text-[var(--text-muted)] line-through opacity-75">
+                      <span class="ml-1.5 mono-num text-sm text-[var(--text-muted)] line-through opacity-70">
                         {metrics.strikethroughAmount}
                       </span>
                     )}
@@ -120,7 +113,7 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
                       <svg
                         class:list={[
                           'h-4 w-4 shrink-0 mt-0.5',
-                          isRecommended ? 'text-[var(--accent-positive)]' : 'text-[var(--text-muted)]',
+                          isRecommended ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]',
                         ]}
                         viewBox="0 0 20 20"
                         fill="currentColor"
@@ -155,16 +148,56 @@ const { plans, trialDays } = FALLBACK_PLANS_DATA;
       }
     </div>
 
-    <p class="mt-8 text-center text-xs text-[var(--text-muted)]">
-      Tüm paketlerde <span class="mono-num text-[var(--text-primary)]" data-trial-days>{trialDays}</span> gün ücretsiz deneme · Kredi kartı gerekmez · Taahhütsüz
+    <p class="mt-8 text-center mono-num text-xs text-[var(--text-muted)]">
+      Tüm paketlerde <span class="text-[var(--text-primary)] font-medium" data-trial-days>{trialDays}</span> gün ücretsiz deneme · Kredi kartı gerekmez · Taahhütsüz
     </p>
+
+    <!-- Ücretsiz KMK Yönetici Hesaplayıcılarına Hızlı Erişim -->
+    <div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal>
+      <a
+        href="/araclar/gecikme-tazminati"
+        class="glass-card glass-card-hover group rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4"
+      >
+        <div>
+          <span class="mono-num text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            Ücretsiz KMK Aracı · Madde 20
+          </span>
+          <h3 class="mt-2.5 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            Aidat Gecikme Tazminatı Hesaplayıcısı
+          </h3>
+          <p class="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Aylık %5 yasal oran üzerinden günlük tazminatı formülüyle hesaplayın, sakin özetini tek tıkla kopyalayın.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+          <span>Aracı aç</span>
+          <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+
+      <a
+        href="/araclar/gider-dagitim"
+        class="glass-card glass-card-hover group rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4"
+      >
+        <div>
+          <span class="mono-num text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            Ücretsiz KMK Aracı · Madde 20
+          </span>
+          <h3 class="mt-2.5 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+            Ortak Gider &amp; Arsa Payı Dağıtım Hesaplayıcısı
+          </h3>
+          <p class="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
+            Çatı, asansör ve ortak onarım giderlerini Arsa Payı / m² veya Eşit Paylaşım ile kuruş farkı olmadan bölün.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
+          <span>Aracı aç</span>
+          <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+    </div>
 
     <!-- Açılır/Katlanır Detaylı Paket Karşılaştırma Matrisi -->
     <PricingComparison />
   </div>
 </section>
-
-<script>
-  import { initInteractiveFeatures } from '../scripts/interactive';
-  initInteractiveFeatures();
-</script>

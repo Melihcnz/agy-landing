@@ -1,14 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import TrustStrip from '../components/TrustStrip.astro';
 import FeaturesBento from '../components/FeaturesBento.astro';
+import MobileShowcase from '../components/MobileShowcase.astro';
 import RoleShowcase from '../components/RoleShowcase.astro';
 import ExcelComparison from '../components/ExcelComparison.astro';
 import HowItWorks from '../components/HowItWorks.astro';
+import SolutionsStrip from '../components/SolutionsStrip.astro';
 import Pricing from '../components/Pricing.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
+import ProductLightbox from '../components/ProductLightbox.astro';
 import { SITE } from '../config/site';
 
 const structuredData = [
@@ -25,7 +27,7 @@ const structuredData = [
     '@type': 'SoftwareApplication',
     name: `${SITE.brandName} — Apartman & Site Yönetim Yazılımı`,
     applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    operatingSystem: 'Web, Android, iOS',
     inLanguage: 'tr',
     url: SITE.siteUrl,
     description: SITE.seo.defaultDescription,
@@ -47,14 +49,19 @@ const structuredData = [
   jsonLd={structuredData}
 >
   <Hero />
-  <TrustStrip />
   <FeaturesBento />
-  <div class="section-divider" aria-hidden="true"></div>
+  <MobileShowcase />
   <RoleShowcase />
-  <div class="section-divider" aria-hidden="true"></div>
   <ExcelComparison />
   <HowItWorks />
+  <SolutionsStrip />
   <Pricing />
   <Faq />
   <FinalCta />
+  <ProductLightbox />
+
+  <script>
+    import { initInteractiveFeatures } from '../scripts/interactive';
+    initInteractiveFeatures();
+  </script>
 </BaseLayout>

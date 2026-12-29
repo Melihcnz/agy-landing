@@ -1,0 +1,163 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { SITE } from '../config/site';
+import mobileHomeImg from '../assets/screenshots/mobil2.jpg';
+import mobileAnalyticsImg from '../assets/screenshots/mobil.jpg';
+
+/**
+ * Gerçek Android & iOS mobil uygulama önizlemesi:
+ * - İnce monokrom telefon çerçeveleri içinde dikey ekran görüntüleri
+ * - astro:assets <Image /> (WebP, quality 88, lazy loading)
+ * - Tıklayınca tam boyut Lightbox büyütme
+ */
+const mobileScreens = [
+  {
+    id: 'mobile-home',
+    title: 'Ana Ekran & Hızlı İşlemler',
+    subtitle: 'Güncel kasa, %92 doluluk, plaka sorgulama ve ödeme onayları',
+    alt: 'AgyProp mobil uygulaması ana ekranı: güncel kasa bakiyesi, doluluk göstergesi, açık alacak, hızlı tahsilat ve ödeme onayı',
+    image: mobileHomeImg,
+  },
+  {
+    id: 'mobile-analytics',
+    title: 'Mobil Analiz & Grafikler',
+    subtitle: 'Dönem net nakit akışı, tahsilat oranı ve aylık nakit kırılımı',
+    alt: 'AgyProp mobil uygulaması analiz ve grafikler ekranı: dönem net nakit akışı, tahsilat yüzdesi, vadesi geçmiş alacak ve aylık nakit çubuk grafiği',
+    image: mobileAnalyticsImg,
+  },
+] as const;
+
+const resolvedMobileScreens = await Promise.all(
+  mobileScreens.map(async (screen) => {
+    const fullWebp = await getImage({
+      src: screen.image,
+      format: 'webp',
+      quality: 88,
+    });
+    return {
+      ...screen,
+      lightboxSrc: fullWebp.src,
+    };
+  }),
+);
+---
+
+<section id="mobil-uygulama" class="py-16 sm:py-24 scroll-mt-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12" data-reveal>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Sol Kolon: Mobil Deneyim Özeti -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="editorial-kicker">Android &amp; iOS Mobil Uygulama</p>
+            <h2 class="mt-3 text-3xl sm:text-4xl font-medium tracking-[-0.035em] leading-[1.1] text-[var(--text-primary)]">
+              Web panelinin tüm gücü sahada cebinizde.
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              Gerçek zamanlı bulut senkronizasyonuyla apartman ve sitenizin kasasını, bekleyen ödeme onaylarını, plaka kayıtlarını ve nakit akışı grafiklerini Android ve iOS’tan kesintisiz yönetin.
+            </p>
+          </div>
+
+          <ul class="space-y-3.5 text-sm text-[var(--text-secondary)]">
+            <li class="flex items-start gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+              </svg>
+              <span><strong class="text-[var(--text-primary)] font-medium">Anlık Kasa &amp; Doluluk Özeti:</strong> Güncel kasa, doluluk yüzdesi, açık alacak ve bekleyen ödeme onayları tek bakışta</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+              </svg>
+              <span><strong class="text-[var(--text-primary)] font-medium">Sahada Tek Dokunuş İşlemler:</strong> Tahsilat, toplu aidat, ziyaretçi, duyuru ve otopark plaka arama doğrudan ana ekranda</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+              </svg>
+              <span><strong class="text-[var(--text-primary)] font-medium">Canlı Mobil Analizler:</strong> 3/6/12 aylık nakit akışı, tahsilat performansı ve tedarikçi borçları her an güncel</span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="mono-num inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass-inner)] px-3 py-1 text-[11px] font-medium text-[var(--text-primary)]">
+              Android
+            </span>
+            <span class="mono-num inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-glass-inner)] px-3 py-1 text-[11px] font-medium text-[var(--text-primary)]">
+              iOS
+            </span>
+            <span class="mono-num inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3 py-1 text-[11px] text-[var(--text-muted)]">
+              Web ile eşzamanlı
+            </span>
+          </div>
+
+          <div class="pt-1">
+            <a
+              href={SITE.registerUrl}
+              class="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
+            >
+              <span>14 Gün Ücretsiz Dene</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sağ Kolon: İnce Monokrom Telefon Çerçeveleri İçinde Gerçek Ekran Görüntüleri -->
+        <div class="lg:col-span-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-6 lg:gap-7 max-w-[576px] mx-auto lg:ml-auto lg:mr-0 items-start">
+            {
+              resolvedMobileScreens.map((screen, idx) => (
+                <figure
+                  class:list={[
+                    'flex flex-col items-center',
+                    idx === 1 ? 'sm:mt-8' : '',
+                  ]}
+                  data-reveal
+                  data-reveal-delay={idx > 0 ? String(idx) : undefined}
+                >
+                  <div class="phone-frame w-full max-w-[264px] sm:max-w-[268px] rounded-[34px] border border-black/20 bg-[#0b0d12] p-[7px] shadow-[0_28px_72px_-20px_rgba(15,23,42,0.34)]">
+                    <div class="mx-auto mt-1 mb-2 h-1 w-11 rounded-full bg-white/15" aria-hidden="true"></div>
+                    <button
+                      type="button"
+                      data-lightbox-trigger
+                      data-lightbox-src={screen.lightboxSrc}
+                      data-lightbox-alt={screen.alt}
+                      data-lightbox-title={screen.title}
+                      data-lightbox-subtitle={screen.subtitle}
+                      aria-label={`${screen.title} mobil ekran görüntüsünü tam boyut incele`}
+                      class="group relative block w-full overflow-hidden rounded-[26px] bg-black cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                    >
+                      <Image
+                        src={screen.image}
+                        alt={screen.alt}
+                        format="webp"
+                        quality={88}
+                        widths={[420, 640, screen.image.width]}
+                        sizes="(max-width: 640px) 250px, 254px"
+                        loading="lazy"
+                        decoding="async"
+                        class="block w-full h-auto select-none"
+                      />
+                      <span
+                        aria-hidden="true"
+                        class="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#0b0d12]/80 text-[#f5f5f2] backdrop-blur-md opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                      >
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                  <figcaption class="mt-3.5 text-center">
+                    <p class="text-xs font-medium text-[var(--text-primary)]">{screen.title}</p>
+                    <p class="mt-0.5 text-[11px] text-[var(--text-muted)] max-w-[240px]">{screen.subtitle}</p>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

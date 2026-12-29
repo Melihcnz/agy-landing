@@ -50,10 +50,10 @@ const initialSummary = [
         <span class="text-[var(--text-primary)]">Gecikme Tazminatı Hesapla</span>
       </nav>
 
-      <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+      <p class="editorial-kicker">
         634 Sayılı Kat Mülkiyeti Kanunu · Madde 20
       </p>
-      <h1 class="mt-3 text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.03em] leading-[1.12] text-[var(--text-primary)]">
+      <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
         Aidat Gecikme Tazminatı Hesaplama Aracı
       </h1>
       <p class="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
@@ -67,7 +67,7 @@ const initialSummary = [
     <div id="kmk-calculator" class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         <!-- Sol: Girdi Kartı -->
-        <div class="lg:col-span-5 glass-card rounded-[26px] p-6 sm:p-7 space-y-5">
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-5">
           <div>
             <h2 class="text-base font-semibold text-[var(--text-primary)]">Hesaplama Bilgileri</h2>
             <p class="mt-1 text-xs text-[var(--text-secondary)]">
@@ -146,22 +146,19 @@ const initialSummary = [
         </div>
 
         <!-- Sağ: Sonuçlar & Formül Dökümü -->
-        <div class="lg:col-span-7 glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-8 space-y-6">
-          <div class="pointer-events-none absolute -top-14 right-6 h-48 w-48 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
-          <div class="pointer-events-none absolute -bottom-14 left-8 h-44 w-44 rounded-full aura-orb-sand opacity-60" aria-hidden="true"></div>
-
-          <div class="relative z-10 space-y-6">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="space-y-6">
             <!-- Ana Toplamlar -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="glass-inner rounded-[20px] p-4 sm:p-5">
+              <div class="glass-inner rounded-2xl p-4 sm:p-5">
                 <p class="text-xs text-[var(--text-muted)]">Hesaplanan Gecikme Tazminatı</p>
-                <p data-kmk-penalty class="mt-2 mono-num text-3xl sm:text-4xl font-light tracking-tight text-[var(--text-primary)]">
+                <p data-kmk-penalty class="mt-2 mono-num text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[var(--text-primary)]">
                   ₺72,50
                 </p>
               </div>
-              <div class="glass-inner rounded-[20px] p-4 sm:p-5">
+              <div class="glass-inner rounded-2xl p-4 sm:p-5 border-[var(--border-strong)]">
                 <p class="text-xs text-[var(--text-muted)]">Toplam Ödenecek Tutar</p>
-                <p data-kmk-total class="mt-2 mono-num text-3xl sm:text-4xl font-light tracking-tight text-[var(--accent-positive)]">
+                <p data-kmk-total class="mt-2 mono-num text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
                   ₺1.572,50
                 </p>
               </div>
@@ -217,37 +214,56 @@ const initialSummary = [
         </div>
       </div>
 
-      <!-- KMK Madde 20 Bilgilendirme Notu -->
-      <div class="glass-card rounded-[26px] p-6 sm:p-8 space-y-3">
-        <h2 class="text-base font-semibold text-[var(--text-primary)]">
-          KMK Madde 20 Gecikme Tazminatı Nasıl Hesaplanır?
-        </h2>
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-          634 sayılı Kat Mülkiyeti Kanunu’nun 20. maddesine göre ortak gider ve aidat payını zamanında ödemeyen kat maliki, ödemede geciktiği günler için <strong class="text-[var(--text-primary)] font-medium">aylık %5 hesabıyla</strong> gecikme tazminatı ödemekle yükümlüdür. Günlük hesaplamada standart olarak aylık oran 30 güne bölünür ve son ödeme tarihini takip eden gecikmiş gün sayısı ile çarpılır.
-        </p>
-        <p class="text-xs text-[var(--text-muted)] leading-relaxed">
-          Not: Bu araç bilgilendirme amaçlıdır. Apartman veya site yönetim planınızda farklı bir vade/usul düzenlemesi ya da icra takibi süreci varsa hukuki danışmanınızla teyit etmeniz önerilir.
-        </p>
+      <!-- KMK Madde 20 Bilgilendirme Notu & Çapraz Araç Bağlantısı -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-3">
+          <h2 class="text-base font-semibold text-[var(--text-primary)]">
+            KMK Madde 20 Gecikme Tazminatı Nasıl Hesaplanır?
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            634 sayılı Kat Mülkiyeti Kanunu’nun 20. maddesine göre ortak gider ve aidat payını zamanında ödemeyen kat maliki, ödemede geciktiği günler için <strong class="text-[var(--text-primary)] font-medium">aylık %5 hesabıyla</strong> gecikme tazminatı ödemekle yükümlüdür. Günlük hesaplamada standart olarak aylık oran 30 güne bölünür ve son ödeme tarihini takip eden gecikmiş gün sayısı ile çarpılır.
+          </p>
+          <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+            Not: Bu araç bilgilendirme amaçlıdır. Apartman veya site yönetim planınızda farklı bir vade/usul düzenlemesi ya da icra takibi süreci varsa hukuki danışmanınızla teyit etmeniz önerilir.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 glass-card glass-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Diğer Ücretsiz Yönetici Aracı
+            </p>
+            <h2 class="mt-2 text-base font-semibold text-[var(--text-primary)]">
+              KMK Ortak Gider &amp; Arsa Payı Dağıtım Hesaplayıcısı
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+              Çatı, asansör veya ortak alan giderlerini Eşit Paylaşım ya da Arsa Payı / m² oranına göre kuruş farkı olmadan dairelere bölün.
+            </p>
+          </div>
+          <a href="/araclar/gider-dagitim" class="btn-soft inline-flex items-center justify-between rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium">
+            <span>Gider Dağıtım Aracına Git</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
 
       <!-- AgyProp Otomasyon CTA Kartı -->
-      <div class="glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-10">
-        <div class="pointer-events-none absolute -top-14 -right-10 h-48 w-48 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="max-w-xl">
-            <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+            <p class="editorial-kicker">
               Manuel Hesaplamaya Gerek Kalmasın
             </p>
-            <h2 class="mt-2 text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
+            <h2 class="mt-2.5 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
               AgyProp her ay tüm daireler için gecikme tazminatını ve FIFO mahsubunu otomatik hesaplar.
             </h2>
             <p class="mt-2 text-sm text-[var(--text-secondary)]">
-              Tek tek gün saymak yerine tüm apartmanlarınızda düzenli tahakkuk, anlık e-posta bildirimi ve A5 PDF makbuz alın.
+              Tek tek gün saymak yerine tüm apartmanlarınızda düzenli tahakkuk, anlık bildirim ve A5 PDF makbuz alın.
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a href={SITE.registerUrl} class="btn-primary rounded-full px-6 py-3 text-sm font-semibold text-center">
-              14 Gün Ücretsiz Dene
+            <a href={SITE.registerUrl} class="btn-primary rounded-full px-6 py-3 text-sm font-medium text-center">
+              Ücretsiz Başla
             </a>
             <a href="/#fiyatlandirma" class="btn-soft rounded-full px-5 py-3 text-sm font-medium text-center">
               Paketleri İncele

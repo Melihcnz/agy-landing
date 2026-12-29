@@ -1,0 +1,31 @@
+---
+/**
+ * AntigravityField — Tüm sayfada kesintisiz akan gökyüzü/buz mavisi ışıklı mesh arka plan
+ * + üstünde zarif sağ üst / sol alt yoğunluklu dalgalı nokta matrisi (<canvas>).
+ * Sıfır bağımlılık, prefers-reduced-motion & MutationObserver uyumlu.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'pointer-events-none fixed inset-0 z-0 overflow-hidden select-none',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <div class="atmospheric-backdrop absolute inset-0"></div>
+  <canvas
+    data-antigravity-field
+    class="block h-full w-full"
+  ></canvas>
+</div>
+
+<script>
+  import { initAntigravityFields } from '../scripts/antigravity-field';
+  initAntigravityFields();
+</script>

@@ -1,6 +1,9 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { SITE } from '../config/site';
+import { SITE, getDisplayLegalName, getVerifiedCompanyDetails } from '../config/site';
+
+const verified = getVerifiedCompanyDetails();
+const formalName = getDisplayLegalName('formal');
 ---
 
 <LegalLayout
@@ -11,7 +14,17 @@ import { SITE } from '../config/site';
 >
   <h2>1. Kapsam ve Amaç</h2>
   <p>
-    Bu Gizlilik ve Çerez Politikası, <strong>{SITE.company.legalName}</strong> tarafından işletilen <strong>{SITE.brandName}</strong> tanıtım sitesi ({SITE.siteUrl}) ve web uygulaması ({SITE.appUrl}) kullanıcılarının gizliliğini korumaya yönelik esasları belirler.
+    Bu Gizlilik ve Çerez Politikası,{' '}
+    {
+      verified.legalName ? (
+        <>
+          <strong>{verified.legalName}</strong> tarafından işletilen <strong>{SITE.brandName}</strong>
+        </>
+      ) : (
+        <strong>{formalName}</strong>
+      )
+    }{' '}
+    tanıtım sitesi ({SITE.siteUrl}) ve web uygulaması ({SITE.appUrl}) kullanıcılarının gizliliğini korumaya yönelik esasları belirler.
   </p>
 
   <h2>2. Toplanan Bilgiler</h2>

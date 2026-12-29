@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+
+const pageTitle = 'KMK Ortak Gider & Arsa Payı Dağıtım Hesaplayıcısı | AgyProp';
+const pageDescription =
+  'Çatı, asansör, dış cephe boyası ve genel apartman giderlerini 634 sayılı KMK Madde 20’ye göre Eşit Paylaşım veya Arsa Payı / m² yöntemiyle kuruşu kuruşuna dairelere bölün.';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'KMK Ortak Gider & Arsa Payı Dağıtım Hesaplayıcısı',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'tr',
+  url: `${SITE.siteUrl}/araclar/gider-dagitim`,
+  description: pageDescription,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'TRY',
+  },
+};
+
+const initialUnits = [
+  { label: 'D-01 (1+1)', share: 80, pct: '%11,43', amount: '₺6.857,14' },
+  { label: 'D-02 (2+1)', share: 100, pct: '%14,29', amount: '₺8.571,43' },
+  { label: 'D-03 (2+1)', share: 100, pct: '%14,29', amount: '₺8.571,43' },
+  { label: 'D-04 (3+1)', share: 120, pct: '%17,14', amount: '₺10.285,71' },
+  { label: 'D-05 (3+1)', share: 120, pct: '%17,14', amount: '₺10.285,71' },
+  { label: 'D-06 (Dubleks)', share: 180, pct: '%25,71', amount: '₺15.428,58' },
+];
+
+const initialSummary = [
+  'Ortak Gider Dağıtım Duyurusu (KMK m.20)',
+  'Gider Kalemi: Çatı & Ortak Alan Onarım Gideri',
+  'Toplam Tutar: ₺60.000,00',
+  'Dağıtım Yöntemi: Arsa Payı / m² (Toplam Pay: 700)',
+  '',
+  '- D-01 (1+1) (Pay: 80 · %11,43): ₺6.857,14',
+  '- D-02 (2+1) (Pay: 100 · %14,29): ₺8.571,43',
+  '- D-03 (2+1) (Pay: 100 · %14,29): ₺8.571,43',
+  '- D-04 (3+1) (Pay: 120 · %17,14): ₺10.285,71',
+  '- D-05 (3+1) (Pay: 120 · %17,14): ₺10.285,71',
+  '- D-06 (Dubleks) (Pay: 180 · %25,71): ₺15.428,58',
+  '',
+  'Toplam Dağıtılan: ₺60.000,00 (+₺0,01 kuruş yuvarlama farkı son satırda dengelendi)',
+].join('\n');
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/araclar/gider-dagitim"
+  jsonLd={structuredData}
+>
+  <!-- Üst Başlık -->
+  <section class="hero-atmosphere border-b border-[var(--border-hairline)]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-18 sm:pb-14">
+      <nav aria-label="Sayfa yolu" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+        <a href="/" class="hover:text-[var(--text-primary)] transition-colors">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--text-secondary)]">Ücretsiz Araçlar</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--text-primary)]">Ortak Gider Dağıtımı</span>
+      </nav>
+
+      <p class="editorial-kicker">
+        634 Sayılı Kat Mülkiyeti Kanunu · Madde 20
+      </p>
+      <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
+        KMK Ortak Gider &amp; Arsa Payı Dağıtım Hesaplayıcısı
+      </h1>
+      <p class="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
+        Çatı onarımı, asansör revizyonu, dış cephe boyası veya genel bina giderlerini <strong class="text-[var(--text-primary)] font-medium">Arsa Payı / m²</strong> veya <strong class="text-[var(--text-primary)] font-medium">Eşit Paylaşım</strong> yöntemine göre kuruş farkı bırakmadan dairelere bölün.
+      </p>
+    </div>
+  </section>
+
+  <!-- Hesaplayıcı Gövdesi -->
+  <section class="py-14 sm:py-20">
+    <div id="expense-calculator" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <!-- Sol: Gider & Daire Pay Girdileri -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="space-y-4">
+            <div>
+              <label for="exp-title" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
+                Gider Kalemi / Başlık
+              </label>
+              <input
+                id="exp-title"
+                type="text"
+                value="Çatı & Ortak Alan Onarım Gideri"
+                placeholder="Örn. Asansör Revizyon Gideri"
+                class="glass-input w-full rounded-2xl px-4 py-2.5 text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="exp-total" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
+                Toplam Gider Tutarı (₺)
+              </label>
+              <input
+                id="exp-total"
+                type="number"
+                min="0"
+                step="0.01"
+                value="60000"
+                class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm font-semibold"
+              />
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-[var(--text-primary)] mb-2">
+                Dağıtım Yöntemi
+              </span>
+              <div class="capsule-track grid grid-cols-2 gap-1 rounded-full p-1" role="group" aria-label="Dağıtım yöntemi">
+                <button
+                  type="button"
+                  data-exp-mode="SHARE"
+                  aria-pressed="true"
+                  class="capsule-active rounded-full px-3 py-2 text-xs transition-all cursor-pointer"
+                >
+                  Arsa Payı / m²
+                </button>
+                <button
+                  type="button"
+                  data-exp-mode="EQUAL"
+                  aria-pressed="false"
+                  class="capsule-inactive rounded-full px-3 py-2 text-xs transition-all cursor-pointer"
+                >
+                  Eşit Paylaşım
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daire & Pay Satırları -->
+          <div class="border-t border-[var(--border-hairline)] pt-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-semibold text-[var(--text-primary)]">Daire &amp; Pay Listesi</h2>
+                <p data-exp-share-hint class="text-[11px] text-[var(--text-muted)]">
+                  Her dairenin arsa payını veya m² değerini girin.
+                </p>
+              </div>
+              <button
+                id="exp-add-row"
+                type="button"
+                class="btn-soft rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer shrink-0"
+              >
+                + Daire Ekle
+              </button>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2 px-1 text-[11px] font-medium text-[var(--text-muted)]">
+              <span class="col-span-6">Daire Adı</span>
+              <span class="col-span-4 text-right">Pay / m²</span>
+              <span class="col-span-2 text-right">Sil</span>
+            </div>
+
+            <div id="exp-rows" class="space-y-2">
+              {
+                initialUnits.map((unit) => (
+                  <div data-exp-row class="grid grid-cols-12 gap-2 items-center">
+                    <input
+                      type="text"
+                      data-exp-label
+                      value={unit.label}
+                      aria-label="Daire adı"
+                      class="glass-input col-span-6 rounded-xl px-3 py-2 text-xs"
+                    />
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      data-exp-share
+                      value={unit.share}
+                      aria-label="Arsa payı veya metrekare"
+                      class="glass-input mono-num col-span-4 rounded-xl px-3 py-2 text-right text-xs"
+                    />
+                    <div class="col-span-2 flex justify-end">
+                      <button
+                        type="button"
+                        data-exp-remove
+                        aria-label="Daireyi kaldır"
+                        class="btn-soft inline-flex h-8 w-8 items-center justify-center rounded-full text-xs cursor-pointer"
+                      >
+                        &times;
+                      </button>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ: Canlı Dağıtım Tablosu & Duyuru Özeti -->
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="space-y-6">
+            <!-- Özet Şeridi -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="glass-inner rounded-2xl p-3.5">
+                <p class="text-[11px] text-[var(--text-muted)]">Toplam Gider</p>
+                <p data-exp-total-display class="mt-1 mono-num text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
+                  ₺60.000,00
+                </p>
+              </div>
+              <div class="glass-inner rounded-2xl p-3.5">
+                <p class="text-[11px] text-[var(--text-muted)]">Daire Sayısı</p>
+                <p data-exp-count class="mt-1 mono-num text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
+                  6
+                </p>
+              </div>
+              <div class="glass-inner rounded-2xl p-3.5">
+                <p class="text-[11px] text-[var(--text-muted)]">Toplam Pay</p>
+                <p data-exp-share-sum class="mt-1 mono-num text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
+                  700
+                </p>
+              </div>
+            </div>
+
+            <!-- Dağıtım Tablosu -->
+            <div class="glass-inner rounded-[20px] overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-track)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      <th scope="col" class="py-3 pl-4 pr-2 font-semibold">Daire</th>
+                      <th scope="col" class="py-3 px-2 text-right font-semibold">Pay</th>
+                      <th scope="col" class="py-3 px-2 text-right font-semibold">Oran</th>
+                      <th scope="col" class="py-3 pl-2 pr-4 text-right font-semibold">Ödenecek Pay</th>
+                    </tr>
+                  </thead>
+                  <tbody id="exp-result-body" class="divide-y divide-[var(--border-hairline)]">
+                    {
+                      initialUnits.map((unit) => (
+                        <tr>
+                          <td class="py-2.5 pl-4 pr-2 font-medium text-[var(--text-primary)]">{unit.label}</td>
+                          <td class="py-2.5 px-2 text-right mono-num text-[var(--text-secondary)]">{unit.share}</td>
+                          <td class="py-2.5 px-2 text-right mono-num text-[var(--text-secondary)]">{unit.pct}</td>
+                          <td class="py-2.5 pl-2 pr-4 text-right mono-num font-semibold text-[var(--text-primary)]">{unit.amount}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                  <tfoot>
+                    <tr class="border-t border-[var(--border-hairline)] bg-[var(--bg-track)] font-semibold text-[var(--text-primary)]">
+                      <td class="py-3 pl-4 pr-2">Toplam</td>
+                      <td data-exp-foot-share class="py-3 px-2 text-right mono-num">700</td>
+                      <td class="py-3 px-2 text-right mono-num">%100,00</td>
+                      <td data-exp-foot-total class="py-3 pl-2 pr-4 text-right mono-num text-[var(--accent-positive)]">₺60.000,00</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <p data-exp-rounding-note class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              Kuruş yuvarlama farkı (+₺0,01) toplam tutarın birebir eşleşmesi için son daire satırında şeffaf biçimde dengelendi.
+            </p>
+
+            <!-- Kopyalanabilir Apartman Duyuru / WhatsApp Özeti -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <label for="exp-summary-text" class="text-xs font-semibold text-[var(--text-primary)]">
+                  Apartman Duyuru / WhatsApp Özeti
+                </label>
+                <button
+                  id="exp-copy-btn"
+                  type="button"
+                  class="btn-primary rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer"
+                >
+                  Duyuru Metnini Kopyala
+                </button>
+              </div>
+              <textarea
+                id="exp-summary-text"
+                rows="9"
+                readonly
+                class="glass-input mono-num w-full rounded-2xl p-4 text-xs leading-relaxed resize-none"
+              >{initialSummary}</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KMK Madde 20 Açıklaması & Çapraz Araç Bağlantısı -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-3">
+          <h2 class="text-base font-semibold text-[var(--text-primary)]">
+            Eşit Paylaşım mı, Arsa Payı mı? (KMK Madde 20)
+          </h2>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+            634 sayılı Kat Mülkiyeti Kanunu Madde 20 uyarınca yönetim planında aksi kararlaştırılmadıkça; kapıcı, kaloriferci, bahçıvan ve bekçi giderleri <strong class="text-[var(--text-primary)] font-medium">eşit olarak</strong>, ana gayrimenkulün sigorta primleri ile tüm ortak yerlerin bakım, koruma, güçlendirme ve onarım giderleri ise <strong class="text-[var(--text-primary)] font-medium">arsa payı oranında</strong> paylaştırılır.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 glass-card glass-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              Diğer Ücretsiz Yönetici Aracı
+            </p>
+            <h2 class="mt-2 text-base font-semibold text-[var(--text-primary)]">
+              KMK Madde 20 Aidat Gecikme Tazminatı Hesaplayıcısı
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+              Geciken aidatlar için aylık %5 yasal oran üzerinden günlük tazminatı ve toplam borcu hesaplayın.
+            </p>
+          </div>
+          <a href="/araclar/gecikme-tazminati" class="btn-soft inline-flex items-center justify-between rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium">
+            <span>Gecikme Tazminatı Aracına Git</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- AgyProp CTA -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+              Ortak gider paylarını tüm dairelere tek tıkla tahakkuk ettirin.
+            </h2>
+            <p class="mt-2 text-sm text-[var(--text-secondary)]">
+              AgyProp ile demirbaş ve aidat tahakkuklarını otomatik oluşturun, ödemeleri FIFO ile kapatın ve A5 PDF makbuz üretin.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a href={SITE.registerUrl} class="btn-primary rounded-full px-6 py-3 text-sm font-medium text-center">
+              Ücretsiz Başla
+            </a>
+            <a href="/#fiyatlandirma" class="btn-soft rounded-full px-5 py-3 text-sm font-medium text-center">
+              Paketleri İncele
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initInteractiveFeatures } from '../../scripts/interactive';
+    initInteractiveFeatures();
+  </script>
+</BaseLayout>

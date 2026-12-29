@@ -1,6 +1,8 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
-import { SITE } from '../config/site';
+import { SITE, getDisplayLegalName } from '../config/site';
+
+const legalDisplayName = getDisplayLegalName('formal');
 ---
 
 <LegalLayout
@@ -11,7 +13,7 @@ import { SITE } from '../config/site';
 >
   <h2>1. Taraflar</h2>
   <p>
-    İşbu Mesafeli Satış ve Abonelik Sözleşmesi (“Sözleşme”), bir tarafta hizmet sağlayıcı <strong>{SITE.company.legalName}</strong> (“Sağlayıcı”) ile diğer tarafta {SITE.appUrl} üzerinden dijital abonelik satın alan apartman/site yöneticisi, yönetim kurulu veya tüzel kişi temsilcisi (“Alıcı / Abone”) arasında elektronik ortamda kurulmuştur.
+    İşbu Mesafeli Satış ve Abonelik Sözleşmesi (“Sözleşme”), bir tarafta hizmet sağlayıcı <strong>{legalDisplayName}</strong> (“Sağlayıcı”) ile diğer tarafta {SITE.appUrl} üzerinden dijital abonelik satın alan apartman/site yöneticisi, yönetim kurulu veya tüzel kişi temsilcisi (“Alıcı / Abone”) arasında elektronik ortamda kurulmuştur.
   </p>
 
   <h2>2. Sözleşmenin Konusu</h2>

@@ -1,28 +1,27 @@
 ---
 /**
  * 3 sekmeli rol bazlı interaktif ürün turu (ARIA + klavye ok tuşları, harici JS ile).
+ * Monokrom Editorial dilinde yeniden düzenlendi.
  */
 ---
 
-<section id="roller" class="py-24 sm:py-28 scroll-mt-20">
+<section id="roller" class="py-20 sm:py-28 scroll-mt-20">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6" data-reveal>
       <div class="max-w-2xl">
-        <p class="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
-          Rol Bazlı Ürün Turu
-        </p>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--text-primary)]">
+        <p class="editorial-kicker">Rol Bazlı Ürün Turu</p>
+        <h2 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
           Yönetici, sakin ve denetçi için ayrıştırılmış tek sistem.
         </h2>
         <p class="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
-          Her rol yalnızca kendi yetki alanındaki ekranı görür; ofis, daire ve saha operasyonları tek veri tabanında buluşur.
+          Her rol yalnızca kendi yetki alanındaki ekranı görür; web paneli ile Android/iOS uygulaması tek veri tabanında eşzamanlı çalışır.
         </p>
       </div>
 
       <!-- 3 Sekmeli Rol Seçici -->
       <div
         id="role-showcase"
-        class="capsule-track inline-flex items-center gap-1 rounded-full p-1.5 overflow-x-auto max-w-full"
+        class="capsule-track no-scrollbar inline-flex items-center gap-1 rounded-full p-1.5 overflow-x-auto max-w-full"
         role="tablist"
         aria-label="Kullanıcı rolleri"
       >
@@ -33,7 +32,7 @@
           data-role-tab="manager"
           aria-selected="true"
           aria-controls="role-panel-manager"
-          class="capsule-active shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap"
+          class="capsule-active shrink-0 rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap"
         >
           Yönetim Ofisi / Yönetici
         </button>
@@ -44,7 +43,7 @@
           data-role-tab="resident"
           aria-selected="false"
           aria-controls="role-panel-resident"
-          class="capsule-inactive shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap"
+          class="capsule-inactive shrink-0 rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap"
         >
           Apartman Sakini
         </button>
@@ -55,325 +54,310 @@
           data-role-tab="auditor"
           aria-selected="false"
           aria-controls="role-panel-auditor"
-          class="capsule-inactive shrink-0 rounded-full px-4 py-2 text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap"
+          class="capsule-inactive shrink-0 rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap"
         >
           Görevli &amp; Denetçi
         </button>
       </div>
     </div>
 
-    <!-- ROL 1: Yönetim Ofisi / Yönetici -->
-    <div
-      id="role-panel-manager"
-      role="tabpanel"
-      aria-labelledby="role-tab-manager"
-      data-role-panel="manager"
-      class="mockup-panel-enter mt-10 glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10"
-    >
-      <div class="pointer-events-none absolute -top-14 right-8 h-52 w-52 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-14 left-12 h-48 w-48 rounded-full aura-orb-sand opacity-60" aria-hidden="true"></div>
-
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-5 space-y-5">
-          <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-xs font-semibold text-[var(--warm-pill-text)]">
-            Yönetim Ofisi &amp; Site Yöneticisi
-          </span>
-          <h3 class="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-            Çoklu bina portföyünü ve devir bakiyelerini dakikalar içinde kurun.
-          </h3>
-          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Binalar arasında tek tıkla geçiş yapın, mevcut Excel/CSV tablolarınızdan daire, sakin ve geçmiş devir borçlarını toplu aktarın; tüm tahsilatlar FIFO ile otomatik işlensin.
-          </p>
-          <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">15 Dakikada Excel’den Geçiş:</strong> Daire, sakin ve devir borcu şablonuyla hatasız toplu içe aktarım</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">İzole Çoklu Bina:</strong> Her apartmanın kasası, IBAN’ı ve aidat planı birbirinden ayrı tutulur</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">Anlık Cari Bilanço:</strong> Dönem geliri, onaylı giderler ve devir alacak tek tabloda</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Yönetici Ekran Önizlemesi -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- Çoklu Bina Portföy Şeridi -->
-          <div class="glass-inner rounded-[20px] p-4">
-            <div class="flex items-center justify-between text-xs text-[var(--text-muted)] mb-3">
-              <span class="font-medium text-[var(--text-primary)]">Aktif Bina Portföyü</span>
-              <span class="mono-num">3 bina · 224 daire</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-              <div class="rounded-2xl bg-[var(--bg-active-pill)] text-[var(--text-active-pill)] px-3.5 py-2.5 shadow-sm">
-                <p class="font-semibold">Çamlık Konutları</p>
-                <p class="mt-0.5 mono-num text-[11px] opacity-80">48 daire · %94 tahsilat</p>
-              </div>
-              <div class="rounded-2xl bg-[var(--bg-track)] px-3.5 py-2.5 border border-[var(--border-hairline)]">
-                <p class="font-medium text-[var(--text-primary)]">Poyraz Sitesi</p>
-                <p class="mt-0.5 mono-num text-[11px] text-[var(--text-muted)]">112 daire · %89 tahsilat</p>
-              </div>
-              <div class="rounded-2xl bg-[var(--bg-track)] px-3.5 py-2.5 border border-[var(--border-hairline)]">
-                <p class="font-medium text-[var(--text-primary)]">Güneş Blokları</p>
-                <p class="mt-0.5 mono-num text-[11px] text-[var(--text-muted)]">64 daire · %96 tahsilat</p>
-              </div>
-            </div>
+    <div class="mt-10" data-reveal data-reveal-delay="1">
+      <!-- ROL 1: Yönetim Ofisi / Yönetici -->
+      <div
+        id="role-panel-manager"
+        role="tabpanel"
+        aria-labelledby="role-tab-manager"
+        data-role-panel="manager"
+        class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center lg:min-h-[372px]">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="mono-num inline-flex rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+              Yönetim Ofisi &amp; Site Yöneticisi
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-tight text-[var(--text-primary)]">
+              Çoklu bina portföyünü, kasaları ve ihaleleri tek panelde yönetin.
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              Binalar arasında tek tıkla geçiş yapın, mevcut Excel/CSV tablolarınızdan daire, sakin ve geçmiş devir borçlarını toplu aktarın; tüm tahsilatlar FIFO ile otomatik işlensin.
+            </p>
+            <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">15 Dakikada Excel’den Geçiş:</strong> Daire, sakin ve devir borcu şablonuyla hatasız toplu içe aktarım</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Çoklu Kasa &amp; 3 Teklifli İhale:</strong> İzole banka/fon kasaları ve tedarikçi teklif karşılaştırması</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Anlık Nakit Akışı &amp; Bilanço:</strong> Dönem geliri, onaylı giderler ve borç yaşlandırma tek ekranda</span>
+              </li>
+            </ul>
           </div>
 
-          <!-- Excel/CSV Toplu Aktarım & Cari Bilanço -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="glass-inner rounded-[20px] p-4 space-y-3">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-[var(--text-primary)]">Excel / CSV Toplu Aktarım</span>
-                <span class="mono-num text-[11px] text-[var(--accent-positive)] font-semibold">Doğrulandı</span>
+          <!-- Yönetici Ekran Önizlemesi -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="glass-inner rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between text-xs text-[var(--text-muted)] mb-3">
+                <span class="font-semibold text-[var(--text-primary)]">Aktif Bina Portföyü</span>
+                <span class="mono-num">3 bina · 224 daire</span>
               </div>
-              <div class="rounded-xl bg-[var(--bg-track)] px-3 py-2.5 text-xs space-y-1">
-                <p class="mono-num text-[11px] text-[var(--text-primary)] truncate">camlik_daire_devir_2026.xlsx</p>
-                <p class="text-[11px] text-[var(--text-secondary)]">
-                  <span class="mono-num">48</span> daire · <span class="mono-num">48</span> sakin · <span class="mono-num">12</span> devir bakiyesi
-                </p>
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                <span>TR IBAN Mod-97 &amp; format kontrolü</span>
-                <span class="mono-num text-[var(--accent-positive)]">0 hata</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="rounded-xl bg-[var(--cta-bg)] text-[var(--cta-text)] px-3.5 py-2.5">
+                  <p class="font-semibold">Çamlık Konutları</p>
+                  <p class="mt-0.5 mono-num text-[11px] opacity-80">48 daire · %94</p>
+                </div>
+                <div class="rounded-xl bg-[var(--bg-surface)] px-3.5 py-2.5 border border-[var(--border-hairline)]">
+                  <p class="font-medium text-[var(--text-primary)]">Poyraz Sitesi</p>
+                  <p class="mt-0.5 mono-num text-[11px] text-[var(--text-muted)]">112 daire · %89</p>
+                </div>
+                <div class="rounded-xl bg-[var(--bg-surface)] px-3.5 py-2.5 border border-[var(--border-hairline)]">
+                  <p class="font-medium text-[var(--text-primary)]">Güneş Blokları</p>
+                  <p class="mt-0.5 mono-num text-[11px] text-[var(--text-muted)]">64 daire · %96</p>
+                </div>
               </div>
             </div>
 
-            <div class="glass-inner rounded-[20px] p-4 space-y-3">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-[var(--text-primary)]">Kasım 2026 Cari Bilanço</span>
-                <span class="mono-num text-[11px] text-[var(--text-muted)]">TRY</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="glass-inner rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[var(--text-primary)]">Excel / CSV Toplu Aktarım</span>
+                  <span class="mono-num text-[11px] text-[var(--text-primary)] font-semibold">Doğrulandı</span>
+                </div>
+                <div class="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-xs space-y-1">
+                  <p class="mono-num text-[11px] text-[var(--text-primary)] truncate">camlik_daire_devir_2026.xlsx</p>
+                  <p class="text-[11px] text-[var(--text-secondary)]">
+                    <span class="mono-num">48</span> daire · <span class="mono-num">48</span> sakin · <span class="mono-num">12</span> devir bakiyesi
+                  </p>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                  <span>TR IBAN Mod-97 &amp; format kontrolü</span>
+                  <span class="mono-num text-[var(--text-primary)]">0 hata</span>
+                </div>
               </div>
-              <div class="space-y-2 text-xs">
-                <div class="flex items-center justify-between">
-                  <span class="text-[var(--text-secondary)]">Dönem Tahsilatı</span>
-                  <span class="mono-num font-semibold text-[var(--text-primary)]">₺142.800</span>
+
+              <div class="glass-inner rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[var(--text-primary)]">Kasım 2026 Cari Bilanço</span>
+                  <span class="mono-num text-[11px] text-[var(--text-muted)]">TRY</span>
                 </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-[var(--text-secondary)]">Onaylı Bina Giderleri</span>
-                  <span class="mono-num font-medium text-[var(--text-secondary)]">₺98.450</span>
-                </div>
-                <div class="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2">
-                  <span class="font-medium text-[var(--text-primary)]">Net Kasa Bakiyesi</span>
-                  <span class="mono-num font-semibold text-[var(--accent-positive)]">₺44.350</span>
+                <div class="space-y-2 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[var(--text-secondary)]">Dönem Tahsilatı</span>
+                    <span class="mono-num font-semibold text-[var(--text-primary)]">₺142.800</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[var(--text-secondary)]">Onaylı Bina Giderleri</span>
+                    <span class="mono-num font-medium text-[var(--text-secondary)]">₺98.450</span>
+                  </div>
+                  <div class="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2">
+                    <span class="font-semibold text-[var(--text-primary)]">Net Kasa Bakiyesi</span>
+                    <span class="mono-num font-semibold text-[var(--text-primary)]">₺44.350</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- ROL 2: Apartman Sakini (Mobil Portal) -->
-    <div
-      id="role-panel-resident"
-      role="tabpanel"
-      aria-labelledby="role-tab-resident"
-      data-role-panel="resident"
-      hidden
-      class="mockup-panel-enter mt-10 glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10"
-    >
-      <div class="pointer-events-none absolute -top-14 right-10 h-52 w-52 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-14 left-12 h-48 w-48 rounded-full aura-orb-sand opacity-60" aria-hidden="true"></div>
+      <!-- ROL 2: Apartman Sakini (Mobil Uygulama & Web Portalı) -->
+      <div
+        id="role-panel-resident"
+        role="tabpanel"
+        aria-labelledby="role-tab-resident"
+        data-role-panel="resident"
+        hidden
+        class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center lg:min-h-[372px]">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="mono-num inline-flex rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+              Apartman Sakini · Android, iOS &amp; Web
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-tight text-[var(--text-primary)]">
+              “Borcum ne kadar?” telefonlarına son veren şeffaf sakin deneyimi.
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              Sakinler native mobil uygulamadan veya tarayıcıdan güncel borçlarını görür, havale dekontunu tek tıkla yükler, A5 PDF makbuzlarını indirir ve fotoğraflı arıza kaydı açar.
+            </p>
+            <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Tek Tıkla Dekont Yükleme:</strong> WhatsApp grubu yerine doğrudan daire kaydına güvenli gönderim</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Anlık A5 Makbuz Arşivi:</strong> Onaylanan tüm ödemelerin resmi A5 PDF makbuzuna 7/24 erişim</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Fotoğraflı Arıza &amp; Anlık Bildirim:</strong> Ortak alan arızasını fotoğrafla iletme ve canlı durum takibi</span>
+              </li>
+            </ul>
+          </div>
 
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-6 space-y-5">
-          <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-xs font-semibold text-[var(--warm-pill-text)]">
-            Apartman Sakini · Mobil Portal
-          </span>
-          <h3 class="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-            “Borcum ne kadar?” telefonlarına son veren şeffaf sakin ekranı.
-          </h3>
-          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Sakinler telefon tarayıcısından kendi dairelerinin güncel borcunu görür, banka havalesi dekontunu tek tıkla yükler, A5 PDF makbuzlarını indirir ve fotoğraflı arıza kaydı açabilir.
-          </p>
-          <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">Tek Tıkla Dekont Yükleme:</strong> WhatsApp grubu yerine doğrudan daire kaydına güvenli yükleme</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">Anlık A5 Makbuz Arşivi:</strong> Onaylanan tüm ödemelerin resmi A5 PDF makbuzuna 7/24 erişim</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">Fotoğraflı Arıza Bildirimi:</strong> Ortak alan arızasını fotoğraf ekleyerek yönetime iletme ve durum takibi</span>
-            </li>
-          </ul>
-        </div>
+          <!-- Monokrom Mobil Uygulama Maketi -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-[330px] rounded-[34px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-xl">
+              <div class="mx-auto mb-3 h-1 w-14 rounded-full bg-[var(--border-strong)]" aria-hidden="true"></div>
 
-        <!-- Gerçekçi Mobil Portal Maketi -->
-        <div class="lg:col-span-6 flex justify-center">
-          <div class="w-full max-w-[330px] rounded-[34px] border border-[var(--border-glass)] bg-[var(--bg-glass-strong)] p-4 shadow-xl">
-            <div class="mx-auto mb-3 h-1 w-14 rounded-full bg-[var(--border-hairline)]" aria-hidden="true"></div>
-
-            <div class="space-y-3.5">
-              <!-- Üst Daire Bilgisi -->
-              <div class="flex items-center justify-between px-1">
-                <div>
-                  <p class="text-xs font-semibold text-[var(--text-primary)]">Çamlık Konutları</p>
-                  <p class="mono-num text-[11px] text-[var(--text-muted)]">Daire D-12 · Sakin Portalı</p>
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between px-1">
+                  <div>
+                    <p class="text-xs font-semibold text-[var(--text-primary)]">Çamlık Konutları</p>
+                    <p class="mono-num text-[11px] text-[var(--text-muted)]">Daire D-12 · Sakin Uygulaması</p>
+                  </div>
+                  <span class="mono-num rounded-full border border-[var(--border-strong)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-primary)]">
+                    Aktif
+                  </span>
                 </div>
-                <span class="rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--warm-pill-text)]">
-                  Aktif
+
+                <div class="glass-inner rounded-2xl p-4 space-y-2.5">
+                  <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                    <span>Güncel Borç Bakiyesi</span>
+                    <span class="mono-num">Son: 30 Kas</span>
+                  </div>
+                  <p class="mono-num text-3xl font-light tracking-[-0.03em] text-[var(--text-primary)]">
+                    ₺1.575,00
+                  </p>
+                  <p class="text-[11px] text-[var(--text-secondary)]">Kasım 2026 aidatı · Geciken dönem yok</p>
+                  <div class="pt-1.5 grid grid-cols-2 gap-2 pointer-events-none select-none" aria-hidden="true">
+                    <span class="rounded-full bg-[var(--cta-bg)] text-[var(--cta-text)] py-2 text-center text-[11px] font-semibold">
+                      Dekont Yükle
+                    </span>
+                    <span class="rounded-full border border-[var(--border-strong)] text-[var(--text-primary)] py-2 text-center text-[11px] font-medium">
+                      A5 Makbuzlarım
+                    </span>
+                  </div>
+                </div>
+
+                <div class="glass-inner rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <p class="font-medium text-[var(--text-primary)] truncate">Ekim 2026 Makbuzu</p>
+                    <p class="mono-num text-[10px] text-[var(--text-muted)]">MKB-2026-0392 · ₺1.575</p>
+                  </div>
+                  <span class="mono-num text-[11px] font-semibold text-[var(--text-primary)] shrink-0">PDF</span>
+                </div>
+
+                <div class="glass-inner rounded-xl px-3.5 py-2.5 space-y-1 text-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="min-w-0 truncate font-medium text-[var(--text-primary)]">B Blok giriş sensör lambası</p>
+                    <span class="shrink-0 rounded-full bg-[var(--warm-pill-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--text-primary)] whitespace-nowrap">
+                      İnceleniyor
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-[var(--text-muted)]">1 fotoğraf eklendi · Bugün 10:15</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROL 3: Görevli & Denetçi -->
+      <div
+        id="role-panel-auditor"
+        role="tabpanel"
+        aria-labelledby="role-tab-auditor"
+        data-role-panel="auditor"
+        hidden
+        class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center lg:min-h-[372px]">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="mono-num inline-flex rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+              Görevli &amp; Denetçi Erişimi
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-tight text-[var(--text-primary)]">
+              Sahada kanıtlı iş takibi, denetimde tam şeffaflık.
+            </h3>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              Bina görevlileri günlük bakım ve temizlik görevlerini mobil uygulamadan kanıt fotoğrafıyla tamamlar. Denetçiler verileri değiştirmeden tüm kasa, ihale ve denetim kayıtlarını inceler.
+            </p>
+            <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Periyodik Görev Listesi:</strong> Temizlik, kazan dairesi ve asansör kontrolleri tarihli kanıt fotoğrafıyla</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span><strong class="text-[var(--text-primary)] font-medium">Salt Okunur Denetçi Rolü:</strong> Yönetim kurulu denetçisi kayıt silmeden tüm fiş, ihale ve makbuzları kontrol eder</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="glass-inner rounded-2xl p-4 sm:p-5 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between pb-2.5 border-b border-[var(--border-hairline)]">
+                <span class="font-semibold text-[var(--text-primary)]">Görevli Periyodik Kontrol Listesi</span>
+                <span class="mono-num text-[11px] text-[var(--text-muted)]">2 / 3 tamamlandı</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-1">
+                <div class="flex items-center gap-2">
+                  <svg class="h-4 w-4 text-[var(--text-primary)] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-[var(--text-primary)]">Haftalık merdiven ve otopark temizliği</span>
+                </div>
+                <span class="mono-num text-[11px] text-[var(--text-muted)] shrink-0">Kanıt foto ✓</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-1">
+                <div class="flex items-center gap-2">
+                  <svg class="h-4 w-4 text-[var(--text-primary)] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-[var(--text-primary)]">Hidrofor ve su deposu basınç kontrolü</span>
+                </div>
+                <span class="mono-num text-[11px] text-[var(--text-muted)] shrink-0">Kanıt foto ✓</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-1">
+                <div class="flex items-center gap-2">
+                  <span class="h-3.5 w-3.5 rounded-full border border-[var(--border-strong)] shrink-0"></span>
+                  <span class="text-[var(--text-secondary)]">Aylık asansör bakım tutanağı arşivi</span>
+                </div>
+                <span class="rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--text-primary)] shrink-0">
+                  Planlandı
                 </span>
               </div>
+            </div>
 
-              <!-- Güncel Borç Özeti -->
-              <div class="glass-inner rounded-[20px] p-4 space-y-2.5">
-                <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                  <span>Güncel Borç Bakiyesi</span>
-                  <span class="mono-num">Son: 30 Kas</span>
+            <div class="glass-inner rounded-2xl p-4 sm:p-5 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between pb-2.5 border-b border-[var(--border-hairline)]">
+                <span class="font-semibold text-[var(--text-primary)]">Değiştirilemez Denetim Kaydı (Audit Log)</span>
+                <span class="mono-num text-[11px] text-[var(--text-muted)]">Salt Okunur</span>
+              </div>
+              <div class="space-y-2 mono-num text-[11px]">
+                <div class="flex items-center justify-between gap-2 text-[var(--text-secondary)]">
+                  <span class="truncate">30.11 14:22 · FIFO tahsilat onaylandı · D-12</span>
+                  <span class="text-[var(--text-primary)] shrink-0">₺3.150</span>
                 </div>
-                <p class="mono-num text-3xl font-light tracking-tight text-[var(--text-primary)]">
-                  ₺1.575,00
-                </p>
-                <p class="text-[11px] text-[var(--text-secondary)]">Kasım 2026 aidatı · Geciken dönem yok</p>
-                <div class="pt-1.5 grid grid-cols-2 gap-2">
-                  <span class="btn-primary rounded-full py-2 text-center text-[11px] font-semibold">
-                    Dekont Yükle
-                  </span>
-                  <span class="btn-soft rounded-full py-2 text-center text-[11px] font-medium">
-                    A5 Makbuzlarım
-                  </span>
+                <div class="flex items-center justify-between gap-2 text-[var(--text-secondary)]">
+                  <span class="truncate">30.11 11:05 · 3 teklifli ihale onaylandı · #2026-14</span>
+                  <span class="text-[var(--text-muted)] shrink-0">PDF</span>
                 </div>
-              </div>
-
-              <!-- Son Makbuz -->
-              <div class="glass-inner rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs">
-                <div>
-                  <p class="font-medium text-[var(--text-primary)]">Ekim 2026 Makbuzu</p>
-                  <p class="mono-num text-[10px] text-[var(--text-muted)]">MKB-2026-0392 · ₺1.575</p>
+                <div class="flex items-center justify-between gap-2 text-[var(--text-secondary)]">
+                  <span class="truncate">29.11 16:40 · Pano icmali dışa aktarıldı · KVKK</span>
+                  <span class="text-[var(--text-muted)] shrink-0">Bulut</span>
                 </div>
-                <span class="mono-num text-[11px] font-semibold text-[var(--accent-positive)]">PDF</span>
-              </div>
-
-              <!-- Fotoğraflı Arıza Kaydı -->
-              <div class="glass-inner rounded-2xl px-3.5 py-2.5 space-y-1 text-xs">
-                <div class="flex items-center justify-between">
-                  <p class="font-medium text-[var(--text-primary)]">B Blok giriş sensör lambası</p>
-                  <span class="rounded-full bg-[var(--warm-pill-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--warm-pill-text)]">
-                    İnceleniyor
-                  </span>
-                </div>
-                <p class="text-[11px] text-[var(--text-muted)]">1 fotoğraf eklendi · Bugün 10:15</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ROL 3: Görevli & Denetçi -->
-    <div
-      id="role-panel-auditor"
-      role="tabpanel"
-      aria-labelledby="role-tab-auditor"
-      data-role-panel="auditor"
-      hidden
-      class="mockup-panel-enter mt-10 glass-panel relative overflow-hidden rounded-[28px] p-6 sm:p-8 lg:p-10"
-    >
-      <div class="pointer-events-none absolute -top-14 right-8 h-52 w-52 rounded-full aura-orb-mint opacity-65" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-14 left-12 h-48 w-48 rounded-full aura-orb-sand opacity-60" aria-hidden="true"></div>
-
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-5 space-y-5">
-          <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-xs font-semibold text-[var(--warm-pill-text)]">
-            Görevli &amp; Denetçi Erişimi
-          </span>
-          <h3 class="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
-            Sahada kanıtlı iş takibi, denetimde tam şeffaflık.
-          </h3>
-          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Bina görevlileri günlük bakım ve temizlik görevlerini kanıt fotoğrafıyla tamamlar. Denetçiler ise verileri değiştiremeden tüm kasa hareketlerini ve denetim günlüğünü inceleyebilir.
-          </p>
-          <ul class="space-y-3 text-sm text-[var(--text-secondary)]">
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">Periyodik Görev Listesi:</strong> Temizlik, kazan dairesi ve asansör kontrolleri tarihli kanıt fotoğrafıyla</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <svg class="h-4 w-4 shrink-0 text-[var(--accent-positive)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-              </svg>
-              <span><strong class="text-[var(--text-primary)] font-medium">Salt Okunur Denetçi Rolü:</strong> Yönetim kurulu denetçisi kayıt silmeden tüm fiş ve makbuzları kontrol eder</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="lg:col-span-7 space-y-4">
-          <!-- Görevli Kontrol Listesi -->
-          <div class="glass-inner rounded-[20px] p-4 space-y-2.5 text-xs">
-            <div class="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
-              <span class="font-medium text-[var(--text-primary)]">Görevli Periyodik Kontrol Listesi</span>
-              <span class="mono-num text-[11px] text-[var(--text-muted)]">2 / 3 tamamlandı</span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1">
-              <div class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-[var(--accent-positive)] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-[var(--text-primary)]">Haftalık merdiven ve otopark temizliği</span>
-              </div>
-              <span class="mono-num text-[11px] text-[var(--text-muted)] shrink-0">Kanıt foto ✓</span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1">
-              <div class="flex items-center gap-2">
-                <svg class="h-4 w-4 text-[var(--accent-positive)] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-[var(--text-primary)]">Hidrofor ve su deposu basınç kontrolü</span>
-              </div>
-              <span class="mono-num text-[11px] text-[var(--text-muted)] shrink-0">Kanıt foto ✓</span>
-            </div>
-            <div class="flex items-center justify-between gap-2 py-1">
-              <div class="flex items-center gap-2">
-                <span class="h-3.5 w-3.5 rounded-full border border-[var(--border-glass-hover)] shrink-0"></span>
-                <span class="text-[var(--text-secondary)]">Aylık asansör bakım tutanağı arşivi</span>
-              </div>
-              <span class="rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-0.5 text-[10px] font-medium text-[var(--warm-pill-text)] shrink-0">
-                Planlandı
-              </span>
-            </div>
-          </div>
-
-          <!-- Denetçi Salt Okunur Günlük -->
-          <div class="glass-inner rounded-[20px] p-4 space-y-2.5 text-xs">
-            <div class="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
-              <span class="font-medium text-[var(--text-primary)]">Değiştirilemez Denetim Kaydı (Audit Log)</span>
-              <span class="mono-num text-[11px] text-[var(--text-muted)]">Salt Okunur</span>
-            </div>
-            <div class="space-y-2 mono-num text-[11px]">
-              <div class="flex items-center justify-between gap-2 text-[var(--text-secondary)]">
-                <span class="truncate">30.11 14:22 · FIFO tahsilat onaylandı · D-12</span>
-                <span class="text-[var(--text-primary)] shrink-0">₺3.150</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[var(--text-secondary)]">
-                <span class="truncate">30.11 11:05 · Pano icmali dışa aktarıldı · KVKK</span>
-                <span class="text-[var(--text-muted)] shrink-0">PDF</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[var(--text-secondary)]">
-                <span class="truncate">29.11 16:40 · Elektrik faturası arşivlendi</span>
-                <span class="text-[var(--text-muted)] shrink-0">Bulut</span>
               </div>
             </div>
           </div>

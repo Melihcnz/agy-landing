@@ -7,104 +7,98 @@
 }
 
 /* ============================================================================
-   AÇIK TEMA (Varsayılan — Sıcak Kırık Beyaz, Adaçayı & Sıcak Kum Buzlu Cam)
+   AÇIK TEMA (Varsayılan — Aydınlık Atmosferik Gökyüzü/Buz Mavisi + Beyaz Işık)
    ============================================================================ */
 :root,
 [data-theme="light"] {
-  --bg-canvas: #f4f6f1;
-  --bg-section: #ebf0e8;
-  --bg-nav: rgba(244, 246, 241, 0.78);
-  --bg-glass: rgba(226, 237, 229, 0.56);
-  --bg-glass-strong: rgba(255, 255, 255, 0.78);
-  --bg-glass-inner: rgba(255, 255, 255, 0.62);
-  --bg-track: rgba(255, 255, 255, 0.54);
-  --bg-active-pill: #ffffff;
-  --text-active-pill: #1c3b34;
+  --bg-canvas: #f6faff;
+  --bg-section: rgba(255, 255, 255, 0.36);
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --bg-nav: rgba(246, 250, 255, 0.72);
+  --bg-glass: rgba(255, 255, 255, 0.76);
+  --bg-glass-strong: rgba(255, 255, 255, 0.82);
+  --bg-glass-inner: rgba(246, 250, 255, 0.78);
+  --bg-track: rgba(15, 17, 21, 0.055);
+  --bg-active-pill: #0f1115;
+  --text-active-pill: #ffffff;
 
-  --border-hairline: rgba(28, 59, 52, 0.09);
-  --border-glass: rgba(255, 255, 255, 0.84);
-  --border-glass-outer: rgba(28, 59, 52, 0.10);
-  --border-glass-hover: rgba(28, 59, 52, 0.20);
+  --border-hairline: rgba(15, 17, 21, 0.08);
+  --border-strong: rgba(15, 17, 21, 0.13);
+  --border-glass: rgba(15, 17, 21, 0.06);
+  --border-glass-outer: rgba(15, 17, 21, 0.065);
+  --border-glass-hover: rgba(15, 17, 21, 0.18);
 
-  --text-primary: #1c3b34;
-  --text-secondary: #4a6860;
-  --text-muted: #6f8880;
+  --text-primary: #0f1115;
+  --text-secondary: #4a5160;
+  --text-muted: #6c7484;
 
-  --cta-bg: #1e3f37;
-  --cta-hover: #142d27;
-  --cta-text: #f5f8f4;
+  --cta-bg: #0f1115;
+  --cta-hover: #232730;
+  --cta-text: #ffffff;
 
-  --soft-pill-bg: #e7f0e2;
-  --soft-pill-hover: #dce9d6;
-  --soft-pill-text: #1c3b34;
+  --soft-pill-bg: rgba(255, 255, 255, 0.88);
+  --soft-pill-hover: #ffffff;
+  --soft-pill-text: #0f1115;
 
-  --warm-pill-bg: #f6e9be;
-  --warm-pill-text: #1c3b34;
+  --warm-pill-bg: rgba(15, 17, 21, 0.06);
+  --warm-pill-text: #0f1115;
 
-  --accent-positive: #2d8f78;
-  --accent-positive-soft: rgba(45, 143, 120, 0.14);
-  --dot-inactive: rgba(28, 59, 52, 0.18);
-  --dot-active: #1c3b34;
-  --dot-active-glow: rgba(45, 143, 120, 0.35);
+  --accent-positive: #0f1115;
+  --accent-positive-soft: rgba(15, 17, 21, 0.06);
+  --accent-warning: #4a5160;
+  --accent-warning-soft: rgba(15, 17, 21, 0.09);
 
-  --orb-mint: rgba(115, 193, 170, 0.52);
-  --orb-sand: rgba(233, 204, 159, 0.56);
-  --orb-hero-a: rgba(140, 206, 186, 0.30);
-  --orb-hero-b: rgba(236, 212, 174, 0.32);
-
-  --shadow-glass: 0 24px 60px -24px rgba(55, 108, 92, 0.20), 0 4px 16px -6px rgba(28, 59, 52, 0.06);
-  --shadow-card: 0 14px 36px -22px rgba(45, 92, 78, 0.16), 0 2px 8px -4px rgba(28, 59, 52, 0.05);
-  --shadow-pill: 0 4px 14px -4px rgba(28, 59, 52, 0.12);
+  --shadow-glass: 0 24px 64px -28px rgba(24, 52, 102, 0.14), 0 2px 10px -2px rgba(15, 17, 21, 0.04);
+  --shadow-card: 0 14px 36px -22px rgba(24, 52, 102, 0.11), 0 1px 4px rgba(15, 17, 21, 0.035);
+  --shadow-pill: 0 6px 18px -6px rgba(15, 17, 21, 0.16);
 }
 
 /* ============================================================================
-   KOYU TEMA (Derin Petrol-Teal, Buzlu Cam & Yumuşak Nane Aura)
+   KOYU TEMA (Derin Gece-Mavisi / Obsidyen Atmosferi)
    ============================================================================ */
 [data-theme="dark"] {
-  --bg-canvas: #122733;
-  --bg-section: #0e202b;
-  --bg-nav: rgba(18, 39, 51, 0.78);
-  --bg-glass: rgba(255, 255, 255, 0.055);
-  --bg-glass-strong: rgba(255, 255, 255, 0.095);
-  --bg-glass-inner: rgba(13, 30, 41, 0.48);
-  --bg-track: rgba(255, 255, 255, 0.08);
-  --bg-active-pill: #a6dec8;
-  --text-active-pill: #0f2a26;
+  --bg-canvas: #070b14;
+  --bg-section: rgba(13, 18, 30, 0.42);
+  --bg-surface: rgba(15, 20, 32, 0.82);
+  --bg-elevated: rgba(20, 27, 42, 0.88);
+  --bg-nav: rgba(7, 11, 20, 0.74);
+  --bg-glass: rgba(14, 19, 31, 0.78);
+  --bg-glass-strong: rgba(15, 20, 32, 0.76);
+  --bg-glass-inner: rgba(22, 29, 45, 0.72);
+  --bg-track: rgba(255, 255, 255, 0.07);
+  --bg-active-pill: #f5f5f2;
+  --text-active-pill: #09090b;
 
-  --border-hairline: rgba(255, 255, 255, 0.10);
-  --border-glass: rgba(255, 255, 255, 0.22);
-  --border-glass-outer: rgba(255, 255, 255, 0.14);
-  --border-glass-hover: rgba(166, 222, 200, 0.36);
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glass: rgba(255, 255, 255, 0.10);
+  --border-glass-outer: rgba(255, 255, 255, 0.09);
+  --border-glass-hover: rgba(255, 255, 255, 0.22);
 
-  --text-primary: #eef6f4;
-  --text-secondary: #a8c4c3;
-  --text-muted: #7b9ca0;
+  --text-primary: #f5f5f2;
+  --text-secondary: #a5b0c4;
+  --text-muted: #768299;
 
-  --cta-bg: #a6dec8;
-  --cta-hover: #bce9d7;
-  --cta-text: #0f2a26;
+  --cta-bg: #f5f5f2;
+  --cta-hover: #ffffff;
+  --cta-text: #09090b;
 
-  --soft-pill-bg: rgba(255, 255, 255, 0.09);
-  --soft-pill-hover: rgba(255, 255, 255, 0.14);
-  --soft-pill-text: #eaf4f1;
+  --soft-pill-bg: rgba(255, 255, 255, 0.07);
+  --soft-pill-hover: rgba(255, 255, 255, 0.13);
+  --soft-pill-text: #f5f5f2;
 
-  --warm-pill-bg: rgba(166, 222, 200, 0.18);
-  --warm-pill-text: #e6f6f0;
+  --warm-pill-bg: rgba(255, 255, 255, 0.09);
+  --warm-pill-text: #f5f5f2;
 
-  --accent-positive: #74d9bc;
-  --accent-positive-soft: rgba(116, 217, 188, 0.16);
-  --dot-inactive: rgba(255, 255, 255, 0.28);
-  --dot-active: #ffffff;
-  --dot-active-glow: rgba(255, 255, 255, 0.72);
+  --accent-positive: #f5f5f2;
+  --accent-positive-soft: rgba(255, 255, 255, 0.08);
+  --accent-warning: #a5b0c4;
+  --accent-warning-soft: rgba(255, 255, 255, 0.12);
 
-  --orb-mint: rgba(63, 192, 162, 0.46);
-  --orb-sand: rgba(38, 69, 98, 0.62);
-  --orb-hero-a: rgba(60, 185, 158, 0.22);
-  --orb-hero-b: rgba(41, 79, 112, 0.28);
-
-  --shadow-glass: 0 32px 72px -24px rgba(5, 15, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  --shadow-card: 0 20px 48px -24px rgba(5, 15, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-pill: 0 6px 18px -6px rgba(5, 16, 22, 0.45);
+  --shadow-glass: 0 32px 72px -28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 18px 44px -26px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-pill: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
 }
 
 @layer base {
@@ -118,10 +112,10 @@
   }
 
   body {
-    background-color: var(--bg-canvas);
+    background-color: transparent;
     color: var(--text-primary);
-    overflow-x: hidden;
-    transition: background-color 240ms ease, color 240ms ease;
+    overflow-x: clip;
+    transition: color 240ms ease;
   }
 
   h1,
@@ -137,235 +131,56 @@
   }
 
   ::selection {
-    background-color: var(--accent-positive-soft);
-    color: var(--text-primary);
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
   }
 }
 
 /* ============================================================================
-   BUZLU CAM YÜZEYLER & ORGANİK PASTEL AURA
+   ATMOSFERİK KESİNTİSİZ ARKA PLAN (Gökyüzü / Buz Mavisi + Beyaz Işık Mesh)
    ============================================================================ */
-.glass-panel {
-  position: relative;
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--shadow-glass);
-}
-
-.glass-card {
-  position: relative;
-  background-color: var(--bg-glass-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-glass-outer);
-  box-shadow: var(--shadow-card);
-  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-}
-
-.glass-card-hover:hover {
-  border-color: var(--border-glass-hover);
-  transform: translateY(-1px);
-}
-
-.glass-card-featured {
-  position: relative;
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--border-glass);
-  box-shadow: var(--shadow-glass);
-}
-
-.glass-inner {
-  background-color: var(--bg-glass-inner);
-  border: 1px solid var(--border-hairline);
-}
-
-/* Yumuşak organik aura küreleri (camın arkasından süzülen pastel ışık) */
-.aura-orb-mint {
-  background: radial-gradient(circle, var(--orb-mint) 0%, transparent 70%);
-  filter: blur(42px);
-}
-
-.aura-orb-sand {
-  background: radial-gradient(circle, var(--orb-sand) 0%, transparent 70%);
-  filter: blur(46px);
-}
-
-.hero-atmosphere {
+.atmospheric-backdrop {
+  background-color: #f4f9ff;
   background-image:
-    radial-gradient(ellipse 52% 48% at 78% 36%, var(--orb-hero-a), transparent 72%),
-    radial-gradient(ellipse 46% 42% at 22% 18%, var(--orb-hero-b), transparent 74%);
+    radial-gradient(ellipse 68% 58% at 92% 8%, rgba(126, 174, 255, 0.42) 0%, rgba(158, 198, 255, 0.24) 38%, transparent 72%),
+    radial-gradient(ellipse 62% 54% at 8% 36%, rgba(158, 198, 255, 0.34) 0%, rgba(220, 238, 255, 0.22) 44%, transparent 74%),
+    radial-gradient(ellipse 72% 60% at 78% 76%, rgba(122, 186, 255, 0.38) 0%, rgba(182, 222, 255, 0.22) 46%, transparent 76%),
+    radial-gradient(ellipse 66% 52% at 18% 94%, rgba(158, 206, 255, 0.36) 0%, rgba(220, 238, 255, 0.22) 42%, transparent 74%),
+    radial-gradient(ellipse 56% 48% at 50% 24%, rgba(255, 255, 255, 0.85) 0%, transparent 72%),
+    linear-gradient(180deg, #f6faff 0%, #edf5ff 48%, #ebf5ff 100%);
+  transition: opacity 280ms ease;
 }
 
-/* Kapsül butonlar */
-.btn-primary {
-  background-color: var(--cta-bg);
-  color: var(--cta-text);
-  box-shadow: var(--shadow-pill);
-  transition: background-color 180ms ease, transform 160ms ease, opacity 160ms ease;
+[data-theme="dark"] .atmospheric-backdrop {
+  background-color: #070b14;
+  background-image:
+    radial-gradient(ellipse 64% 52% at 88% 10%, rgba(56, 110, 212, 0.22) 0%, rgba(30, 64, 140, 0.10) 42%, transparent 72%),
+    radial-gradient(ellipse 58% 50% at 10% 42%, rgba(44, 88, 178, 0.18) 0%, rgba(22, 46, 102, 0.08) 45%, transparent 74%),
+    radial-gradient(ellipse 66% 54% at 82% 82%, rgba(56, 110, 212, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 48% at 16% 94%, rgba(38, 76, 158, 0.20) 0%, transparent 70%),
+    linear-gradient(180deg, #070b14 0%, #090e1a 52%, #070b14 100%);
 }
 
-.btn-primary:hover {
-  background-color: var(--cta-hover);
+/* Footer İçin Referans Gökyüzü Mavisi + Işıklı Diyagonal Atmosfer */
+.footer-sky-atmosphere {
+  background-image:
+    radial-gradient(ellipse 75% 78% at 62% 58%, rgba(132, 194, 255, 0.62) 0%, rgba(164, 212, 255, 0.34) 45%, transparent 76%),
+    radial-gradient(ellipse 60% 62% at 82% 88%, rgba(124, 184, 255, 0.56) 0%, rgba(176, 218, 255, 0.24) 48%, transparent 78%),
+    radial-gradient(ellipse 58% 56% at 12% 76%, rgba(182, 222, 255, 0.48) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 96% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(246, 250, 255, 0) 0%, rgba(196, 228, 255, 0.52) 32%, rgba(176, 216, 255, 0.68) 100%);
 }
 
-.btn-soft {
-  background-color: var(--soft-pill-bg);
-  color: var(--soft-pill-text);
-  border: 1px solid var(--border-hairline);
-  transition: background-color 180ms ease, border-color 180ms ease;
+[data-theme="dark"] .footer-sky-atmosphere {
+  background-image:
+    radial-gradient(ellipse 70% 72% at 64% 62%, rgba(44, 92, 186, 0.26) 0%, rgba(22, 48, 108, 0.12) 48%, transparent 76%),
+    radial-gradient(ellipse 56% 56% at 18% 82%, rgba(34, 72, 152, 0.20) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(7, 11, 20, 0) 0%, rgba(10, 18, 36, 0.55) 100%);
 }
 
-.btn-soft:hover {
-  background-color: var(--soft-pill-hover);
-  border-color: var(--border-glass-hover);
-}
-
-/* Kapsül segment (Week | Month & Aylık | Yıllık & Mockup sekmeleri) */
-.capsule-track {
-  background-color: var(--bg-track);
-  border: 1px solid var(--border-hairline);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.capsule-active {
-  background-color: var(--bg-active-pill);
-  color: var(--text-active-pill);
-  box-shadow: var(--shadow-pill);
-  font-weight: 600;
-}
-
-.capsule-inactive {
-  background-color: transparent;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.capsule-inactive:hover {
-  color: var(--text-primary);
-}
-
-/* Güneş / Ay tema butonu ikon görünürlüğü */
-.theme-icon-sun {
-  display: none;
-}
-
-.theme-icon-moon {
-  display: block;
-}
-
-[data-theme="dark"] .theme-icon-sun {
-  display: block;
-}
-
-[data-theme="dark"] .theme-icon-moon {
-  display: none;
-}
-
-/* Ritim / Tahsilat nokta göstergesi (1. görsel esinlenmesi) */
-.rhythm-dot {
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 9999px;
-  background-color: var(--dot-inactive);
-}
-
-.rhythm-dot-filled {
-  background-color: var(--accent-positive);
-  opacity: 0.85;
-}
-
-.rhythm-dot-active {
-  width: 0.62rem;
-  height: 0.62rem;
-  background-color: var(--dot-active);
-  box-shadow: 0 0 12px 2px var(--dot-active-glow);
-}
-
-.section-band {
-  background-color: var(--bg-section);
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.section-divider {
-  height: 1px;
-  width: 100%;
-  background-color: var(--border-hairline);
-}
-
-/* Native <details> marker cleanup */
-details > summary {
-  list-style: none;
-}
-
-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-/* Çift temalı form girdileri ve sliderlar */
-.glass-input {
-  background-color: var(--bg-glass-inner);
-  border: 1px solid var(--border-hairline);
-  color: var(--text-primary);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.glass-input:focus {
-  outline: none;
-  border-color: var(--accent-positive);
-  box-shadow: 0 0 0 3px var(--accent-positive-soft);
-}
-
-.glass-range {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: var(--border-hairline);
-  cursor: pointer;
-}
-
-.glass-range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background-color: var(--cta-bg);
-  border: 2px solid var(--bg-active-pill);
-  box-shadow: var(--shadow-pill);
-  cursor: pointer;
-  transition: transform 140ms ease;
-}
-
-.glass-range::-webkit-slider-thumb:hover {
-  transform: scale(1.08);
-}
-
-.glass-range::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background-color: var(--cta-bg);
-  border: 2px solid var(--bg-active-pill);
-  box-shadow: var(--shadow-pill);
-  cursor: pointer;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-.mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
+/* ============================================================================
+   KEYFRAMES
+   ============================================================================ */
 @keyframes pricingFadeSwap {
   from {
     opacity: 0.45;
@@ -377,14 +192,10 @@ details > summary::-webkit-details-marker {
   }
 }
 
-.pricing-swap {
-  animation: pricingFadeSwap 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
 @keyframes panelFadeIn {
   from {
     opacity: 0;
-    transform: translateY(3px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -392,18 +203,652 @@ details > summary::-webkit-details-marker {
   }
 }
 
-.mockup-panel-enter {
-  animation: panelFadeIn 180ms ease-out;
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   BİLEŞEN KATMANI (@layer components)
+   ============================================================================ */
+@layer components {
+  /* Akıllı Üst Navigasyon */
+  .site-header {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      background-color 220ms ease;
+    will-change: transform;
+  }
+
+  .site-header.header-hidden {
+    transform: translateY(-100%);
+  }
+
+  .site-header-backdrop {
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 240ms ease,
+      border-color 240ms ease,
+      backdrop-filter 240ms ease;
+  }
+
+  .site-header.header-scrolled .site-header-backdrop {
+    background-color: var(--bg-nav);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--border-hairline);
+  }
+
+  /* Aydınlık Cam & Beyaz Kart Yüzeyleri */
+  .glass-panel {
+    position: relative;
+    background-color: var(--bg-glass);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border-glass);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card {
+    position: relative;
+    background-color: var(--bg-glass-strong);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass-outer);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 200ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease;
+  }
+
+  .glass-card-hover:hover {
+    border-color: var(--border-glass-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card-featured {
+    position: relative;
+    background-color: var(--bg-elevated);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid var(--text-primary);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-inner {
+    background-color: var(--bg-glass-inner);
+    border: 1px solid var(--border-hairline);
+  }
+
+  /* Yüzen Koyu Obsidyen Ürün Penceresi (Referans Görsel 1 & 2) */
+  .obsidian-window {
+    background-color: #0b0d12;
+    color: #f5f5f2;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow:
+      0 38px 96px -28px rgba(10, 22, 48, 0.38),
+      0 14px 36px -14px rgba(10, 22, 48, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  [data-theme="dark"] .obsidian-window {
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 42px 100px -24px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  /* Gerçek Ürün Vitrini (Web Penceresi + Opacity Geçişi + Monokrom Telefon + Lightbox) */
+  [data-theme="dark"] .showcase-window {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 34px 96px -20px rgba(0, 0, 0, 0.78);
+  }
+
+  .showcase-slide {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .showcase-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 10;
+  }
+
+  [data-theme="dark"] .phone-frame {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.8);
+  }
+
+  .product-lightbox {
+    opacity: 0;
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-lightbox.is-open {
+    opacity: 1;
+  }
+
+  .product-lightbox-dialog {
+    transform: scale(0.97);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .product-lightbox.is-open .product-lightbox-dialog {
+    transform: scale(1);
+  }
+
+  .obsidian-surface {
+    background-color: #13161f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .obsidian-subsurface {
+    background-color: #181c27;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .obsidian-window .capsule-track {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.09);
+  }
+
+  .obsidian-window .capsule-active {
+    background-color: #f5f5f2;
+    color: #09090b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  }
+
+  .obsidian-window .capsule-inactive {
+    background-color: transparent;
+    color: #9ca3af;
+  }
+
+  .obsidian-window .capsule-inactive:hover {
+    color: #f5f5f2;
+  }
+
+  /* Beyaz Yuvarlak Kare Modül İkon Kartları (Referans Görsel 2) */
+  .module-icon-tile {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(15, 17, 21, 0.06);
+    color: #0f1115;
+    box-shadow:
+      0 10px 24px -12px rgba(20, 44, 92, 0.16),
+      0 1px 3px rgba(15, 17, 21, 0.05);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      border-color 200ms ease;
+  }
+
+  .module-icon-tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(15, 17, 21, 0.14);
+    box-shadow:
+      0 16px 32px -12px rgba(20, 44, 92, 0.22),
+      0 2px 6px rgba(15, 17, 21, 0.06);
+  }
+
+  [data-theme="dark"] .module-icon-tile {
+    background-color: rgba(18, 24, 38, 0.90);
+    border-color: rgba(255, 255, 255, 0.10);
+    color: #f5f5f2;
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-theme="dark"] .module-icon-tile:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Alt Sayfa Başlık Alanı (Kesintisiz şeffaf atmosfer üstünde) */
+  .hero-atmosphere {
+    background-color: transparent;
+  }
+
+  /* Hap Butonlar (rounded-full) */
+  .btn-primary {
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-pill);
+    transition:
+      background-color 180ms ease,
+      transform 160ms ease,
+      opacity 160ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--cta-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-soft {
+    background-color: var(--soft-pill-bg);
+    color: var(--soft-pill-text);
+    border: 1px solid var(--border-strong);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 160ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .btn-soft:hover {
+    background-color: var(--soft-pill-hover);
+    border-color: var(--border-glass-hover);
+  }
+
+  /* Kapsül Segment (Aylık | Yıllık & Sekmeler) */
+  .capsule-track {
+    background-color: var(--bg-track);
+    border: 1px solid var(--border-hairline);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .capsule-active {
+    background-color: var(--bg-active-pill);
+    color: var(--text-active-pill);
+    box-shadow: var(--shadow-pill);
+    font-weight: 600;
+  }
+
+  .capsule-inactive {
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .capsule-inactive:hover {
+    color: var(--text-primary);
+  }
+
+  /* Yatay kaydırılabilir sekmelerde yerel scrollbar gizleme */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Güneş / Ay tema butonu ikon görünürlüğü */
+  .theme-icon-sun {
+    display: none;
+  }
+
+  .theme-icon-moon {
+    display: block;
+  }
+
+  [data-theme="dark"] .theme-icon-sun {
+    display: block;
+  }
+
+  [data-theme="dark"] .theme-icon-moon {
+    display: none;
+  }
+
+  /* Kesintisiz atmosfer üzerinde hafif şeffaf şerit */
+  .section-band {
+    background-color: var(--bg-section);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .section-divider {
+    height: 1px;
+    width: 100%;
+    background-color: var(--border-hairline);
+  }
+
+  /* Native <details> marker temizliği */
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Çift temalı form girdileri ve sliderlar */
+  .glass-input {
+    background-color: var(--bg-glass-inner);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .glass-input:focus {
+    outline: none;
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 3px var(--accent-positive-soft);
+  }
+
+  .glass-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: var(--border-strong);
+    cursor: pointer;
+  }
+
+  .glass-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background-color: var(--cta-bg);
+    border: 2px solid var(--bg-canvas);
+    box-shadow: var(--shadow-pill);
+    cursor: pointer;
+    transition: transform 140ms ease;
+  }
+
+  .glass-range::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  .glass-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background-color: var(--cta-bg);
+    border: 2px solid var(--bg-canvas);
+    box-shadow: var(--shadow-pill);
+    cursor: pointer;
+  }
+
+  .mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .pricing-swap {
+    animation: pricingFadeSwap 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mockup-panel-enter {
+    animation: panelFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============================================================================
+     SCROLL-REVEAL (IntersectionObserver), FAQ, NAVBAR AKTİF VURGU
+     ============================================================================ */
+  [data-reveal-delay="1"] { --reveal-delay: 55ms; }
+  [data-reveal-delay="2"] { --reveal-delay: 110ms; }
+  [data-reveal-delay="3"] { --reveal-delay: 165ms; }
+  [data-reveal-delay="4"] { --reveal-delay: 220ms; }
+  [data-reveal-delay="5"] { --reveal-delay: 275ms; }
+
+  .reveal-ready {
+    opacity: 0;
+    transform: translateY(16px);
+    will-change: opacity, transform;
+  }
+
+  .reveal-animating {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  details.faq-item[open] > .faq-answer {
+    animation: faqReveal 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Navbar aktif bölüm vurgusu */
+  .nav-link-spy {
+    position: relative;
+  }
+
+  .nav-link-spy::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1.5px;
+    border-radius: 9999px;
+    background-color: var(--text-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  }
+
+  .nav-link-spy.is-active {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .nav-link-spy.is-active::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* ============================================================================
+     BENTO MİKRO-UI HOVER & FOCUS ANİMASYONLARI (Saf CSS + Inline SVG)
+     ============================================================================ */
+  .bento-stage {
+    background-color: var(--bg-glass-inner);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .bento-tree-hub,
+  .bento-tree-node {
+    transition:
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .bento-tree-flow {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  .bento-tree-flow-1 { transition-delay: 0ms; }
+  .bento-tree-flow-2 { transition-delay: 75ms; }
+  .bento-tree-flow-3 { transition-delay: 150ms; }
+
+  .bento-tree-dot {
+    background-color: var(--border-strong);
+    transition: background-color 240ms ease, transform 240ms ease;
+  }
+
+  .bento-tree-dot-1 { transition-delay: 200ms; }
+  .bento-tree-dot-2 { transition-delay: 260ms; }
+  .bento-tree-dot-3 { transition-delay: 320ms; }
+
+  .bento-card:hover .bento-tree-hub,
+  .bento-card:focus-visible .bento-tree-hub,
+  .bento-card:focus-within .bento-tree-hub {
+    transform: scale(1.03);
+    border-color: var(--text-primary);
+  }
+
+  .bento-card:hover .bento-tree-flow,
+  .bento-card:focus-visible .bento-tree-flow,
+  .bento-card:focus-within .bento-tree-flow {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .bento-card:hover .bento-tree-dot,
+  .bento-card:focus-visible .bento-tree-dot,
+  .bento-card:focus-within .bento-tree-dot {
+    background-color: var(--text-primary);
+    transform: scale(1.25);
+  }
+
+  .bento-card:hover .bento-tree-node,
+  .bento-card:focus-visible .bento-tree-node,
+  .bento-card:focus-within .bento-tree-node {
+    transform: translateY(-2px);
+    border-color: var(--border-glass-hover);
+  }
+
+  .bento-tree-node-1 { transition-delay: 120ms; }
+  .bento-tree-node-2 { transition-delay: 190ms; }
+  .bento-tree-node-3 { transition-delay: 260ms; }
+
+  .bento-fifo-side,
+  .bento-fifo-center {
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease,
+      border-color 260ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .bento-card:hover .bento-fifo-center,
+  .bento-card:focus-visible .bento-fifo-center,
+  .bento-card:focus-within .bento-fifo-center {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: var(--shadow-card);
+  }
+
+  .bento-card:hover .bento-fifo-left,
+  .bento-card:focus-visible .bento-fifo-left,
+  .bento-card:focus-within .bento-fifo-left {
+    transform: translateX(-2px);
+    opacity: 0.78;
+  }
+
+  .bento-card:hover .bento-fifo-right,
+  .bento-card:focus-visible .bento-fifo-right,
+  .bento-card:focus-within .bento-fifo-right {
+    transform: translateX(2px);
+    opacity: 0.78;
+  }
+
+  .bento-lift-row,
+  .bento-slip,
+  .bento-receipt {
+    transition:
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .bento-card:hover .bento-lift-row,
+  .bento-card:focus-visible .bento-lift-row,
+  .bento-card:focus-within .bento-lift-row {
+    transform: translateY(-2px);
+    border-color: var(--border-glass-hover);
+  }
+
+  .bento-card:hover .bento-slip,
+  .bento-card:focus-visible .bento-slip,
+  .bento-card:focus-within .bento-slip {
+    transform: translate(-2px, -2px) rotate(-1.2deg);
+  }
+
+  .bento-card:hover .bento-receipt,
+  .bento-card:focus-visible .bento-receipt,
+  .bento-card:focus-within .bento-receipt {
+    transform: translateY(-3px);
+    border-color: var(--text-primary);
+    box-shadow: var(--shadow-card);
+  }
+
+  .bento-bar-col,
+  .bento-device-shift {
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease,
+      border-color 260ms ease;
+  }
+
+  .bento-card:hover .bento-bar-col,
+  .bento-card:focus-visible .bento-bar-col,
+  .bento-card:focus-within .bento-bar-col {
+    transform: scaleY(1.06);
+  }
+
+  .bento-card:hover .bento-device-shift,
+  .bento-card:focus-visible .bento-device-shift,
+  .bento-card:focus-within .bento-device-shift {
+    transform: translateY(-4px);
+    border-color: var(--text-primary);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   body,
+  .site-header,
+  .site-header-backdrop,
   .glass-card,
+  .module-icon-tile,
   .btn-primary,
   .btn-soft,
   .pricing-swap,
-  .mockup-panel-enter {
-    transition: none;
-    animation: none;
+  .mockup-panel-enter,
+  .showcase-slide,
+  .product-lightbox,
+  .product-lightbox-dialog,
+  .reveal-ready,
+  .reveal-animating,
+  details.faq-item[open] > .faq-answer,
+  .nav-link-spy::after,
+  .bento-tree-hub,
+  .bento-tree-node,
+  .bento-tree-flow,
+  .bento-tree-dot,
+  .bento-fifo-side,
+  .bento-fifo-center,
+  .bento-lift-row,
+  .bento-slip,
+  .bento-receipt,
+  .bento-bar-col,
+  .bento-device-shift {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal-ready {
+    opacity: 1 !important;
+  }
+
+  .bento-tree-flow {
+    stroke-dashoffset: 0 !important;
+    opacity: 0.7 !important;
   }
 }

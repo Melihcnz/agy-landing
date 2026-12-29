@@ -1,0 +1,105 @@
+---
+/**
+ * "Kime Göre AgyProp?" — 3 kullanım senaryosu kartı.
+ * Her kart tıklandığında Paket Bulucu'da ilgili bina/daire preset'ini otomatik doldurup fiyatlandırmaya kaydırır.
+ */
+const solutions = [
+  {
+    scale: '1 Bina · ~48 Daire',
+    title: 'Gönüllü Apartman Yöneticisi',
+    summary: 'Tek apartmanda komşularla şeffaf ve tartışmasız aidat düzeni kurmak isteyen yöneticiler için.',
+    needs: [
+      'Muhasebe bilgisi gerektirmeden otomatik FIFO borç mahsubu ve A5 PDF makbuz',
+      'İlan panosuna güvenle asılan KVKK maskeli borç-alacak icmali',
+    ],
+    buildings: 1,
+    units: 48,
+    ctaLabel: 'Tek bina maliyetini hesapla',
+  },
+  {
+    scale: '2–5 Bina · ~180 Daire',
+    title: 'Çok Bloklu Site Yönetimi',
+    summary: 'Birden fazla bloğu, ortak tesis giderini, ihaleleri ve görevli ekibini tek panelde toplamak isteyen yönetimler için.',
+    needs: [
+      'Çoklu kasa takibi, 3 teklifli tedarikçi ihalesi ve Android/iOS sakin uygulaması',
+      'Görevli bakım kontrol listesi ve salt okunur denetim kurulu erişimi',
+    ],
+    buildings: 4,
+    units: 180,
+    ctaLabel: 'Site maliyetini hesapla',
+  },
+  {
+    scale: '5–200 Bina · ~900 Daire',
+    title: 'Profesyonel Tesis Yönetim Şirketi',
+    summary: 'Büyüyen apartman ve site portföyünü ölçeklenebilir, denetlenebilir bir yazılımla yöneten ofisler için.',
+    needs: [
+      '15 dakikada Excel/CSV ile toplu bina, daire ve devir borcu aktarımı',
+      'Nakit akışı & borç yaşlandırma grafikleri, ekip yetkileri ve denetim günlüğü',
+    ],
+    buildings: 18,
+    units: 900,
+    ctaLabel: 'Yönetim şirketi için hesapla',
+  },
+] as const;
+---
+
+<section id="kime-gore" class="py-20 sm:py-28 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="editorial-kicker">Kullanım Senaryoları</p>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
+        Kime göre AgyProp?
+      </h2>
+      <p class="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+        Tek bir apartmandan yüzlerce binalık profesyonel yönetim şirketlerine kadar ölçeğinize uygun başlangıç senaryosunu seçin.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      {
+        solutions.map((item, idx) => (
+          <article
+            class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between"
+            data-reveal
+            data-reveal-delay={idx > 0 ? String(idx) : undefined}
+          >
+            <div>
+              <span class="mono-num inline-flex rounded-full border border-[var(--border-strong)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+                {item.scale}
+              </span>
+              <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                {item.summary}
+              </p>
+
+              <ul class="mt-6 space-y-2.5 border-t border-[var(--border-hairline)] pt-5 text-xs sm:text-sm text-[var(--text-secondary)]">
+                {item.needs.map((need) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg class="h-4 w-4 shrink-0 text-[var(--text-primary)] mt-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                    </svg>
+                    <span>{need}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-8">
+              <a
+                href="#paket-bulucu"
+                data-solution-buildings={item.buildings}
+                data-solution-units={item.units}
+                class="btn-soft inline-flex w-full items-center justify-between rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium"
+              >
+                <span>{item.ctaLabel}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

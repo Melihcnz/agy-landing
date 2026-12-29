@@ -1,329 +1,195 @@
 ---
+import { Image, getImage } from 'astro:assets';
+import anaEkranImg from '../assets/screenshots/ana-ekran.png';
+import daireVeBolumlerImg from '../assets/screenshots/daire-ve-bolumler.png';
+import aracVeOtoparkImg from '../assets/screenshots/arac-ve-otopark.png';
+import analizImg from '../assets/screenshots/dashboard.png';
+import ihaleImg from '../assets/screenshots/ihale.png';
+
 /**
- * 3 sekmeli buzlu cam (frosted glass) AgyProp panel önizlemesi.
- * Açık temada adaçayı & sıcak kum, koyu temada derin petrol & nane aura ile çalışır.
- * Sekme geçişi harici /_astro/*.js ile çalışır (sıfır inline script).
+ * Hero altındaki gerçek AgyProp web ürün vitrini:
+ * - İnce koyu çerçeveli sade pencere kabuğu (yapay macOS noktaları/krom yok)
+ * - astro:assets <Image /> (WebP, quality 88; ilk aktif sekme eager + high fetchpriority, diğerleri lazy)
+ * - Zıplamasız sabit oranlı kap içinde yumuşak opacity geçişli 5 etkileşimli sekme
+ * - Sekme altında tek satırlık dinamik açıklama + "Tam ekran incele" Lightbox aksiyonu
  */
-const rhythmDots = [
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'filled',
-  'active',
-  'idle',
+const webSlides = [
+  {
+    id: 'ana-ekran',
+    label: 'Ana Ekran',
+    description:
+      'Genel finans ve yönetim özeti: güncel kasa, tahsilat oranı, daire doluluğu ve bekleyen operasyonlar.',
+    alt: 'AgyProp Web Paneli Ana Ekran görünümü: tahsil bekleyen alacak, onay bekleyen ödeme, %92 daire doluluğu, güncel kasa bakiyesi, nakit akışı ve son kasa hareketleri',
+    image: anaEkranImg,
+  },
+  {
+    id: 'daire-ve-bolumler',
+    label: 'Daire & Bölümler',
+    description:
+      'Bağımsız bölüm, malik ve kiracı ataması, brüt m², arsa payı ve aidat tarife yönetimi.',
+    alt: 'AgyProp Web Paneli Bağımsız Bölümler ekranı: blok ve kapı numarası, m² ve arsa payı, doluluk durumu, ev sahibi, kiracı ve aidat tarifesi tablosu',
+    image: daireVeBolumlerImg,
+  },
+  {
+    id: 'arac-ve-otopark',
+    label: 'Araç & Otopark',
+    description:
+      'Daire bazlı TR plaka sorgulama, park yeri ve kumanda takibi, tek tıkla WhatsApp uyarısı.',
+    alt: 'AgyProp Web Paneli Araç ve Otopark Yönetimi ekranı: kayıtlı aktif araçlar, TR plaka kartları, daire ve sakin eşleştirmesi, otopark yeri, kumanda kodu ve WhatsApp uyarısı',
+    image: aracVeOtoparkImg,
+  },
+  {
+    id: 'analiz-ve-grafikler',
+    label: 'Analiz & Grafikler',
+    description:
+      'Dönem net nakit akışı, tahsilat performansı, vadesi geçmiş alacak ve kümülatif kasa bakiye trendi.',
+    alt: 'AgyProp Web Paneli Analiz ve Grafikler ekranı: dönem net nakit akışı, tahsilat oranı, vadesi geçmiş alacak ve aylık nakit giriş-çıkış karşılaştırma grafiği',
+    image: analizImg,
+  },
+  {
+    id: 'teklif-ve-ihale',
+    label: 'Teklif & İhale',
+    description:
+      'Bakım ve yatırım alımlarında 3 tedarikçi teklifini yan yana karşılaştırma, onay ve A4 tutanak.',
+    alt: 'AgyProp Web Paneli Teklif ve İhale Karşılaştırma ekranı: dış cephe mantolama ve boya ihalesinde 3 tedarikçi teklifinin yan yana karşılaştırılması ve A4 tutanak',
+    image: ihaleImg,
+  },
 ] as const;
+
+const resolvedSlides = await Promise.all(
+  webSlides.map(async (slide) => {
+    const fullWebp = await getImage({
+      src: slide.image,
+      format: 'webp',
+      quality: 88,
+    });
+    return {
+      ...slide,
+      lightboxSrc: fullWebp.src,
+    };
+  }),
+);
+
+const firstSlide = resolvedSlides[0];
 ---
 
-<div class="relative mx-auto w-full max-w-xl lg:max-w-none" aria-label="AgyProp yönetim paneli önizlemesi">
-  <!-- Camın arkasından süzülen yumuşak organik aura küreleri -->
-  <div
-    class="pointer-events-none absolute -top-8 -right-6 h-64 w-64 rounded-full aura-orb-mint"
-    aria-hidden="true"
-  >
-  </div>
-  <div
-    class="pointer-events-none absolute -bottom-10 -left-6 h-60 w-60 rounded-full aura-orb-sand"
-    aria-hidden="true"
-  >
-  </div>
-
-  <!-- Ana Buzlu Cam Kart -->
-  <div class="glass-panel relative overflow-hidden rounded-[28px] p-5 sm:p-6">
-    <!-- Cam içi ikincil yumuşak renk geçişi -->
-    <div
-      class="pointer-events-none absolute -top-12 right-6 h-48 w-48 rounded-full aura-orb-mint opacity-75"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="pointer-events-none absolute bottom-4 right-10 h-44 w-44 rounded-full aura-orb-sand opacity-75"
-      aria-hidden="true"
-    >
-    </div>
-
-    <div class="relative z-10 space-y-5">
-      <!-- Üst Kapsül Sekme Çubuğu -->
-      <div
-        class="capsule-track flex items-center gap-1 rounded-full p-1 overflow-x-auto"
-        role="tablist"
-        aria-label="Panel görünüm sekmeleri"
-      >
-        <button
-          type="button"
-          role="tab"
-          id="mockup-tab-fifo"
-          data-mockup-tab="fifo"
-          aria-selected="true"
-          aria-controls="mockup-panel-fifo"
-          class="capsule-active flex-1 shrink-0 rounded-full px-3.5 py-2 text-xs transition-all cursor-pointer whitespace-nowrap"
-        >
-          Tahsilat &amp; FIFO
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="mockup-tab-receipt"
-          data-mockup-tab="receipt"
-          aria-selected="false"
-          aria-controls="mockup-panel-receipt"
-          class="capsule-inactive flex-1 shrink-0 rounded-full px-3.5 py-2 text-xs transition-all cursor-pointer whitespace-nowrap"
-        >
-          A5 PDF Makbuz
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="mockup-tab-kvkk"
-          data-mockup-tab="kvkk"
-          aria-selected="false"
-          aria-controls="mockup-panel-kvkk"
-          class="capsule-inactive flex-1 shrink-0 rounded-full px-3.5 py-2 text-xs transition-all cursor-pointer whitespace-nowrap"
-        >
-          KVKK Pano İcmali
-        </button>
-      </div>
-
-      <!-- SEKME 1: Tahsilat & FIFO -->
-      <div
-        id="mockup-panel-fifo"
-        role="tabpanel"
-        aria-labelledby="mockup-tab-fifo"
-        data-mockup-panel="fifo"
-        class="mockup-panel-enter space-y-5"
-      >
-        <!-- Bina & Dönem Başlığı -->
-        <div class="flex items-baseline justify-between gap-3 px-1">
-          <div>
-            <p class="text-lg font-medium tracking-tight text-[var(--text-primary)]">
-              Çamlık Konutları
-            </p>
-            <p class="text-xs text-[var(--text-secondary)]">
-              Kasım 2026 aidat ritmi
-            </p>
-          </div>
-          <span class="mono-num text-xs text-[var(--text-secondary)]">48 daire</span>
-        </div>
-
-        <!-- 12 Noktalı Ritim Göstergesi -->
-        <div class="flex items-center justify-between px-1 py-1" aria-hidden="true">
-          {
-            rhythmDots.map((state) => (
-              <span
-                class:list={[
-                  'rhythm-dot',
-                  state === 'filled' && 'rhythm-dot-filled',
-                  state === 'active' && 'rhythm-dot-active',
-                ]}
-              />
-            ))
-          }
-        </div>
-
-        <!-- Ana Metrik (Ferah ince tipografi + yumuşak kapsül etiket) -->
-        <div class="flex flex-wrap items-end justify-between gap-4 px-1">
-          <div class="flex items-baseline gap-1.5">
-            <span class="text-5xl sm:text-[3.35rem] font-light tracking-[-0.04em] text-[var(--text-primary)] tabular-nums leading-none">
-              94
-            </span>
-            <span class="text-xl font-light text-[var(--text-secondary)]">%</span>
-            <span class="ml-2 mono-num text-sm font-medium text-[var(--text-secondary)]">
-              ₺142.800
-            </span>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <span class="rounded-full bg-[var(--warm-pill-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--warm-pill-text)] mono-num">
-              44 / 48 Daire
-            </span>
-          </div>
-        </div>
-
-        <!-- Son FIFO Tahsilatları -->
-        <div class="glass-inner rounded-[20px] divide-y divide-[var(--border-hairline)] overflow-hidden text-xs">
-          <div class="flex items-center justify-between gap-3 px-4 py-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="mono-num text-[11px] font-medium text-[var(--text-muted)]">D-12</span>
-                <span class="font-medium text-[var(--text-primary)] truncate">A*** Y*****</span>
-              </div>
-              <p class="mt-0.5 text-[11px] text-[var(--text-secondary)]">FIFO · Ekim ve Kasım borcu kapandı</p>
-            </div>
-            <span class="font-semibold text-[var(--text-primary)] mono-num shrink-0">₺3.150</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 px-4 py-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="mono-num text-[11px] font-medium text-[var(--text-muted)]">D-07</span>
-                <span class="font-medium text-[var(--text-primary)] truncate">M*** K***</span>
-              </div>
-              <p class="mt-0.5 text-[11px] text-[var(--text-secondary)]">Dekont onaylandı · Makbuz iletildi</p>
-            </div>
-            <span class="font-semibold text-[var(--text-primary)] mono-num shrink-0">₺1.575</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-3 px-4 py-3">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="mono-num text-[11px] font-medium text-[var(--text-muted)]">D-24</span>
-                <span class="font-medium text-[var(--text-primary)] truncate">S*** D****</span>
-              </div>
-              <p class="mt-0.5 text-[11px] text-[var(--text-secondary)]">Kasım 2026 aidatı · Havale/EFT</p>
-            </div>
-            <span class="font-semibold text-[var(--text-primary)] mono-num shrink-0">₺1.575</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- SEKME 2: A5 PDF Makbuz -->
-      <div
-        id="mockup-panel-receipt"
-        role="tabpanel"
-        aria-labelledby="mockup-tab-receipt"
-        data-mockup-panel="receipt"
-        hidden
-        class="mockup-panel-enter"
-      >
-        <div class="glass-inner rounded-[22px] p-5 space-y-5">
-          <div class="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
-            <div>
-              <p class="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
-                A5 Tahsilat Makbuzu
-              </p>
-              <h3 class="mt-1 text-base font-semibold text-[var(--text-primary)]">
-                Çamlık Konutları Yönetimi
-              </h3>
-              <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
-                <span class="mono-num">D-12</span> · Ahmet Yılmaz
-              </p>
-            </div>
-            <div class="text-right mono-num text-xs">
-              <p class="font-medium text-[var(--text-primary)]">MKB-2026-0418</p>
-              <p class="mt-1 text-[11px] text-[var(--text-muted)]">23.11.2026</p>
-            </div>
-          </div>
-
-          <div class="space-y-2 text-xs">
-            <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)] px-1">
-              <span>Mahsup Edilen Dönem</span>
-              <span>Tutar</span>
-            </div>
-            <div class="flex items-center justify-between rounded-2xl bg-[var(--bg-track)] px-4 py-3">
-              <span class="text-[var(--text-primary)]">Ekim 2026 Aidatı</span>
-              <span class="mono-num font-medium text-[var(--text-primary)]">₺1.575,00</span>
-            </div>
-            <div class="flex items-center justify-between rounded-2xl bg-[var(--bg-track)] px-4 py-3">
-              <span class="text-[var(--text-primary)]">Kasım 2026 Aidatı</span>
-              <span class="mono-num font-medium text-[var(--text-primary)]">₺1.575,00</span>
-            </div>
-          </div>
-
-          <div class="flex items-end justify-between border-t border-[var(--border-hairline)] pt-4">
-            <div class="text-xs space-y-1">
-              <p class="text-[var(--text-muted)]">Havale / EFT</p>
-              <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-medium text-[var(--warm-pill-text)] mono-num">
-                Kalan Borç: ₺0,00
-              </span>
-            </div>
-            <div class="text-right">
-              <p class="text-[11px] text-[var(--text-muted)]">Toplam Tahsilat</p>
-              <p class="mono-num text-2xl font-light tracking-tight text-[var(--text-primary)]">
-                ₺3.150,00
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SEKME 3: KVKK Pano İcmali -->
-      <div
-        id="mockup-panel-kvkk"
-        role="tabpanel"
-        aria-labelledby="mockup-tab-kvkk"
-        data-mockup-panel="kvkk"
-        hidden
-        class="mockup-panel-enter"
-      >
-        <div class="glass-inner rounded-[22px] overflow-hidden">
-          <div class="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-4 py-3.5">
-            <p class="text-sm font-medium text-[var(--text-primary)]">Kasım 2026 Pano İcmali</p>
-            <span class="text-[11px] text-[var(--text-muted)]">Ad-soyad maskeli</span>
-          </div>
-
-          <div class="divide-y divide-[var(--border-hairline)] text-xs">
-            <div class="grid grid-cols-12 items-center px-4 py-2 text-[11px] text-[var(--text-muted)]">
-              <span class="col-span-2">Daire</span>
-              <span class="col-span-5">Sakin</span>
-              <span class="col-span-2 text-right">Bakiye</span>
-              <span class="col-span-3 text-right">Durum</span>
-            </div>
-
-            <div class="grid grid-cols-12 items-center px-4 py-3">
-              <span class="col-span-2 mono-num text-[var(--text-muted)]">D-01</span>
-              <span class="col-span-5 text-[var(--text-primary)]">H*** Ö****</span>
-              <span class="col-span-2 text-right mono-num text-[var(--text-secondary)]">₺0</span>
-              <span class="col-span-3 text-right inline-flex items-center justify-end gap-1 text-[var(--text-primary)]">
-                <svg class="h-3.5 w-3.5 text-[var(--accent-positive)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-                </svg>
-                <span>Ödendi</span>
-              </span>
-            </div>
-
-            <div class="grid grid-cols-12 items-center px-4 py-3">
-              <span class="col-span-2 mono-num text-[var(--text-muted)]">D-02</span>
-              <span class="col-span-5 text-[var(--text-primary)]">K*** A*****</span>
-              <span class="col-span-2 text-right mono-num font-medium text-[var(--text-primary)]">₺1.575</span>
-              <span class="col-span-3 text-right">
-                <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--warm-pill-text)]">
-                  1 Dönem
+<div class="w-full" aria-label="AgyProp gerçek web yönetim paneli ekran görüntüleri">
+  <!-- İnce koyu çerçeveli sade pencere kabuğu -->
+  <div class="showcase-window rounded-2xl border border-black/15 shadow-[0_32px_90px_-20px_rgba(15,23,42,0.35)] overflow-hidden bg-[#0a0b0e]">
+    <div class="relative w-full aspect-[1919/1079]">
+      {
+        resolvedSlides.map((slide, idx) => {
+          const isFirst = idx === 0;
+          return (
+            <div
+              id={`showcase-panel-${slide.id}`}
+              role="tabpanel"
+              aria-labelledby={`showcase-tab-${slide.id}`}
+              aria-hidden={isFirst ? 'false' : 'true'}
+              data-showcase-slide={slide.id}
+              data-slide-description={slide.description}
+              data-slide-title={slide.label}
+              data-slide-alt={slide.alt}
+              data-slide-src={slide.lightboxSrc}
+              class:list={[
+                'showcase-slide absolute inset-0 h-full w-full',
+                isFirst ? 'is-active' : '',
+              ]}
+            >
+              <button
+                type="button"
+                data-lightbox-trigger
+                data-lightbox-src={slide.lightboxSrc}
+                data-lightbox-alt={slide.alt}
+                data-lightbox-title={slide.label}
+                data-lightbox-subtitle={slide.description}
+                tabindex={isFirst ? '0' : '-1'}
+                aria-label={`${slide.label} ekran görüntüsünü tam ekran incele`}
+                class="group relative block h-full w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70"
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  format="webp"
+                  quality={88}
+                  widths={[768, 1280, slide.image.width]}
+                  sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1152px) calc(100vw - 4rem), 1088px"
+                  loading={isFirst ? 'eager' : 'lazy'}
+                  fetchpriority={isFirst ? 'high' : undefined}
+                  decoding="async"
+                  class="block h-full w-full object-contain select-none"
+                />
+                <span
+                  aria-hidden="true"
+                  class="pointer-events-none absolute right-3 bottom-3 sm:right-4 sm:bottom-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0a0b0e]/85 px-3 py-1.5 text-[11px] font-medium text-[#f5f5f2] backdrop-blur-md opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  <span>Tam ekran incele</span>
                 </span>
-              </span>
+              </button>
             </div>
-
-            <div class="grid grid-cols-12 items-center px-4 py-3">
-              <span class="col-span-2 mono-num text-[var(--text-muted)]">D-03</span>
-              <span class="col-span-5 text-[var(--text-primary)]">E*** Ç****</span>
-              <span class="col-span-2 text-right mono-num text-[var(--text-secondary)]">₺0</span>
-              <span class="col-span-3 text-right inline-flex items-center justify-end gap-1 text-[var(--text-primary)]">
-                <svg class="h-3.5 w-3.5 text-[var(--accent-positive)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-                </svg>
-                <span>Ödendi</span>
-              </span>
-            </div>
-
-            <div class="grid grid-cols-12 items-center px-4 py-3">
-              <span class="col-span-2 mono-num text-[var(--text-muted)]">D-12</span>
-              <span class="col-span-5 text-[var(--text-primary)]">A*** Y*****</span>
-              <span class="col-span-2 text-right mono-num text-[var(--text-secondary)]">₺0</span>
-              <span class="col-span-3 text-right inline-flex items-center justify-end gap-1 text-[var(--text-primary)]">
-                <svg class="h-3.5 w-3.5 text-[var(--accent-positive)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
-                </svg>
-                <span>Ödendi</span>
-              </span>
-            </div>
-
-            <div class="grid grid-cols-12 items-center px-4 py-3">
-              <span class="col-span-2 mono-num text-[var(--text-muted)]">D-19</span>
-              <span class="col-span-5 text-[var(--text-primary)]">M*** T****</span>
-              <span class="col-span-2 text-right mono-num font-medium text-[var(--text-primary)]">₺3.150</span>
-              <span class="col-span-3 text-right">
-                <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--warm-pill-text)]">
-                  2 Dönem
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+          );
+        })
+      }
     </div>
+  </div>
+
+  <!-- Pencere altında etkileşimli hap sekmeler -->
+  <div class="mt-5 flex justify-center">
+    <div
+      class="capsule-track no-scrollbar inline-flex items-center gap-1 rounded-full p-1 overflow-x-auto max-w-full"
+      role="tablist"
+      aria-label="Web paneli ekran görüntüleri"
+    >
+      {
+        resolvedSlides.map((slide, idx) => {
+          const isFirst = idx === 0;
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`showcase-tab-${slide.id}`}
+              data-showcase-tab={slide.id}
+              aria-selected={isFirst ? 'true' : 'false'}
+              aria-controls={`showcase-panel-${slide.id}`}
+              class:list={[
+                'shrink-0 rounded-full px-3.5 sm:px-4 py-1.5 text-xs sm:text-[13px] transition-all cursor-pointer whitespace-nowrap',
+                isFirst ? 'capsule-active' : 'capsule-inactive',
+              ]}
+            >
+              {slide.label}
+            </button>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <!-- Aktif sekmenin tek satırlık açıklaması + sağda "Tam ekran incele" aksiyonu -->
+  <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 px-1">
+    <p
+      data-showcase-description
+      aria-live="polite"
+      class="text-xs sm:text-[13px] text-[var(--text-secondary)] text-center sm:text-left leading-snug"
+    >
+      {firstSlide.description}
+    </p>
+    <button
+      type="button"
+      data-showcase-expand
+      data-lightbox-trigger
+      data-lightbox-src={firstSlide.lightboxSrc}
+      data-lightbox-alt={firstSlide.alt}
+      data-lightbox-title={firstSlide.label}
+      data-lightbox-subtitle={firstSlide.description}
+      class="btn-soft inline-flex shrink-0 items-center justify-center gap-1.5 self-center sm:self-auto rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer whitespace-nowrap"
+    >
+      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      </svg>
+      <span>Tam ekran incele</span>
+    </button>
   </div>
 </div>
