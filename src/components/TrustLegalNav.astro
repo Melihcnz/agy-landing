@@ -1,7 +1,6 @@
 ---
 /**
- * /guvenlik ve 4 yasal sayfa arasında birebir aynı sıra, boyut ve aktif durumla
- * çalışan ortak sekme/hap gezinme barı.
+ * /guvenlik ve 4 yasal belge arasında ortak, ikonlu kapsül gezinme çubuğu.
  */
 interface Props {
   currentPath: string;
@@ -11,16 +10,16 @@ const { currentPath } = Astro.props;
 const normalizedPath = currentPath.replace(/\/$/, '') || '/';
 
 const items = [
-  { label: 'Güvenlik Mimarisi', href: '/guvenlik' },
-  { label: 'KVKK Aydınlatma Metni', href: '/kvkk' },
-  { label: 'Gizlilik ve Çerez Politikası', href: '/gizlilik-politikasi' },
-  { label: 'Mesafeli Satış Sözleşmesi', href: '/mesafeli-satis-sozlesmesi' },
-  { label: 'İptal, İade ve Cayma Koşulları', href: '/iptal-ve-iade' },
+  { label: 'Güvenlik Mimarisi', href: '/guvenlik', icon: 'shield' },
+  { label: 'KVKK Aydınlatma Metni', href: '/kvkk', icon: 'lock' },
+  { label: 'Gizlilik & Çerez', href: '/gizlilik-politikasi', icon: 'eye' },
+  { label: 'Mesafeli Satış Sözleşmesi', href: '/mesafeli-satis-sozlesmesi', icon: 'file' },
+  { label: 'İptal & İade Koşulları', href: '/iptal-ve-iade', icon: 'refresh' },
 ] as const;
 ---
 
-<nav aria-label="Güvenlik ve yasal belgeler" class="mt-8">
-  <div class="flex flex-wrap gap-2.5">
+<nav aria-label="Güvenlik ve yasal belgeler" class="mt-7">
+  <div class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-3xl sm:rounded-full p-1.5 glass-card">
     {
       items.map((item) => {
         const isActive = normalizedPath === item.href;
@@ -29,13 +28,43 @@ const items = [
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
             class:list={[
-              'inline-flex items-center rounded-full px-4 py-2 text-xs sm:text-[13px] leading-snug transition-colors',
+              'inline-flex items-center gap-2 rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-[13px] leading-snug transition-all',
               isActive
-                ? 'btn-primary font-semibold'
-                : 'btn-soft font-medium',
+                ? 'capsule-active'
+                : 'capsule-inactive hover:bg-[var(--bg-track)]',
             ]}
           >
-            {item.label}
+            {item.icon === 'shield' && (
+              <svg class="h-3.5 w-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6.2V12c0 4.8 3.2 8.7 7.5 10 4.3-1.3 7.5-5.2 7.5-10V6.2L12 3Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.8 1.8 3.6-3.8" />
+              </svg>
+            )}
+            {item.icon === 'lock' && (
+              <svg class="h-3.5 w-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2.5" />
+                <path stroke-linecap="round" d="M8 11V7.5a4 4 0 1 1 8 0V11" />
+              </svg>
+            )}
+            {item.icon === 'eye' && (
+              <svg class="h-3.5 w-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+                <circle cx="12" cy="12" r="2.75" />
+              </svg>
+            )}
+            {item.icon === 'file' && (
+              <svg class="h-3.5 w-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 3.5h7l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5Z" />
+                <path stroke-linecap="round" d="M9 12h6M9 16h4" />
+              </svg>
+            )}
+            {item.icon === 'refresh' && (
+              <svg class="h-3.5 w-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9M19.5 4.5V9H15" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15M4.5 19.5V15H9" />
+              </svg>
+            )}
+            <span>{item.label}</span>
           </a>
         );
       })

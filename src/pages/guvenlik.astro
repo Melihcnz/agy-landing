@@ -7,122 +7,356 @@ const pageTitle = 'Güvenlik, KVKK & Sistem Mimarisi | AgyProp';
 const pageDescription =
   'AgyProp apartman ve site yönetim yazılımının şirket bazlı veri izolasyonu, şifreli TCKN, KVKK maskeli pano icmali, değiştirilemez denetim kayıtları, TR IBAN Mod-97 ve Magic-Byte dosya güvenliği mimarisi.';
 
+const trustHighlights = [
+  { label: 'Mevzuat Uyumu', value: '6698 KVKK · KMK m.20', note: 'Maskeli pano icmali ve şeffaf mahsup' },
+  { label: 'Veri İzolasyonu', value: 'Multi-Tenant', note: 'Şirket & bina kapsamlı katı ayrım' },
+  { label: 'Belge & Aktarım', value: 'TLS 1.3 · R2 Arşiv', note: 'Magic-Byte imzalı şifreli depolama' },
+  { label: 'Veri Sahipliği', value: '%100 Taşınabilir', note: 'Tek tıkla CSV, Excel ve PDF çıktı' },
+] as const;
+
 const pillars = [
   {
     code: '01',
+    badge: 'Multi-Tenant',
+    icon: 'layers',
     title: 'Şirket & Bina Bazlı Veri İzolasyonu',
     description:
-      'Her yönetim şirketi ve her apartman mantıksal kiracı (multi-tenant) sınırlarıyla birbirinden ayrılır. Kasa bakiyeleri, sakin kayıtları, makbuzlar ve arşiv belgeleri sunucu tarafında şirket/bina kapsamına göre doğrulanır; çapraz erişim engellenir.',
+      'Her yönetim şirketi ve her apartman mantıksal kiracı sınırlarıyla birbirinden ayrılır. Kasa bakiyeleri, sakin kayıtları, makbuzlar ve arşiv belgeleri sunucu tarafında şirket/bina kapsamına göre doğrulanır; çapraz erişim engellenir.',
+    spec: 'Sunucu tarafı kapsam doğrulaması · Rol bazlı yetki (RBAC)',
   },
   {
     code: '02',
-    title: 'KVKK Uyumlu Şifreli TCKN & Maskeli Pano İcmali',
+    badge: '6698 KVKK',
+    icon: 'lock',
+    title: 'Şifreli TCKN & Maskeli Pano İcmali',
     description:
       'Hassas kimlik alanları (TCKN) veritabanında şifrelenerek saklanır. Bina girişindeki duyuru panosuna asılan borç-alacak listeleri, sakin ad-soyadları otomatik maskelenmiş ("A*** Y*****") KVKK uyumlu PDF formatında üretilir.',
+    spec: 'Alan düzeyi TCKN şifreleme · Otomatik KVKK maskeli PDF',
   },
   {
     code: '03',
-    title: 'Değiştirilemez Denetim Kayıtları (Audit Log)',
+    badge: 'Audit Log',
+    icon: 'clock',
+    title: 'Değiştirilemez Denetim Kayıtları',
     description:
-      'Bina ve şirket kapsamındaki her aidat tahakkuku, FIFO tahsilatı, dekont onayı, iptal veya tutar güncellemesi kullanıcı, rol ve zaman damgasıyla kalıcı denetim günlüğüne işlenir. Denetçiler kayıt değiştirmeden tüm geçmişi inceleyebilir.',
+      'Bina ve şirket kapsamındaki her aidat tahakkuku, FIFO tahsilatı, dekont onayı, iptal veya tutar güncellemesi kullanıcı, rol ve zaman damgasıyla kalıcı denetim günlüğüne işlenir. Denetçiler kayıt değiştirmeden tüm geçmişi inceler.',
+    spec: 'Zaman damgalı salt okunur tarihçe · Bağımsız denetçi rolü',
   },
   {
     code: '04',
+    badge: 'Mod-97 & R2',
+    icon: 'fileCheck',
     title: 'TR IBAN Mod-97 & Magic-Byte Dosya Güvenliği',
     description:
-      'Bina banka hesaplarında Türkiye IBAN uzunluğu ve Mod-97 sağlama doğrulaması yapılır. Yüklenen dekont, fatura ve karar defteri dosyaları yalnızca uzantısına göre değil, gerçek ikili dosya imzasına (Magic-Byte) göre denetlenerek şifreli Cloudflare R2 arşivine alınır.',
+      'Bina banka hesaplarında Türkiye IBAN uzunluğu ve Mod-97 sağlama doğrulaması yapılır. Yüklenen dekont, fatura ve karar defteri dosyaları yalnızca uzantısına göre değil, gerçek ikili dosya imzasına göre denetlenerek Cloudflare R2 arşivine alınır.',
+    spec: 'Gerçek ikili imza kontrolü · Erişim kontrollü şifreli depolama',
   },
   {
     code: '05',
+    badge: 'Sıfır Kilit',
+    icon: 'export',
     title: 'Tam Veri Sahipliği — Veri Kilidi Yok',
     description:
       'Apartmanınızın ve müşterilerinizin tüm verileri size aittir. Daire listelerini, tahsilat dökümlerini, icmalleri ve faturaları dilediğiniz zaman tek tıkla CSV / Excel veya PDF olarak dışa aktarabilirsiniz.',
+    spec: 'Standart CSV, XLSX ve A4/A5 PDF rapor dışa aktarımı',
   },
   {
     code: '06',
+    badge: 'KMK Madde 20',
+    icon: 'scale',
     title: '634 Sayılı KMK Uyumlu Finansal Altyapı',
     description:
       'Kat Mülkiyeti Kanunu Madde 20 kapsamındaki aidat gecikme tazminatı hesaplaması, dönem bazlı borç takibi, şeffaf FIFO mahsup ve numaralı A5 tahsilat makbuzu düzeniyle genel kurul denetimlerine uyumludur.',
+    spec: 'Kuruş hassasiyetinde FIFO mahsup · Numaralı A5 makbuz',
   },
 ] as const;
 
+const maskedPreviewRows = [
+  { unit: 'A-101', maskedName: 'A*** Y*****', tckn: 'Şifreli (AES)', amount: '₺1.500,00', status: 'Ödendi' },
+  { unit: 'A-102', maskedName: 'M*** K***', tckn: 'Şifreli (AES)', amount: '₺1.500,00', status: 'Ödendi' },
+  { unit: 'A-103', maskedName: 'Z*** D****', tckn: 'Şifreli (AES)', amount: '₺1.572,50', status: 'Gecikmede' },
+] as const;
+
 const technicalSpecs = [
-  { area: 'Aktarım Güvenliği', detail: 'Uçtan uca TLS/HTTPS şifreleme, HSTS ve sıkı İçerik Güvenlik Politikası (CSP)' },
-  { area: 'Belge & Dekont Arşivi', detail: 'Magic-Byte imza doğrulamalı, erişim kontrollü Cloudflare R2 şifreli bulut depolama' },
-  { area: 'Erişim & Yetkilendirme', detail: 'Şirket/bina kapsamlı rol bazlı erişim (Yönetici, Ekip Üyesi, Görevli, Salt Okunur Denetçi, Sakin)' },
-  { area: 'Finansal Doğrulama', detail: 'TR IBAN Mod-97 kontrolü, kuruş bazlı FIFO mahsup ve zaman damgalı denetim günlüğü' },
-  { area: 'Yasal Uyum & Dışa Aktarım', detail: '6698 sayılı KVKK maskeli icmal, 634 sayılı KMK m.20 uyumu, tek tıkla CSV / Excel / PDF dışa aktarım' },
+  {
+    area: 'Aktarım & Web Güvenliği',
+    detail: 'Uçtan uca TLS/HTTPS şifreleme, HSTS, X-Frame-Options DENY ve sıkı İçerik Güvenlik Politikası (CSP).',
+    status: 'Aktif',
+  },
+  {
+    area: 'Belge & Dekont Arşivi',
+    detail: 'Magic-Byte ikili imza doğrulamalı, erişim kontrollü Cloudflare R2 şifreli nesne depolama altyapısı.',
+    status: 'Doğrulanmış',
+  },
+  {
+    area: 'Erişim & Yetkilendirme',
+    detail: 'Şirket/bina kapsamlı rol bazlı erişim (Yönetici, Ekip Üyesi, Görevli, Salt Okunur Denetçi, Sakin).',
+    status: 'RBAC',
+  },
+  {
+    area: 'Finansal Bütünlük',
+    detail: 'TR IBAN Mod-97 sağlama kontrolü, kuruş bazlı FIFO mahsup ve değiştirilemez zaman damgalı denetim günlüğü.',
+    status: 'Denetlenebilir',
+  },
+  {
+    area: 'Yasal Uyum & Dışa Aktarım',
+    detail: '6698 sayılı KVKK maskeli icmal, 634 sayılı KMK m.20 uyumu ve tek tıkla CSV / Excel / PDF dışa aktarım.',
+    status: 'Uyumlu',
+  },
 ] as const;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/guvenlik">
-  <!-- Üst Başlık -->
-  <section class="hero-atmosphere border-b border-[var(--border-hairline)]">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-12 pb-10 sm:pt-16 sm:pb-12">
+  <!-- Üst Başlık (Alt çizgisiz, sabit gökyüzü arka planı üzerinde kesintisiz akış) -->
+  <section class="hero-atmosphere">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-6 sm:pt-16 sm:pb-8">
       <nav aria-label="Sayfa yolu" class="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted)]">
         <a href="/" class="hover:text-[var(--text-primary)] transition-colors">Ana Sayfa</a>
         <span aria-hidden="true">/</span>
-        <a href="/guvenlik" class="hover:text-[var(--text-primary)] transition-colors">Güvenlik &amp; KVKK</a>
+        <span class="text-[var(--text-secondary)]">Güvenlik &amp; KVKK</span>
         <span aria-hidden="true">/</span>
         <span class="text-[var(--text-primary)] font-medium" aria-current="page">Güvenlik Mimarisi</span>
       </nav>
 
-      <p class="editorial-kicker">
-        Güvenlik &amp; Yasal Belgeler
-      </p>
-      <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
-        Güvenlik Mimarisi
-      </h1>
-      <p class="mt-3.5 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
-        Apartman ve site finansal kayıtları ile sakin kişisel verilerinin nasıl korunduğunu, izole edildiğini ve denetlendiğini tek sayfada inceleyin.
-      </p>
-      <p class="mt-3 mono-num text-xs text-[var(--text-muted)]">
-        Son güncelleme: {SITE.company.legalLastUpdated}
-      </p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <p class="editorial-kicker">
+            Güven Merkezi · Güvenlik &amp; Yasal Uyum
+          </p>
+          <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.038em] leading-[1.06] text-[var(--text-primary)]">
+            Güvenlik ve KVKK Mimarisi
+          </h1>
+          <p class="mt-4 max-w-2xl text-base sm:text-[17px] text-[var(--text-secondary)] leading-relaxed">
+            Apartman ve site finansal kayıtları ile sakin kişisel verilerinin nasıl izole edildiğini, şifrelendiğini ve genel kurul denetimine hazır tutulduğunu inceleyin.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span class="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]" aria-hidden="true"></span>
+            <span>Son güncelleme:</span>
+            <span class="mono-num font-semibold text-[var(--text-primary)]">{SITE.company.legalLastUpdated}</span>
+          </span>
+        </div>
+      </div>
 
       <TrustLegalNav currentPath="/guvenlik" />
     </div>
   </section>
 
-  <!-- 6 Güvenlik & Mimari İlkesi -->
-  <section class="py-12 sm:py-16">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+  <!-- İçerik Gövdesi -->
+  <section class="pt-4 pb-16 sm:pt-6 sm:pb-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+      <!-- 4'lü Güven Özeti Şeridi -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          trustHighlights.map((item) => (
+            <div class="glass-card rounded-2xl p-5">
+              <p class="editorial-kicker">{item.label}</p>
+              <p class="mt-2 text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                {item.value}
+              </p>
+              <p class="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">
+                {item.note}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- 6 Güvenlik & Mimari İlkesi -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {
           pillars.map((pillar) => (
-            <article class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 flex flex-col">
-              <span class="mono-num text-xl font-light text-[var(--text-muted)]">
-                {pillar.code}
-              </span>
-              <h2 class="mt-4 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
-                {pillar.title}
-              </h2>
-              <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {pillar.description}
-              </p>
+            <article class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="module-icon-tile flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl">
+                      {pillar.icon === 'layers' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
+                        </svg>
+                      )}
+                      {pillar.icon === 'lock' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                          <rect x="5" y="11" width="14" height="10" rx="2.5" />
+                          <path stroke-linecap="round" d="M8 11V7.5a4 4 0 1 1 8 0V11" />
+                        </svg>
+                      )}
+                      {pillar.icon === 'clock' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2" />
+                        </svg>
+                      )}
+                      {pillar.icon === 'fileCheck' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M7 3.5h7l4.5 4.5V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5Z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 14 1.8 1.8 3.5-3.8" />
+                        </svg>
+                      )}
+                      {pillar.icon === 'export' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4.5 17.5v1A2 2 0 0 0 6.5 20.5h11a2 2 0 0 0 2-2v-1" />
+                        </svg>
+                      )}
+                      {pillar.icon === 'scale' && (
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16M7 20h10M5 8h14M6 8l-2.5 5.5a3 3 0 0 0 5 0L6 8Zm12 0-2.5 5.5a3 3 0 0 0 5 0L18 8Z" />
+                        </svg>
+                      )}
+                    </span>
+                    <span class="mono-num text-xs font-medium text-[var(--text-muted)]">
+                      {pillar.code}
+                    </span>
+                  </div>
+                  <span class="rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--warm-pill-text)]">
+                    {pillar.badge}
+                  </span>
+                </div>
+
+                <h2 class="mt-5 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                  {pillar.title}
+                </h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {pillar.description}
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-[var(--border-hairline)] flex items-center gap-2 text-xs text-[var(--text-muted)]">
+                <svg class="h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                </svg>
+                <span>{pillar.spec}</span>
+              </div>
             </article>
           ))
         }
       </div>
 
-      <!-- Teknik Özet Tablosu -->
-      <div class="mt-14 glass-card rounded-3xl overflow-hidden">
-        <div class="border-b border-[var(--border-hairline)] px-6 sm:px-8 py-5">
-          <h2 class="text-base font-semibold text-[var(--text-primary)]">Teknik Güvenlik Özeti</h2>
-          <p class="mt-1 text-xs text-[var(--text-secondary)]">
-            Yönetim kurulu karar toplantılarında ve denetim süreçlerinde referans olarak paylaşılabilir.
-          </p>
+      <!-- KVKK Maskeli Pano İcmali & Veri Sorumluluğu Vitrini -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--warm-pill-text)]">
+              6698 Sayılı KVKK · Teknik Koruma
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] leading-[1.15] text-[var(--text-primary)]">
+              Bina panosunda sıfır kişisel veri ifşası.
+            </h2>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Apartman girişine asılan klasik borç listeleri KVKK açısından risk oluşturur. AgyProp, tüm pano icmallerinde sakin isimlerini otomatik maskeler, TCKN alanlarını veritabanında şifreler ve veri sorumluluğu sınırını net biçimde ayırır.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="glass-inner rounded-2xl p-3.5">
+                <p class="text-[11px] font-medium text-[var(--text-muted)]">Bina / Site Yönetimi</p>
+                <p class="mt-1 text-xs font-semibold text-[var(--text-primary)]">Veri Sorumlusu</p>
+              </div>
+              <div class="glass-inner rounded-2xl p-3.5">
+                <p class="text-[11px] font-medium text-[var(--text-muted)]">AgyProp Platformu</p>
+                <p class="mt-1 text-xs font-semibold text-[var(--text-primary)]">Veri İşleyen</p>
+              </div>
+            </div>
+            <div class="pt-1">
+              <a href="/kvkk" class="btn-soft inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium">
+                <span>KVKK Aydınlatma Metnini İncele</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Gerçekçi Maskeli Pano İcmali Önizlemesi -->
+          <div class="lg:col-span-7">
+            <div class="glass-inner rounded-2xl overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] bg-[var(--bg-track)] px-4 sm:px-5 py-3">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-[var(--text-primary)]" aria-hidden="true"></span>
+                  <span class="text-xs font-semibold text-[var(--text-primary)]">KVKK Maskeli Pano İcmali Önizlemesi</span>
+                </div>
+                <span class="mono-num rounded-full bg-[var(--cta-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--cta-text)]">
+                  PDF · Maskeleme Açık
+                </span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr class="border-b border-[var(--border-hairline)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      <th scope="col" class="py-3 pl-4 sm:pl-5 pr-2 font-semibold">Daire</th>
+                      <th scope="col" class="py-3 px-2 font-semibold">Maskeli Sakin</th>
+                      <th scope="col" class="py-3 px-2 font-semibold">Kimlik</th>
+                      <th scope="col" class="py-3 px-2 text-right font-semibold">Tutar</th>
+                      <th scope="col" class="py-3 pl-2 pr-4 sm:pr-5 text-right font-semibold">Durum</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border-hairline)]">
+                    {
+                      maskedPreviewRows.map((row) => (
+                        <tr>
+                          <td class="py-3 pl-4 sm:pl-5 pr-2 mono-num font-semibold text-[var(--text-primary)]">{row.unit}</td>
+                          <td class="py-3 px-2 mono-num text-[var(--text-primary)]">{row.maskedName}</td>
+                          <td class="py-3 px-2 text-[var(--text-muted)]">{row.tckn}</td>
+                          <td class="py-3 px-2 text-right mono-num font-medium text-[var(--text-primary)]">{row.amount}</td>
+                          <td class="py-3 pl-2 pr-4 sm:pr-5 text-right">
+                            <span
+                              class:list={[
+                                'inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium',
+                                row.status === 'Ödendi'
+                                  ? 'bg-[var(--accent-positive-soft)] text-[var(--text-primary)]'
+                                  : 'bg-[var(--cta-bg)] text-[var(--cta-text)]',
+                              ]}
+                            >
+                              {row.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="border-t border-[var(--border-hairline)] px-4 sm:px-5 py-2.5 text-[11px] text-[var(--text-muted)] flex items-center justify-between gap-2">
+                <span>Açık ad-soyad ve TCKN hiçbir zaman panoya basılmaz.</span>
+                <span class="mono-num shrink-0">KVKK m.12</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teknik Güvenlik Matrisi -->
+      <div class="glass-card rounded-3xl overflow-hidden">
+        <div class="border-b border-[var(--border-hairline)] px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-[var(--text-primary)]">Teknik Güvenlik Kontrol Özeti</h2>
+            <p class="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+              Yönetim kurulu karar toplantılarında ve denetim süreçlerinde referans olarak paylaşılabilir.
+            </p>
+          </div>
+          <span class="mono-num inline-flex self-start sm:self-auto items-center rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)]">
+            5 / 5 Kontrol Aktif
+          </span>
         </div>
         <dl class="divide-y divide-[var(--border-hairline)]">
           {
             technicalSpecs.map((spec) => (
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 px-6 sm:px-8 py-4">
-                <dt class="sm:col-span-4 text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 px-6 sm:px-8 py-4 items-center">
+                <dt class="sm:col-span-3 text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
                   {spec.area}
                 </dt>
-                <dd class="sm:col-span-8 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                <dd class="sm:col-span-7 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                   {spec.detail}
                 </dd>
+                <div class="sm:col-span-2 flex sm:justify-end">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-track)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)]">
+                    <svg class="h-3 w-3 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                    </svg>
+                    <span>{spec.status}</span>
+                  </span>
+                </div>
               </div>
             ))
           }
@@ -130,10 +364,11 @@ const technicalSpecs = [
       </div>
 
       <!-- Alt CTA -->
-      <div class="mt-14 glass-card rounded-3xl p-6 sm:p-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="max-w-xl">
-            <h2 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+            <p class="editorial-kicker">Kurumsal Güvenlik &amp; Denetim</p>
+            <h2 class="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
               Yönetim kurulunuz için canlı demo veya teknik bilgi mi gerekiyor?
             </h2>
             <p class="mt-2 text-sm text-[var(--text-secondary)]">

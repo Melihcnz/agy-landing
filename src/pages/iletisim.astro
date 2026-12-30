@@ -7,7 +7,32 @@ const siteHost = SITE.siteUrl.replace(/^https?:\/\//, '');
 
 const pageTitle = 'İletişim & Kurumsal Demo Talebi | AgyProp';
 const pageDescription =
-  'AgyProp apartman ve site yönetim yazılımı için kurumsal demo, çoklu bina teklifi ve Excel geçiş desteği talep edin veya doğrudan e-posta ile ulaşın.';
+  'AgyProp apartman ve site yönetim yazılımı için kurumsal demo, çoklu bina teklifi ve 15 dakikada Excel geçiş desteği talep edin veya doğrudan e-posta ile ulaşın.';
+
+const topics = [
+  { value: 'Kurumsal Demo & Teklif Talebi', label: 'Kurumsal Demo & Teklif' },
+  { value: '15 Dakikada Excel Geçiş Desteği', label: 'Excel Geçiş Desteği' },
+  { value: 'Yönetim Kurulu Güvenlik Bilgilendirmesi', label: 'Güvenlik & KVKK' },
+  { value: 'Teknik Soru & Entegrasyon', label: 'Teknik Soru' },
+] as const;
+
+const processSteps = [
+  {
+    step: '01',
+    title: 'Portföy & Excel Analizi',
+    description: 'Bina sayınız, aidat yapınız ve mevcut Excel tablolarınızın aktarım ihtiyacını birlikte inceleriz.',
+  },
+  {
+    step: '02',
+    title: 'Canlı Kasa, FIFO & Mobil Turu',
+    description: 'Çoklu kasa, otomatik FIFO borç kapama, 3 teklifli ihale ve sakin mobil uygulamasını canlı gösteririz.',
+  },
+  {
+    step: '03',
+    title: '15 Dakikada Geçiş Planı',
+    description: 'Yönetim kurulunuz için net fiyatlandırma, deneme kurulumu ve aynı gün aktif kullanım planı çıkarırız.',
+  },
+] as const;
 
 const initialSubject = '[AgyProp] Kurumsal Demo & Teklif Talebi — [Site / Yönetim Şirketi Adı]';
 const initialBody = [
@@ -28,42 +53,126 @@ const initialMailto = `mailto:${SITE.company.email}?subject=${encodeURIComponent
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} canonicalPath="/iletisim">
-  <!-- Üst Başlık -->
-  <section class="hero-atmosphere border-b border-[var(--border-hairline)]">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-18 sm:pb-14">
+  <!-- Üst Başlık (Alt çizgisiz, sabit gökyüzü arka planı üzerinde kesintisiz akış) -->
+  <section class="hero-atmosphere">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-6 sm:pt-16 sm:pb-8">
       <nav aria-label="Sayfa yolu" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
         <a href="/" class="hover:text-[var(--text-primary)] transition-colors">Ana Sayfa</a>
         <span aria-hidden="true">/</span>
-        <span class="text-[var(--text-primary)]">İletişim</span>
+        <span class="text-[var(--text-primary)] font-medium" aria-current="page">İletişim</span>
       </nav>
 
-      <p class="editorial-kicker">
-        İletişim &amp; Kurumsal Teklif
-      </p>
-      <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
-        Demo, çoklu bina teklifi veya geçiş desteği alın.
-      </h1>
-      <p class="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
-        Aşağıdaki alanları doldurarak düzenli talep metninizi anında hazırlayabilir, tek tıkla e-posta uygulamanızda açarak gönderebilir veya metni kopyalayabilirsiniz.
-      </p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <p class="editorial-kicker">
+            İletişim &amp; Kurumsal Destek
+          </p>
+          <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.038em] leading-[1.06] text-[var(--text-primary)]">
+            Demo, çoklu bina teklifi veya geçiş desteği alın.
+          </h1>
+          <p class="mt-4 max-w-2xl text-base sm:text-[17px] text-[var(--text-secondary)] leading-relaxed">
+            İhtiyacınızı kısaca belirtin; yapılandırılmış kurumsal e-posta taslağınız anında hazırlansın. Aynı iş günü içinde doğrudan ürün ekibimizden dönüş alın.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span class="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]" aria-hidden="true"></span>
+            <span>Yanıt hedefi:</span>
+            <span class="font-semibold text-[var(--text-primary)]">Aynı İş Günü</span>
+          </span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Ana İçerik -->
-  <section class="py-14 sm:py-20">
-    <div id="contact-builder" class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Sol: Yapılandırılmış Talep Hazırlayıcı -->
+  <section class="pt-4 pb-16 sm:pt-6 sm:pb-24">
+    <div id="contact-builder" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- 3'lü Hızlı İletişim & Güven Şeridi -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="editorial-kicker">Kurumsal E-posta</p>
+            <a
+              href={`mailto:${SITE.company.email}`}
+              class="mt-2 block mono-num text-sm font-semibold text-[var(--text-primary)] hover:underline truncate"
+            >
+              {SITE.company.email}
+            </a>
+            <p class="mt-1 text-xs text-[var(--text-secondary)]">Teklif, demo ve KVKK talepleri</p>
+          </div>
+          <button
+            id="contact-copy-email"
+            type="button"
+            class="btn-soft rounded-full px-3 py-1.5 text-[11px] font-medium cursor-pointer shrink-0"
+          >
+            Kopyala
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <p class="editorial-kicker">Çalışma Saatleri</p>
+          <p class="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+            {SITE.company.workingHours}
+          </p>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">
+            Mesai içi tüm kurumsal taleplere aynı gün dönüş
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <p class="editorial-kicker">Kurulum &amp; Veri Geçişi</p>
+          <p class="mt-2 text-sm font-semibold text-[var(--text-primary)]">
+            15 Dakikada Excel’den Geçiş
+          </p>
+          <p class="mt-1 text-xs text-[var(--text-secondary)]">
+            {SITE.defaultTrialDays} gün kredi kartsız deneme · Taahhütsüz
+          </p>
+        </div>
+      </div>
+
+      <!-- 2 Sütunlu Kurumsal Talep ve Süreç Alanı -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
+        <!-- Sol: Kurumsal Talep & Teklif Formu -->
         <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <div>
-            <h2 class="text-lg font-semibold text-[var(--text-primary)]">
-              Kurumsal Demo &amp; Teklif Hazırlayıcı
-            </h2>
-            <p class="mt-1 text-xs text-[var(--text-secondary)]">
-              Girdiğiniz bilgiler yalnızca tarayıcınızda e-posta taslağı oluşturur; doğrudan <span class="mono-num">{SITE.company.email}</span> adresine gönderilir.
-            </p>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                Kurumsal Demo &amp; Teklif Talebi
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                Bilgileriniz tarayıcınızda hazırlanır; doğrudan <span class="mono-num font-medium text-[var(--text-primary)]">{SITE.company.email}</span> adresine iletilir.
+              </p>
+            </div>
           </div>
 
+          <!-- Talep Konusu Kapsül Seçici -->
+          <div class="space-y-2.5">
+            <span class="block text-xs font-medium text-[var(--text-primary)]">
+              Talep Konusu
+            </span>
+            <input id="contact-topic" type="hidden" value={topics[0].value} />
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Talep konusu seçimi">
+              {
+                topics.map((topic, idx) => (
+                  <button
+                    type="button"
+                    data-contact-topic-btn={topic.value}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'rounded-full px-3.5 py-2 text-xs transition-all cursor-pointer',
+                      idx === 0 ? 'capsule-active' : 'btn-soft font-medium',
+                    ]}
+                  >
+                    {topic.label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- İletişim ve Portföy Alanları -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="contact-name" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
@@ -72,6 +181,7 @@ const initialMailto = `mailto:${SITE.company.email}?subject=${encodeURIComponent
               <input
                 id="contact-name"
                 type="text"
+                autocomplete="name"
                 placeholder="Örn. Ahmet Yılmaz"
                 class="glass-input w-full rounded-2xl px-4 py-2.5 text-sm"
               />
@@ -84,6 +194,7 @@ const initialMailto = `mailto:${SITE.company.email}?subject=${encodeURIComponent
               <input
                 id="contact-org"
                 type="text"
+                autocomplete="organization"
                 placeholder="Örn. Çamlık Site Yönetimi"
                 class="glass-input w-full rounded-2xl px-4 py-2.5 text-sm"
               />
@@ -91,77 +202,87 @@ const initialMailto = `mailto:${SITE.company.email}?subject=${encodeURIComponent
 
             <div>
               <label for="contact-buildings" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
-                Bina Sayısı
+                Yönetilen Bina Sayısı
               </label>
-              <input
-                id="contact-buildings"
-                type="number"
-                min="1"
-                max="1000"
-                value="5"
-                class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm"
-              />
+              <div class="relative">
+                <input
+                  id="contact-buildings"
+                  type="number"
+                  min="1"
+                  max="1000"
+                  value="5"
+                  class="glass-input mono-num w-full rounded-2xl pl-4 pr-14 py-2.5 text-sm font-medium"
+                />
+                <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)]">
+                  bina
+                </span>
+              </div>
             </div>
 
             <div>
               <label for="contact-units" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
                 Toplam Daire Sayısı
               </label>
-              <input
-                id="contact-units"
-                type="number"
-                min="1"
-                max="100000"
-                value="250"
-                class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm"
-              />
+              <div class="relative">
+                <input
+                  id="contact-units"
+                  type="number"
+                  min="1"
+                  max="100000"
+                  value="250"
+                  class="glass-input mono-num w-full rounded-2xl pl-4 pr-14 py-2.5 text-sm font-medium"
+                />
+                <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[var(--text-muted)]">
+                  daire
+                </span>
+              </div>
             </div>
           </div>
 
           <div>
-            <label for="contact-topic" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
-              Talep Konusu
-            </label>
-            <select
-              id="contact-topic"
-              class="glass-input w-full rounded-2xl px-4 py-2.5 text-sm"
-            >
-              <option value="Kurumsal Demo & Teklif Talebi">Kurumsal Demo &amp; Teklif Talebi</option>
-              <option value="15 Dakikada Excel Geçiş Desteği">15 Dakikada Excel Geçiş Desteği</option>
-              <option value="Yönetim Kurulu Güvenlik Bilgilendirmesi">Yönetim Kurulu Güvenlik Bilgilendirmesi</option>
-              <option value="Teknik Soru & Entegrasyon">Teknik Soru &amp; Entegrasyon</option>
-            </select>
-          </div>
-
-          <div>
             <label for="contact-notes" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
-              İhtiyaç / Notunuz
+              İhtiyaç / Notunuz <span class="font-normal text-[var(--text-muted)]">(isteğe bağlı)</span>
             </label>
             <textarea
               id="contact-notes"
               rows="3"
               placeholder="Örn. 5 binamızın mevcut Excel aidat listesini aktarmak ve kurulum için görüşmek istiyoruz."
-              class="glass-input w-full rounded-2xl px-4 py-2.5 text-sm resize-y"
+              class="glass-input w-full rounded-2xl px-4 py-3 text-sm resize-y"
             ></textarea>
           </div>
 
-          <!-- Canlı Oluşturulan E-posta Önizlemesi -->
-          <div class="glass-inner rounded-[20px] p-4 space-y-2">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Oluşturulan E-posta Önizlemesi
-            </p>
-            <pre
-              id="contact-preview"
-              class="mono-num whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)] overflow-x-auto"
-            >{`Konu: ${initialSubject}\n\n${initialBody}`}</pre>
-          </div>
+          <!-- Sade Açılır E-posta Taslağı Önizlemesi -->
+          <details class="glass-inner rounded-2xl group">
+            <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 select-none">
+              <div class="min-w-0">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  Hazırlanan E-posta Taslağı
+                </p>
+                <p data-contact-subject-preview class="mt-0.5 mono-num text-xs text-[var(--text-primary)] truncate">
+                  {initialSubject}
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-[var(--bg-track)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)] shrink-0">
+                <span>Önizle</span>
+                <svg class="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+                </svg>
+              </span>
+            </summary>
+            <div class="border-t border-[var(--border-hairline)] px-4 py-3.5">
+              <pre
+                id="contact-preview"
+                class="mono-num whitespace-pre-wrap text-xs leading-relaxed text-[var(--text-secondary)] overflow-x-auto"
+              >{`Konu: ${initialSubject}\n\n${initialBody}`}</pre>
+            </div>
+          </details>
 
-          <!-- Gerçek Eylemler: mailto + Kopyala -->
-          <div class="flex flex-col sm:flex-row gap-3">
+          <!-- Ana Eylemler -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
             <a
               id="contact-mailto"
               href={initialMailto}
-              class="btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+              class="btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold"
             >
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2.5" />
@@ -172,93 +293,105 @@ const initialMailto = `mailto:${SITE.company.email}?subject=${encodeURIComponent
             <button
               id="contact-copy-btn"
               type="button"
-              class="btn-soft inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium cursor-pointer"
+              class="btn-soft inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3.5 text-sm font-medium cursor-pointer"
             >
-              Talep Metnini Kopyala
+              <svg class="h-4 w-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path stroke-linecap="round" d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+              </svg>
+              <span data-btn-label>Taslağı Kopyala</span>
             </button>
           </div>
         </div>
 
-        <!-- Sağ: Doğrudan İletişim & Hızlı Kurulum -->
-        <aside class="lg:col-span-5 space-y-5">
+        <!-- Sağ: Görüşme Süreci & Hemen Başla Kartı -->
+        <aside class="lg:col-span-5 space-y-6">
+          <!-- İlk Görüşmede Neler Yapıyoruz? -->
           <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
-            <div class="space-y-4">
-              <h2 class="text-base font-semibold text-[var(--text-primary)]">Doğrudan İletişim</h2>
+            <div>
+              <p class="editorial-kicker">Kurumsal Süreç</p>
+              <h2 class="mt-2 text-base sm:text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                İlk görüşmede neleri inceliyoruz?
+              </h2>
+            </div>
 
-              <div class="glass-inner rounded-2xl p-4 space-y-2">
-                <p class="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Kurumsal E-posta</p>
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <a
-                    href={`mailto:${SITE.company.email}`}
-                    class="mono-num text-sm font-semibold text-[var(--text-primary)] hover:underline"
-                  >
-                    {SITE.company.email}
-                  </a>
-                  <button
-                    id="contact-copy-email"
-                    type="button"
-                    class="btn-soft rounded-full px-3 py-1 text-[11px] font-medium cursor-pointer"
-                  >
-                    Kopyala
-                  </button>
-                </div>
-              </div>
+            <ol class="space-y-4">
+              {
+                processSteps.map((item) => (
+                  <li class="flex items-start gap-3.5">
+                    <span class="module-icon-tile mono-num flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-semibold">
+                      {item.step}
+                    </span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-[var(--text-primary)]">
+                        {item.title}
+                      </h3>
+                      <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
 
-              <dl class="space-y-3 text-sm">
-                <div>
-                  <dt class="text-xs text-[var(--text-muted)]">Platform</dt>
-                  <dd class="mt-0.5 text-[var(--text-primary)] font-medium">
-                    {SITE.brandName} ({siteHost})
-                  </dd>
-                </div>
-                <div>
-                  <dt class="text-xs text-[var(--text-muted)]">Çalışma Saatleri</dt>
-                  <dd class="mt-0.5 text-[var(--text-primary)] font-medium">{SITE.company.workingHours}</dd>
-                </div>
-                {
-                  verified.legalName && (
+            {
+              (verified.legalName || verified.phone || verified.address) && (
+                <dl class="pt-4 border-t border-[var(--border-hairline)] space-y-2.5 text-xs">
+                  {verified.legalName && (
                     <div>
-                      <dt class="text-xs text-[var(--text-muted)]">Ünvan</dt>
-                      <dd class="mt-0.5 text-xs text-[var(--text-secondary)]">{verified.legalName}</dd>
+                      <dt class="text-[var(--text-muted)]">Ünvan</dt>
+                      <dd class="mt-0.5 font-medium text-[var(--text-primary)]">{verified.legalName}</dd>
                     </div>
-                  )
-                }
-                {
-                  verified.phone && (
+                  )}
+                  {verified.phone && (
                     <div>
-                      <dt class="text-xs text-[var(--text-muted)]">Telefon</dt>
-                      <dd class="mt-0.5 mono-num text-xs text-[var(--text-secondary)]">{verified.phone}</dd>
+                      <dt class="text-[var(--text-muted)]">Telefon</dt>
+                      <dd class="mt-0.5 mono-num text-[var(--text-secondary)]">{verified.phone}</dd>
                     </div>
-                  )
-                }
-                {
-                  verified.address && (
+                  )}
+                  {verified.address && (
                     <div>
-                      <dt class="text-xs text-[var(--text-muted)]">Adres</dt>
-                      <dd class="mt-0.5 text-xs text-[var(--text-secondary)] leading-relaxed">{verified.address}</dd>
+                      <dt class="text-[var(--text-muted)]">Adres</dt>
+                      <dd class="mt-0.5 text-[var(--text-secondary)] leading-relaxed">{verified.address}</dd>
                     </div>
-                  )
-                }
-              </dl>
+                  )}
+                </dl>
+              )
+            }
+
+            <div class="pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+              <span>Platform: <strong class="font-medium text-[var(--text-primary)]">{SITE.brandName}</strong> ({siteHost})</span>
+              <a href="/guvenlik" class="font-medium text-[var(--text-primary)] hover:underline">
+                Güvenlik &rarr;
+              </a>
             </div>
           </div>
 
-          <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
-            <span class="inline-flex rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-xs font-semibold text-[var(--warm-pill-text)]">
-              Beklemeden Başlayın
+          <!-- Koyu Kontrastlı Beklemeden Başla Kartı -->
+          <div class="obsidian-window rounded-3xl p-6 sm:p-7 space-y-4">
+            <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90">
+              Beklemeden Hemen Deneyin
             </span>
-            <h3 class="text-base font-semibold text-[var(--text-primary)]">
-              15 dakikada Excel’den geçiş yapıp hemen deneyin.
+            <h3 class="text-lg sm:text-xl font-medium tracking-[-0.025em] leading-snug text-white">
+              Kendi binalarınızla {SITE.defaultTrialDays} gün ücretsiz test edin.
             </h3>
-            <p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-              Demo beklemenize gerek kalmadan kredi kartı bilgisi girmeden 14 günlük ücretsiz denemenizi şimdi açabilir, kendi binalarınızla test edebilirsiniz.
+            <p class="text-xs sm:text-sm leading-relaxed text-white/70">
+              Demo görüşmesi beklemeden kredi kartı girmeden hesabınızı 1 dakikada açabilir; çoklu kasa, FIFO tahsilat ve KVKK maskeli icmali hemen deneyebilirsiniz.
             </p>
-            <div class="pt-1 flex flex-col gap-2">
-              <a href={SITE.registerUrl} class="btn-primary rounded-full px-5 py-2.5 text-center text-sm font-semibold">
-                14 Gün Ücretsiz Dene
+            <div class="pt-2 flex flex-col gap-2.5">
+              <a
+                href={SITE.registerUrl}
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0b0d12] hover:bg-white/90 transition-colors"
+              >
+                <span>{SITE.defaultTrialDays} Gün Ücretsiz Başla</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
-              <a href="/guvenlik" class="btn-soft rounded-full px-5 py-2.5 text-center text-xs font-medium">
-                Güvenlik &amp; KVKK Mimarisini İncele
+              <a
+                href="/#fiyatlandirma"
+                class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-medium text-white/85 hover:bg-white/10 transition-colors"
+              >
+                Paketleri ve Fiyatları İncele
               </a>
             </div>
           </div>

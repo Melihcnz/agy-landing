@@ -4,7 +4,7 @@ import { SITE } from '../../config/site';
 
 const pageTitle = 'Aidat Gecikme Tazminatı Hesaplama (KMK Madde 20) | AgyProp';
 const pageDescription =
-  '634 sayılı Kat Mülkiyeti Kanunu Madde 20 uyarınca aylık %5 yasal oranla günlük aidat gecikme tazminatı hesaplama aracı. Formül dökümü ve kopyalanabilir sakin özeti.';
+  '634 sayılı Kat Mülkiyeti Kanunu Madde 20 uyarınca aylık %5 yasal oranla günlük aidat gecikme tazminatı hesaplama aracı. Formül dökümü, gecikme projeksiyonu ve kopyalanabilir sakin özeti.';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -21,6 +21,27 @@ const structuredData = {
     priceCurrency: 'TRY',
   },
 };
+
+const amountPresets = [
+  { label: '₺750', value: 750 },
+  { label: '₺1.500', value: 1500 },
+  { label: '₺2.500', value: 2500 },
+  { label: '₺5.000', value: 5000 },
+] as const;
+
+const dayPresets = [
+  { label: '+15 gün', days: 15 },
+  { label: '+30 gün', days: 30 },
+  { label: '+60 gün', days: 60 },
+  { label: '+90 gün', days: 90 },
+] as const;
+
+const initialProjection = [
+  { days: 15, rate: '%2,50', penalty: '₺37,50', total: '₺1.537,50' },
+  { days: 30, rate: '%5,00', penalty: '₺75,00', total: '₺1.575,00' },
+  { days: 60, rate: '%10,00', penalty: '₺150,00', total: '₺1.650,00' },
+  { days: 90, rate: '%15,00', penalty: '₺225,00', total: '₺1.725,00' },
+] as const;
 
 const initialSummary = [
   'Aidat Gecikme Tazminatı Hesap Özeti (KMK m.20)',
@@ -39,211 +60,407 @@ const initialSummary = [
   canonicalPath="/araclar/gecikme-tazminati"
   jsonLd={structuredData}
 >
-  <!-- Üst Başlık -->
-  <section class="hero-atmosphere border-b border-[var(--border-hairline)]">
-    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 pt-14 pb-12 sm:pt-18 sm:pb-14">
-      <nav aria-label="Sayfa yolu" class="mb-5 flex items-center gap-2 text-xs text-[var(--text-muted)]">
+  <!-- Üst Başlık (Alt çizgisiz, sabit gökyüzü arka planı üzerinde kesintisiz akış) -->
+  <section class="hero-atmosphere">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-12 pb-6 sm:pt-16 sm:pb-8">
+      <nav aria-label="Sayfa yolu" class="mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
         <a href="/" class="hover:text-[var(--text-primary)] transition-colors">Ana Sayfa</a>
         <span aria-hidden="true">/</span>
-        <span class="text-[var(--text-secondary)]">Ücretsiz Araçlar</span>
+        <span class="text-[var(--text-secondary)]">KMK Araçları</span>
         <span aria-hidden="true">/</span>
-        <span class="text-[var(--text-primary)]">Gecikme Tazminatı Hesapla</span>
+        <span class="text-[var(--text-primary)] font-medium" aria-current="page">Gecikme Tazminatı Hesapla</span>
       </nav>
 
-      <p class="editorial-kicker">
-        634 Sayılı Kat Mülkiyeti Kanunu · Madde 20
-      </p>
-      <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
-        Aidat Gecikme Tazminatı Hesaplama Aracı
-      </h1>
-      <p class="mt-4 max-w-2xl text-base text-[var(--text-secondary)] leading-relaxed">
-        Geciken apartman ve site aidatları için KMK Madde 20 kapsamındaki günlük gecikme tazminatını şeffaf formülüyle anında hesaplayın, sakinlere iletmek üzere özet metnini tek tıkla kopyalayın.
-      </p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <p class="editorial-kicker">
+            634 Sayılı Kat Mülkiyeti Kanunu · Madde 20
+          </p>
+          <h1 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.038em] leading-[1.06] text-[var(--text-primary)]">
+            Aidat Gecikme Tazminatı Hesaplama
+          </h1>
+          <p class="mt-4 max-w-2xl text-base sm:text-[17px] text-[var(--text-secondary)] leading-relaxed">
+            Geciken apartman ve site aidatları için yasal aylık %5 oranı üzerinden günlük tazminatı, toplam borç dökümünü ve sakin bilgilendirme metnini saniyeler içinde hazırlayın.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span class="glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)]" aria-hidden="true"></span>
+            <span>Yasal Standart:</span>
+            <span class="mono-num font-semibold text-[var(--text-primary)]">Aylık %5 · 30 Gün</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- KMK Araçları Kapsül Gezinme -->
+      <nav aria-label="Ücretsiz KMK araçları" class="mt-7">
+        <div class="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-3xl sm:rounded-full p-1.5 glass-card">
+          <a
+            href="/araclar/gecikme-tazminati"
+            aria-current="page"
+            class="capsule-active inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-[13px] leading-snug transition-all"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3 2" />
+            </svg>
+            <span>Gecikme Tazminatı (KMK m.20)</span>
+          </a>
+          <a
+            href="/araclar/gider-dagitim"
+            class="capsule-inactive hover:bg-[var(--bg-track)] inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-[13px] leading-snug transition-all"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4M12 15V7M17 15v-6" />
+            </svg>
+            <span>Ortak Gider &amp; Arsa Payı Dağıtımı</span>
+          </a>
+        </div>
+      </nav>
     </div>
   </section>
 
   <!-- Hesaplayıcı Gövdesi -->
-  <section class="py-14 sm:py-20">
-    <div id="kmk-calculator" class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-10">
+  <section class="pt-4 pb-16 sm:pt-6 sm:pb-24">
+    <div id="kmk-calculator" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-        <!-- Sol: Girdi Kartı -->
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-          <div>
-            <h2 class="text-base font-semibold text-[var(--text-primary)]">Hesaplama Bilgileri</h2>
-            <p class="mt-1 text-xs text-[var(--text-secondary)]">
-              Değerleri değiştirdiğinizde sonuçlar tarayıcınızda anında güncellenir.
-            </p>
+        <!-- Sol: Akıllı Girdi Kartı -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+                Hesaplama Parametreleri
+              </h2>
+              <p class="mt-1 text-xs text-[var(--text-secondary)]">
+                Tüm sonuçlar tarayıcınızda kuruş hassasiyetiyle anında hesaplanır.
+              </p>
+            </div>
+            <span class="mono-num rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--text-primary)] shrink-0">
+              KMK m.20
+            </span>
           </div>
 
-          <div class="space-y-4">
+          <div class="space-y-5">
+            <!-- Aidat Tutarı + Hızlı Tutarlar -->
             <div>
               <label for="kmk-amount" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
-                Aidat Tutarı (₺)
+                Aidat Anapara Tutarı
               </label>
-              <input
-                id="kmk-amount"
-                type="number"
-                min="0"
-                step="0.01"
-                value="1500"
-                class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm font-medium"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              <div>
-                <label for="kmk-due-date" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
-                  Son Ödeme Tarihi
-                </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 mono-num text-sm font-medium text-[var(--text-muted)]">
+                  ₺
+                </span>
                 <input
-                  id="kmk-due-date"
-                  type="date"
-                  value="2026-11-01"
-                  class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm"
+                  id="kmk-amount"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="1500"
+                  class="glass-input mono-num w-full rounded-2xl pl-9 pr-4 py-3 text-base font-semibold"
                 />
               </div>
-
-              <div>
-                <label for="kmk-pay-date" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
-                  Ödeme / Hesaplama Tarihi
-                </label>
-                <input
-                  id="kmk-pay-date"
-                  type="date"
-                  value="2026-11-30"
-                  class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm"
-                />
+              <div class="mt-2.5 flex flex-wrap gap-1.5" aria-label="Örnek aidat tutarları">
+                {
+                  amountPresets.map((preset) => (
+                    <button
+                      type="button"
+                      data-kmk-preset-amount={preset.value}
+                      class:list={[
+                        'mono-num rounded-full px-3 py-1 text-[11px] font-medium transition-all cursor-pointer',
+                        preset.value === 1500 ? 'capsule-active' : 'btn-soft',
+                      ]}
+                    >
+                      {preset.label}
+                    </button>
+                  ))
+                }
               </div>
             </div>
 
-            <div>
+            <!-- Tarih Seçiciler + Süre Kısayolları -->
+            <div class="pt-1 border-t border-[var(--border-hairline)] space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3.5 pt-3">
+                <div>
+                  <label for="kmk-due-date" class="block text-xs font-medium text-[var(--text-primary)] mb-1.5">
+                    Son Ödeme Tarihi
+                  </label>
+                  <input
+                    id="kmk-due-date"
+                    type="date"
+                    value="2026-11-01"
+                    class="glass-input mono-num w-full rounded-2xl px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <label for="kmk-pay-date" class="text-xs font-medium text-[var(--text-primary)]">
+                      Hesaplama Tarihi
+                    </label>
+                    <button
+                      id="kmk-set-today"
+                      type="button"
+                      class="text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-2 cursor-pointer"
+                    >
+                      Bugün
+                    </button>
+                  </div>
+                  <input
+                    id="kmk-pay-date"
+                    type="date"
+                    value="2026-11-30"
+                    class="glass-input mono-num w-full rounded-2xl px-3.5 py-2.5 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5" aria-label="Hızlı gecikme süresi kısayolları">
+                <span class="text-[11px] text-[var(--text-muted)] mr-1">Hızlı süre:</span>
+                {
+                  dayPresets.map((preset) => (
+                    <button
+                      type="button"
+                      data-kmk-add-days={preset.days}
+                      class="btn-soft mono-num rounded-full px-2.5 py-1 text-[11px] font-medium cursor-pointer"
+                    >
+                      {preset.label}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Aylık Gecikme Oranı -->
+            <div class="pt-4 border-t border-[var(--border-hairline)]">
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <label for="kmk-rate" class="text-xs font-medium text-[var(--text-primary)]">
-                  Aylık Gecikme Oranı (%)
+                  Aylık Gecikme Oranı
                 </label>
                 <button
                   id="kmk-reset-rate"
                   type="button"
-                  class="text-[11px] font-medium text-[var(--accent-positive)] hover:underline cursor-pointer"
+                  class="rounded-full bg-[var(--warm-pill-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)] hover:opacity-80 transition-opacity cursor-pointer"
                 >
                   Yasal %5’e sıfırla
                 </button>
               </div>
-              <input
-                id="kmk-rate"
-                type="number"
-                min="0"
-                max="100"
-                step="0.1"
-                value="5"
-                class="glass-input mono-num w-full rounded-2xl px-4 py-2.5 text-sm font-medium"
-              />
-              <p class="mt-1.5 text-[11px] text-[var(--text-muted)]">
-                634 sayılı KMK Madde 20 uyarınca yasal oran aylık %5’tir.
+              <div class="relative">
+                <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 mono-num text-sm font-medium text-[var(--text-muted)]">
+                  %
+                </span>
+                <input
+                  id="kmk-rate"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="5"
+                  class="glass-input mono-num w-full rounded-2xl pl-9 pr-4 py-2.5 text-sm font-semibold"
+                />
+              </div>
+              <p class="mt-2 text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+                634 sayılı KMK Madde 20 uyarınca yasal oran aylık %5’tir; yönetim planında farklı oran varsa buradan güncelleyebilirsiniz.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Sağ: Sonuçlar & Formül Dökümü -->
+        <!-- Sağ: Finansal Özet, Formül Dökümü & Sakin Mesajı -->
         <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-          <div class="space-y-6">
-            <!-- Ana Toplamlar -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="glass-inner rounded-2xl p-4 sm:p-5">
-                <p class="text-xs text-[var(--text-muted)]">Hesaplanan Gecikme Tazminatı</p>
-                <p data-kmk-penalty class="mt-2 mono-num text-3xl sm:text-4xl font-light tracking-[-0.03em] text-[var(--text-primary)]">
-                  ₺72,50
+          <!-- Koyu Kontrastlı Ana Hesap Özeti -->
+          <div class="obsidian-window rounded-2xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="mono-num text-[11px] uppercase tracking-[0.14em] text-white/60">
+                  Toplam Ödenecek Tutar
                 </p>
-              </div>
-              <div class="glass-inner rounded-2xl p-4 sm:p-5 border-[var(--border-strong)]">
-                <p class="text-xs text-[var(--text-muted)]">Toplam Ödenecek Tutar</p>
-                <p data-kmk-total class="mt-2 mono-num text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[var(--text-primary)]">
+                <p data-kmk-total class="mt-2 mono-num text-4xl sm:text-5xl font-light tracking-[-0.035em] text-white">
                   ₺1.572,50
                 </p>
               </div>
+              <span
+                data-kmk-pct-increase
+                class="mono-num inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90"
+              >
+                +%4,83 gecikme
+              </span>
             </div>
 
-            <!-- Gün & Günlük Oran -->
-            <div class="grid grid-cols-2 gap-4">
-              <div class="glass-inner rounded-2xl px-4 py-3 flex items-center justify-between">
-                <span class="text-xs text-[var(--text-secondary)]">Geciken Gün</span>
-                <span data-kmk-days class="mono-num text-sm font-semibold text-[var(--text-primary)]">29 gün</span>
+            <!-- Anapara / Tazminat Görsel Oran Çubuğu -->
+            <div class="space-y-2.5">
+              <div class="flex h-2 w-full overflow-hidden rounded-full bg-white/12" aria-hidden="true">
+                <div data-kmk-bar-principal class="h-full bg-white/85 transition-all duration-300" style="width: 95.4%;"></div>
+                <div data-kmk-bar-penalty class="h-full bg-sky-400 transition-all duration-300" style="width: 4.6%;"></div>
               </div>
-              <div class="glass-inner rounded-2xl px-4 py-3 flex items-center justify-between">
-                <span class="text-xs text-[var(--text-secondary)]">Günlük Oran</span>
-                <span data-kmk-daily-rate class="mono-num text-sm font-semibold text-[var(--text-primary)]">%0,1667</span>
+              <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs">
+                <div class="flex items-center gap-2 text-white/75">
+                  <span class="h-2 w-2 rounded-full bg-white/85" aria-hidden="true"></span>
+                  <span>Aidat Anapara:</span>
+                  <strong data-kmk-principal class="mono-num font-semibold text-white">₺1.500,00</strong>
+                </div>
+                <div class="flex items-center gap-2 text-white/75">
+                  <span class="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true"></span>
+                  <span>Gecikme Tazminatı:</span>
+                  <strong data-kmk-penalty class="mono-num font-semibold text-sky-300">₺72,50</strong>
+                </div>
               </div>
             </div>
+          </div>
 
-            <!-- Adım Adım Formül -->
-            <div class="glass-inner rounded-[20px] p-4 space-y-2">
+          <!-- 3'lü Günlük Metrik Şeridi -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="glass-inner rounded-2xl p-4">
+              <p class="text-[11px] font-medium text-[var(--text-muted)]">Geciken Gün</p>
+              <p data-kmk-days class="mt-1 mono-num text-lg font-semibold text-[var(--text-primary)]">29 gün</p>
+            </div>
+            <div class="glass-inner rounded-2xl p-4">
+              <p class="text-[11px] font-medium text-[var(--text-muted)]">Günlük Oran</p>
+              <p data-kmk-daily-rate class="mt-1 mono-num text-lg font-semibold text-[var(--text-primary)]">%0,1667</p>
+            </div>
+            <div class="glass-inner rounded-2xl p-4">
+              <p class="text-[11px] font-medium text-[var(--text-muted)]">Günlük İşleyen Tutar</p>
+              <p data-kmk-daily-amount class="mt-1 mono-num text-lg font-semibold text-[var(--text-primary)]">₺2,50 / gün</p>
+            </div>
+          </div>
+
+          <!-- Adım Adım Yasal Formül Dökümü -->
+          <div class="glass-inner rounded-2xl p-4 sm:p-5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Uygulanan Formül · Anapara × (Aylık Oran / 30) × Geciken Gün
+                Uygulanan Formül
               </p>
-              <p data-kmk-formula class="mono-num text-xs sm:text-sm text-[var(--text-primary)] break-words">
-                ₺1.500,00 × (%5,00 / 30) × 29 gün = ₺72,50
-              </p>
-              <p data-kmk-status class="text-xs text-[var(--text-secondary)] leading-relaxed">
-                634 sayılı KMK m.20 gereği aylık %5,00 oran üzerinden günlük hesaplama uygulandı.
-              </p>
+              <span class="mono-num text-[11px] text-[var(--text-muted)]">
+                Anapara × (Aylık Oran / 30) × Gün
+              </span>
             </div>
+            <p data-kmk-formula class="mono-num text-xs sm:text-sm font-medium text-[var(--text-primary)] break-words">
+              ₺1.500,00 × (%5,00 / 30) × 29 gün = ₺72,50
+            </p>
+            <p data-kmk-status class="text-xs text-[var(--text-secondary)] leading-relaxed">
+              634 sayılı KMK m.20 gereği aylık %5,00 oran üzerinden günlük hesaplama uygulandı.
+            </p>
+          </div>
 
-            <!-- Sakine Gönderilebilir Özet -->
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
+          <!-- Sakine Gönderilebilir Bilgilendirme Özeti -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
                 <label for="kmk-summary-text" class="text-xs font-semibold text-[var(--text-primary)]">
                   Sakin Bilgilendirme Özeti
                 </label>
-                <button
-                  id="kmk-copy-btn"
-                  type="button"
-                  class="btn-primary rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer"
-                >
-                  Özeti Kopyala
-                </button>
+                <p class="text-[11px] text-[var(--text-muted)]">
+                  WhatsApp, SMS veya e-posta bildirimi için hazır format.
+                </p>
               </div>
-              <textarea
-                id="kmk-summary-text"
-                rows="7"
-                readonly
-                class="glass-input mono-num w-full rounded-2xl p-4 text-xs leading-relaxed resize-none"
-              >{initialSummary}</textarea>
+              <button
+                id="kmk-copy-btn"
+                type="button"
+                class="btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path stroke-linecap="round" d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+                <span data-btn-label>Özeti Kopyala</span>
+              </button>
             </div>
+            <textarea
+              id="kmk-summary-text"
+              rows="7"
+              readonly
+              class="glass-input mono-num w-full rounded-2xl p-4 text-xs leading-relaxed resize-none"
+            >{initialSummary}</textarea>
           </div>
         </div>
       </div>
 
-      <!-- KMK Madde 20 Bilgilendirme Notu & Çapraz Araç Bağlantısı -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-3">
-          <h2 class="text-base font-semibold text-[var(--text-primary)]">
-            KMK Madde 20 Gecikme Tazminatı Nasıl Hesaplanır?
-          </h2>
-          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-            634 sayılı Kat Mülkiyeti Kanunu’nun 20. maddesine göre ortak gider ve aidat payını zamanında ödemeyen kat maliki, ödemede geciktiği günler için <strong class="text-[var(--text-primary)] font-medium">aylık %5 hesabıyla</strong> gecikme tazminatı ödemekle yükümlüdür. Günlük hesaplamada standart olarak aylık oran 30 güne bölünür ve son ödeme tarihini takip eden gecikmiş gün sayısı ile çarpılır.
-          </p>
-          <p class="text-xs text-[var(--text-muted)] leading-relaxed">
-            Not: Bu araç bilgilendirme amaçlıdır. Apartman veya site yönetim planınızda farklı bir vade/usul düzenlemesi ya da icra takibi süreci varsa hukuki danışmanınızla teyit etmeniz önerilir.
-          </p>
+      <!-- Canlı Gecikme Projeksiyonu & KMK m.20 Esaslar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <!-- Canlı Projeksiyon Tablosu -->
+        <div class="lg:col-span-7 glass-card rounded-3xl overflow-hidden">
+          <div class="border-b border-[var(--border-hairline)] px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--text-primary)]">
+                Canlı Gecikme Projeksiyonu
+              </h2>
+              <p class="mt-0.5 text-xs text-[var(--text-secondary)]">
+                Girdiğiniz aidat tutarı ve oran için 15, 30, 60 ve 90 günlük tahmini tazminat tablosu.
+              </p>
+            </div>
+            <span class="mono-num whitespace-nowrap self-start sm:self-auto shrink-0 rounded-full bg-[var(--bg-track)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+              Basit Günlük Hesap
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-[var(--border-hairline)] bg-[var(--bg-track)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                  <th scope="col" class="py-3 pl-6 sm:pl-8 pr-3 font-semibold">Gecikme Süresi</th>
+                  <th scope="col" class="py-3 px-3 text-right font-semibold">Toplam Oran</th>
+                  <th scope="col" class="py-3 px-3 text-right font-semibold">Tazminat</th>
+                  <th scope="col" class="py-3 pl-3 pr-6 sm:pr-8 text-right font-semibold">Toplam Borç</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-hairline)]">
+                {
+                  initialProjection.map((row) => (
+                    <tr data-kmk-proj-row={row.days}>
+                      <td class="py-3.5 pl-6 sm:pl-8 pr-3 font-medium text-[var(--text-primary)]">
+                        {row.days} gün <span class="text-xs font-normal text-[var(--text-muted)]">({row.days === 15 ? 'yarım ay' : `${row.days / 30} ay`})</span>
+                      </td>
+                      <td data-proj-rate class="py-3.5 px-3 text-right mono-num text-[var(--text-secondary)]">{row.rate}</td>
+                      <td data-proj-penalty class="py-3.5 px-3 text-right mono-num text-[var(--text-primary)]">{row.penalty}</td>
+                      <td data-proj-total class="py-3.5 pl-3 pr-6 sm:pr-8 text-right mono-num font-semibold text-[var(--text-primary)]">{row.total}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="lg:col-span-5 glass-card glass-card-hover rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Diğer Ücretsiz Yönetici Aracı
-            </p>
-            <h2 class="mt-2 text-base font-semibold text-[var(--text-primary)]">
-              KMK Ortak Gider &amp; Arsa Payı Dağıtım Hesaplayıcısı
+        <!-- KMK Madde 20 Hukuki Esaslar & Çapraz Araç -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+            <h2 class="text-base font-semibold text-[var(--text-primary)]">
+              KMK Madde 20 Hukuki Esaslar
             </h2>
-            <p class="mt-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
-              Çatı, asansör veya ortak alan giderlerini Eşit Paylaşım ya da Arsa Payı / m² oranına göre kuruş farkı olmadan dairelere bölün.
+            <ul class="space-y-3 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="mono-num mt-0.5 text-[11px] font-semibold text-[var(--text-primary)]">01</span>
+                <span><strong class="text-[var(--text-primary)] font-medium">Aylık %5 yasal oran:</strong> 634 sayılı KMK m.20 gereği aidat ve ortak gider payını geciktiren kat maliki için standart tazminat oranı aylık %5’tir.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mono-num mt-0.5 text-[11px] font-semibold text-[var(--text-primary)]">02</span>
+                <span><strong class="text-[var(--text-primary)] font-medium">Günlük hesaplama (30 gün):</strong> Kısmi aylarda oran 30 güne bölünerek yalnızca gecikilen gün sayısı kadar basit tazminat uygulanır.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mono-num mt-0.5 text-[11px] font-semibold text-[var(--text-primary)]">03</span>
+                <span><strong class="text-[var(--text-primary)] font-medium">Bileşik faiz uygulanmaz:</strong> Gecikme tazminatı yalnızca ödenmemiş aidat anaparası üzerinden yürütülür; tazminata tekrar tazminat eklenmez.</span>
+              </li>
+            </ul>
+            <p class="pt-3 border-t border-[var(--border-hairline)] text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+              Bilgilendirme amaçlıdır. Yönetim planınızda farklı bir vade usulü veya icra süreci varsa hukuki danışmanınızla teyit ediniz.
             </p>
           </div>
-          <a href="/araclar/gider-dagitim" class="btn-soft inline-flex items-center justify-between rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium">
-            <span>Gider Dağıtım Aracına Git</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
+
+          <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <p class="editorial-kicker">Diğer Ücretsiz Araç</p>
+              <h3 class="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                Ortak Gider &amp; Arsa Payı Dağıtımı
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                Çatı, asansör ve ortak alan giderlerini Eşit veya Arsa Payı / m² oranıyla kuruş farkı olmadan bölün.
+              </p>
+            </div>
+            <a href="/araclar/gider-dagitim" class="btn-soft inline-flex items-center justify-between rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium">
+              <span>Gider Dağıtım Aracına Git</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -254,7 +471,7 @@ const initialSummary = [
             <p class="editorial-kicker">
               Manuel Hesaplamaya Gerek Kalmasın
             </p>
-            <h2 class="mt-2.5 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+            <h2 class="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
               AgyProp her ay tüm daireler için gecikme tazminatını ve FIFO mahsubunu otomatik hesaplar.
             </h2>
             <p class="mt-2 text-sm text-[var(--text-secondary)]">

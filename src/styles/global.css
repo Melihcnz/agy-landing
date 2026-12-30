@@ -11,7 +11,7 @@
    ============================================================================ */
 :root,
 [data-theme="light"] {
-  --bg-canvas: #f6faff;
+  --bg-canvas: #eef6ff;
   --bg-section: rgba(255, 255, 255, 0.36);
   --bg-surface: rgba(255, 255, 255, 0.86);
   --bg-elevated: rgba(255, 255, 255, 0.94);
@@ -137,45 +137,36 @@
 }
 
 /* ============================================================================
-   ATMOSFERİK KESİNTİSİZ ARKA PLAN (Gökyüzü / Buz Mavisi + Beyaz Işık Mesh)
+   SABİT ATMOSFERİK ARKA PLAN GÖRSELİ (Açık & Koyu Tema)
    ============================================================================ */
-.atmospheric-backdrop {
-  background-color: #f4f9ff;
-  background-image:
-    radial-gradient(ellipse 68% 58% at 92% 8%, rgba(126, 174, 255, 0.42) 0%, rgba(158, 198, 255, 0.24) 38%, transparent 72%),
-    radial-gradient(ellipse 62% 54% at 8% 36%, rgba(158, 198, 255, 0.34) 0%, rgba(220, 238, 255, 0.22) 44%, transparent 74%),
-    radial-gradient(ellipse 72% 60% at 78% 76%, rgba(122, 186, 255, 0.38) 0%, rgba(182, 222, 255, 0.22) 46%, transparent 76%),
-    radial-gradient(ellipse 66% 52% at 18% 94%, rgba(158, 206, 255, 0.36) 0%, rgba(220, 238, 255, 0.22) 42%, transparent 74%),
-    radial-gradient(ellipse 56% 48% at 50% 24%, rgba(255, 255, 255, 0.85) 0%, transparent 72%),
-    linear-gradient(180deg, #f6faff 0%, #edf5ff 48%, #ebf5ff 100%);
-  transition: opacity 280ms ease;
+.site-backdrop {
+  height: 100vh;
+  height: 100lvh;
 }
 
-[data-theme="dark"] .atmospheric-backdrop {
-  background-color: #070b14;
-  background-image:
-    radial-gradient(ellipse 64% 52% at 88% 10%, rgba(56, 110, 212, 0.22) 0%, rgba(30, 64, 140, 0.10) 42%, transparent 72%),
-    radial-gradient(ellipse 58% 50% at 10% 42%, rgba(44, 88, 178, 0.18) 0%, rgba(22, 46, 102, 0.08) 45%, transparent 74%),
-    radial-gradient(ellipse 66% 54% at 82% 82%, rgba(56, 110, 212, 0.18) 0%, transparent 72%),
-    radial-gradient(ellipse 60% 48% at 16% 94%, rgba(38, 76, 158, 0.20) 0%, transparent 70%),
-    linear-gradient(180deg, #070b14 0%, #090e1a 52%, #070b14 100%);
+.site-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-/* Footer İçin Referans Gökyüzü Mavisi + Işıklı Diyagonal Atmosfer */
-.footer-sky-atmosphere {
-  background-image:
-    radial-gradient(ellipse 75% 78% at 62% 58%, rgba(132, 194, 255, 0.62) 0%, rgba(164, 212, 255, 0.34) 45%, transparent 76%),
-    radial-gradient(ellipse 60% 62% at 82% 88%, rgba(124, 184, 255, 0.56) 0%, rgba(176, 218, 255, 0.24) 48%, transparent 78%),
-    radial-gradient(ellipse 58% 56% at 12% 76%, rgba(182, 222, 255, 0.48) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 42% at 96% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 68%),
-    linear-gradient(180deg, rgba(246, 250, 255, 0) 0%, rgba(196, 228, 255, 0.52) 32%, rgba(176, 216, 255, 0.68) 100%);
+.site-backdrop-light {
+  display: block;
 }
 
-[data-theme="dark"] .footer-sky-atmosphere {
-  background-image:
-    radial-gradient(ellipse 70% 72% at 64% 62%, rgba(44, 92, 186, 0.26) 0%, rgba(22, 48, 108, 0.12) 48%, transparent 76%),
-    radial-gradient(ellipse 56% 56% at 18% 82%, rgba(34, 72, 152, 0.20) 0%, transparent 72%),
-    linear-gradient(180deg, rgba(7, 11, 20, 0) 0%, rgba(10, 18, 36, 0.55) 100%);
+.site-backdrop-dark {
+  display: none;
+}
+
+[data-theme="dark"] .site-backdrop-light {
+  display: none;
+}
+
+[data-theme="dark"] .site-backdrop-dark {
+  display: block;
 }
 
 /* ============================================================================

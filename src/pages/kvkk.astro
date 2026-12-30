@@ -10,27 +10,59 @@ import {
 const legalDisplayName = getDisplayLegalName('formal');
 const verified = getVerifiedCompanyDetails();
 const hasPendingDetails = hasPendingLegalDetails();
+
+const kvkkToc = [
+  { id: 'madde-1', label: 'Veri Sorumlusunun Kimliği' },
+  { id: 'madde-2', label: 'İşlenen Kişisel Veri Kategorileri' },
+  { id: 'madde-3', label: 'Kişisel Verilerin İşlenme Amaçları' },
+  { id: 'madde-4', label: 'İşlemenin Hukuki Sebepleri' },
+  { id: 'madde-5', label: 'Kişisel Verilerin Aktarılması' },
+  { id: 'madde-6', label: 'Saklama Süresi ve Veri Güvenliği' },
+  { id: 'madde-7', label: 'KVKK Madde 11 Haklarınız' },
+  { id: 'madde-8', label: 'Başvuru Yöntemi' },
+] as const;
 ---
 
 <LegalLayout
   title="KVKK Aydınlatma Metni"
   description="AgyProp Apartman ve Site Yönetim Platformu 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni."
-  summary="6698 sayılı Kişisel Verilerin Korunması Kanunu ('KVKK') uyarınca kişisel verilerinizin işlenmesine, saklanmasına ve haklarınıza ilişkin aydınlatma metnidir."
+  summary="6698 sayılı Kişisel Verilerin Korunması Kanunu ('KVKK') uyarınca kişisel verilerinizin işlenmesine, saklanmasına ve haklarınıza ilişkin şeffaf aydınlatma metnidir."
   canonicalPath="/kvkk"
+  documentCode="AGY-KVKK-01"
+  legislation="6698 Sayılı KVKK"
+  toc={kvkkToc}
 >
-  <h2>1. Veri Sorumlusunun Kimliği</h2>
+  <h2 id="madde-1">1. Veri Sorumlusunun Kimliği</h2>
   <p>
     6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, <strong>{SITE.brandName}</strong> ({SITE.siteUrl} ve {SITE.appUrl}) platformu kapsamında toplanan kişisel verileriniz, veri sorumlusu sıfatıyla <strong>{legalDisplayName}</strong> (“Sağlayıcı”) tarafından aşağıda açıklanan kapsamda işlenebilecektir.
   </p>
   <p>
     {
       hasPendingDetails
-        ? 'Hizmet sağlayıcı iletişim bilgileri bu sayfadaki “Hizmet Sağlayıcı Bilgileri” bölümünde yer almakta olup ticari ünvan, vergi ve fatura bilgileri abonelik sözleşmesi aşamasında paylaşılır.'
-        : 'Kurumsal ünvan, vergi kimlik, adres ve iletişim bilgileri bu sayfadaki “Hizmet Sağlayıcı Bilgileri” bölümünde yer almaktadır.'
+        ? 'Hizmet sağlayıcı iletişim bilgileri bu sayfadaki “Veri Sorumlusu & İletişim” bölümünde yer almakta olup ticari ünvan, vergi ve fatura bilgileri abonelik sözleşmesi aşamasında paylaşılır.'
+        : 'Kurumsal ünvan, vergi kimlik, adres ve iletişim bilgileri bu sayfadaki “Veri Sorumlusu & İletişim” bölümünde yer almaktadır.'
     } Apartman ve site yöneticileri tarafından sisteme kaydedilen kat maliki/sakin verileri bakımından ilgili bina/site yönetimi “Veri Sorumlusu”, {SITE.brandName} ise teknik altyapıyı sağlayan “Veri İşleyen” sıfatını taşır.
   </p>
 
-  <h2>2. İşlenen Kişisel Veri Kategorileri</h2>
+  <!-- Rol Ayrımı Özet Kartı -->
+  <div class="my-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5 not-prose">
+    <div class="glass-inner rounded-2xl p-4">
+      <p class="mono-num text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">Sakin &amp; Daire Kayıtları</p>
+      <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">Apartman / Site Yönetimi</p>
+      <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+        Kat maliki, kiracı ve aidat kayıtlarında <strong>Veri Sorumlusu</strong> sıfatına sahiptir; erişim yetkilerini kendi yönetir.
+      </p>
+    </div>
+    <div class="glass-inner rounded-2xl p-4">
+      <p class="mono-num text-[10.5px] uppercase tracking-wider text-[var(--text-muted)]">Bulut Yazılım Altyapısı</p>
+      <p class="mt-1 text-sm font-semibold text-[var(--text-primary)]">{SITE.brandName} Platformu</p>
+      <p class="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+        Sakin verileri bakımından <strong>Veri İşleyen</strong> konumundadır; izolasyon, şifreleme ve maskeleme tedbirlerini uygular.
+      </p>
+    </div>
+  </div>
+
+  <h2 id="madde-2">2. İşlenen Kişisel Veri Kategorileri</h2>
   <ul>
     <li><strong>Kimlik ve Hesap Bilgileri:</strong> Ad, soyad, kullanıcı hesap bilgileri, rol/yetki kayıtları.</li>
     <li><strong>İletişim Bilgileri:</strong> E-posta adresi, telefon numarası, fatura ve tebligat adresi.</li>
@@ -39,7 +71,7 @@ const hasPendingDetails = hasPendingLegalDetails();
     <li><strong>Belge ve İçerik Verileri:</strong> Kullanıcılar tarafından platforma yüklenen dekont, fatura, karar defteri ve arıza/bakım kayıtları.</li>
   </ul>
 
-  <h2>3. Kişisel Verilerin İşlenme Amaçları</h2>
+  <h2 id="madde-3">3. Kişisel Verilerin İşlenme Amaçları</h2>
   <ul>
     <li>{SITE.brandName} SaaS abonelik hesabının oluşturulması, 14 günlük deneme ve abonelik hizmetlerinin sunulması,</li>
     <li>Ödeme, faturalandırma, tahsilat takibi ve muhasebe süreçlerinin yürütülmesi,</li>
@@ -48,12 +80,12 @@ const hasPendingDetails = hasPendingLegalDetails();
     <li>Kullanıcı destek taleplerinin yanıtlanması ve mevzuattan kaynaklanan yasal yükümlülüklerin yerine getirilmesi.</li>
   </ul>
 
-  <h2>4. İşlemenin Hukuki Sebepleri</h2>
+  <h2 id="madde-4">4. İşlemenin Hukuki Sebepleri</h2>
   <p>
     Kişisel verileriniz KVKK’nın 5. maddesinin 2. fıkrasında düzenlenen; <strong>sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması</strong>, <strong>kanunlarda açıkça öngörülmesi</strong>, <strong>veri sorumlusunun hukuki yükümlülüğünü yerine getirebilmesi için zorunlu olması</strong> ve <strong>ilgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla veri sorumlusunun meşru menfaatleri için zorunlu olması</strong> hukuki sebeplerine dayanılarak elektronik ortamda işlenmektedir.
   </p>
 
-  <h2>5. Kişisel Verilerin Aktarılması</h2>
+  <h2 id="madde-5">5. Kişisel Verilerin Aktarılması</h2>
   <p>
     Kişisel verileriniz, yalnızca hizmetin ifası ve yasal yükümlülüklerin yerine getirilmesi amacıyla sınırlı olmak kaydıyla;
   </p>
@@ -66,12 +98,12 @@ const hasPendingDetails = hasPendingLegalDetails();
     KVKK’nın 8. ve 9. maddelerinde öngörülen güvenlik tedbirleri çerçevesinde aktarılabilir.
   </p>
 
-  <h2>6. Saklama Süresi ve Veri Güvenliği</h2>
+  <h2 id="madde-6">6. Saklama Süresi ve Veri Güvenliği</h2>
   <p>
     Kişisel verileriniz, abonelik sözleşmesi devam ettiği sürece ve ilgili mevzuatta (Vergi Usul Kanunu, Türk Ticaret Kanunu vb.) öngörülen zamanaşımı ve saklama süreleri boyunca muhafaza edilir. Süre sonunda veriler KVKK’ya uygun olarak silinir, yok edilir veya anonim hale getirilir. Platform, apartman ilan panolarında kullanılmak üzere sakin adlarını maskeleyen (KVKK maskeli pano icmali) teknik koruma araçları sunar.
   </p>
 
-  <h2>7. İlgili Kişinin KVKK Madde 11 Kapsamındaki Hakları</h2>
+  <h2 id="madde-7">7. İlgili Kişinin KVKK Madde 11 Kapsamındaki Hakları</h2>
   <p>KVKK’nın 11. maddesi uyarınca veri sorumlusu olarak tarafımıza başvurarak:</p>
   <ul>
     <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme,</li>
@@ -82,8 +114,23 @@ const hasPendingDetails = hasPendingLegalDetails();
   </ul>
   <p>haklarına sahipsiniz.</p>
 
-  <h2>8. Başvuru Yöntemi</h2>
+  <h2 id="madde-8">8. Başvuru Yöntemi</h2>
   <p>
     Yukarıda sayılan haklarınıza ilişkin taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca kimliğinizi tevsik edici bilgilerle birlikte <a href={`mailto:${SITE.company.kvkkEmail}`}>{SITE.company.kvkkEmail}</a> e-posta adresine{verified.address ? ' veya hizmet sağlayıcı adresimize' : ''} yazılı olarak iletebilirsiniz. Başvurularınız en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
   </p>
+
+  <div class="mt-6 glass-inner rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold text-[var(--text-primary)] !mb-0.5">KVKK Bilgi Talebi &amp; Başvuru Kanalı</p>
+      <p class="text-xs text-[var(--text-secondary)] !mb-0">
+        Başvurularınız kayıt altına alınarak en geç 30 takvim günü içinde yanıtlanır.
+      </p>
+    </div>
+    <a
+      href={`mailto:${SITE.company.kvkkEmail}?subject=${encodeURIComponent('[AgyProp] KVKK Madde 11 Bilgi Talebi')}`}
+      class="btn-primary inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-semibold shrink-0 !no-underline"
+    >
+      KVKK Başvurusu Gönder
+    </a>
+  </div>
 </LegalLayout>

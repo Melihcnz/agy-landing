@@ -1,9 +1,14 @@
 ---
 /**
- * AntigravityField — Tüm sayfada kesintisiz akan gökyüzü/buz mavisi ışıklı mesh arka plan
- * + üstünde zarif sağ üst / sol alt yoğunluklu dalgalı nokta matrisi (<canvas>).
- * Sıfır bağımlılık, prefers-reduced-motion & MutationObserver uyumlu.
+ * AntigravityField — Tüm sayfa boyunca sabit kalan, kaydırmayla hareket etmeyen
+ * yüksek çözünürlüklü atmosferik arka plan görseli (açık ve koyu tema uyumlu).
+ * Sıfır JS, sıfır canvas animasyonu; mobil adres çubuğu sıçramasına karşı 100lvh sabit katman.
  */
+import backdropLightFhd from '../assets/backgrounds/backdrop-light-1920.webp';
+import backdropLight2k from '../assets/backgrounds/backdrop-light-2560.webp';
+import backdropDarkFhd from '../assets/backgrounds/backdrop-dark-1920.webp';
+import backdropDark2k from '../assets/backgrounds/backdrop-dark-2560.webp';
+
 interface Props {
   class?: string;
 }
@@ -13,19 +18,33 @@ const { class: className = '' } = Astro.props;
 
 <div
   class:list={[
-    'pointer-events-none fixed inset-0 z-0 overflow-hidden select-none',
+    'site-backdrop pointer-events-none fixed top-0 inset-x-0 z-0 overflow-hidden select-none',
     className,
   ]}
   aria-hidden="true"
 >
-  <div class="atmospheric-backdrop absolute inset-0"></div>
-  <canvas
-    data-antigravity-field
-    class="block h-full w-full"
-  ></canvas>
+  <img
+    src={backdropLightFhd.src}
+    srcset={`${backdropLightFhd.src} ${backdropLightFhd.width}w, ${backdropLight2k.src} ${backdropLight2k.width}w`}
+    sizes="100vw"
+    width={backdropLight2k.width}
+    height={backdropLight2k.height}
+    alt=""
+    decoding="async"
+    fetchpriority="high"
+    draggable="false"
+    class="site-backdrop-img site-backdrop-light"
+  />
+  <img
+    src={backdropDarkFhd.src}
+    srcset={`${backdropDarkFhd.src} ${backdropDarkFhd.width}w, ${backdropDark2k.src} ${backdropDark2k.width}w`}
+    sizes="100vw"
+    width={backdropDark2k.width}
+    height={backdropDark2k.height}
+    alt=""
+    loading="lazy"
+    decoding="async"
+    draggable="false"
+    class="site-backdrop-img site-backdrop-dark"
+  />
 </div>
-
-<script>
-  import { initAntigravityFields } from '../scripts/antigravity-field';
-  initAntigravityFields();
-</script>

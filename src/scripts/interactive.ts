@@ -58,14 +58,33 @@ function fallbackCopy(text: string): boolean {
 }
 
 function flashButtonLabel(button: HTMLButtonElement, successText: string): void {
-  const original = button.dataset.originalLabel ?? button.textContent ?? '';
-  if (!button.dataset.originalLabel) {
-    button.dataset.originalLabel = original;
+  const target = button.querySelector<HTMLElement>('[data-btn-label]') ?? button;
+  const original = target.dataset.originalLabel ?? target.textContent ?? '';
+  if (!target.dataset.originalLabel) {
+    target.dataset.originalLabel = original;
   }
-  button.textContent = successText;
+  target.textContent = successText;
   window.setTimeout(() => {
-    button.textContent = button.dataset.originalLabel ?? original;
+    target.textContent = target.dataset.originalLabel ?? original;
   }, 2200);
+}
+
+function initUtilityButtons(): void {
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.copyText;
+      if (!text) return;
+      void copyTextWithFallback(text).then((ok) => {
+        if (ok) flashButtonLabel(btn, 'Kopyalandı ✓');
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-print-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.print();
+    });
+  });
 }
 
 /* ============================================================================
@@ -923,6 +942,14 @@ function formatDateTr(value: string): string {
   return `${match[3]}.${match[2]}.${match[1]}`;
 }
 
+function formatIsoDateUtc(ms: number): string {
+  const d = new Date(ms);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 function initKmkCalculator(): void {
   const root = document.getElementById('kmk-calculator');
   if (!root) return;
@@ -934,13 +961,33 @@ function initKmkCalculator(): void {
 
   const outDays = document.querySelector<HTMLElement>('[data-kmk-days]');
   const outDailyRate = document.querySelector<HTMLElement>('[data-kmk-daily-rate]');
+  const outDailyAmount = document.querySelector<HTMLElement>('[data-kmk-daily-amount]');
+  const outPrincipal = document.querySelector<HTMLElement>('[data-kmk-principal]');
   const outPenalty = document.querySelector<HTMLElement>('[data-kmk-penalty]');
   const outTotal = document.querySelector<HTMLElement>('[data-kmk-total]');
+  const outPctIncrease = document.querySelector<HTMLElement>('[data-kmk-pct-increase]');
+  const barPrincipal = document.querySelector<HTMLElement>('[data-kmk-bar-principal]');
+  const barPenalty = document.querySelector<HTMLElement>('[data-kmk-bar-penalty]');
   const outFormula = document.querySelector<HTMLElement>('[data-kmk-formula]');
   const outStatus = document.querySelector<HTMLElement>('[data-kmk-status]');
   const summaryBox = document.getElementById('kmk-summary-text') as HTMLTextAreaElement | null;
   const copyBtn = document.getElementById('kmk-copy-btn') as HTMLButtonElement | null;
   const resetRateBtn = document.getElementById('kmk-reset-rate') as HTMLButtonElement | null;
+  const setTodayBtn = document.getElementById('kmk-set-today') as HTMLButtonElement | null;
+  const amountPresetBtns = Array.from(
+    root.querySelectorAll<HTMLButtonElement>('[data-kmk-preset-amount]'),
+  );
+  const addDayBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-kmk-add-days]'));
+  const projRows = Array.from(root.querySelectorAll<HTMLElement>('[data-kmk-proj-row]'));
+
+  function syncAmountPresets(principal: number): void {
+    amountPresetBtns.forEach((btn) => {
+      const val = Number(btn.dataset.kmkPresetAmount ?? '0');
+      const isMatch = Math.abs(val - principal) < 0.005;
+      btn.classList.toggle('capsule-active', isMatch);
+      btn.classList.toggle('btn-soft', !isMatch);
+    });
+  }
 
   function recalculate(): void {
     const principal = Math.max(0, Number(amountInput?.value.replace(',', '.') ?? '0') || 0);
@@ -954,14 +1001,51 @@ function initKmkCalculator(): void {
     const diffDays =
       dueMs !== null && payMs !== null ? Math.max(0, Math.round((payMs - dueMs) / 86400000)) : 0;
     const dailyRatePct = monthlyRate / 30;
-    const rawPenalty = principal * (monthlyRate / 100 / 30) * diffDays;
+    const dailyAmount = principal * (monthlyRate / 100 / 30);
+    const rawPenalty = dailyAmount * diffDays;
     const penalty = Math.round(rawPenalty * 100) / 100;
     const total = Math.round((principal + penalty) * 100) / 100;
+    const pctIncrease = principal > 0 ? (penalty / principal) * 100 : 0;
+
+    syncAmountPresets(principal);
 
     if (outDays) outDays.textContent = `${trIntFormatter.format(diffDays)} gün`;
     if (outDailyRate) outDailyRate.textContent = `%${trRateFormatter.format(dailyRatePct)}`;
+    if (outDailyAmount) outDailyAmount.textContent = `₺${trDecimalFormatter.format(dailyAmount)} / gün`;
+    if (outPrincipal) outPrincipal.textContent = `₺${trDecimalFormatter.format(principal)}`;
     if (outPenalty) outPenalty.textContent = `₺${trDecimalFormatter.format(penalty)}`;
     if (outTotal) outTotal.textContent = `₺${trDecimalFormatter.format(total)}`;
+    if (outPctIncrease) {
+      outPctIncrease.textContent =
+        penalty > 0 ? `+%${trDecimalFormatter.format(pctIncrease)} gecikme` : 'Gecikme yok';
+    }
+
+    if (barPrincipal && barPenalty) {
+      if (total <= 0) {
+        barPrincipal.style.width = '100%';
+        barPenalty.style.width = '0%';
+      } else {
+        const penaltyShare = Math.min(100, Math.max(0, (penalty / total) * 100));
+        const visualPenalty = penalty > 0 ? Math.max(2, penaltyShare) : 0;
+        barPrincipal.style.width = `${(100 - visualPenalty).toFixed(2)}%`;
+        barPenalty.style.width = `${visualPenalty.toFixed(2)}%`;
+      }
+    }
+
+    // Canlı 15 / 30 / 60 / 90 günlük projeksiyon tablosunu güncelle
+    projRows.forEach((row) => {
+      const days = Number(row.dataset.kmkProjRow ?? '0');
+      if (!Number.isFinite(days) || days <= 0) return;
+      const rowRate = (monthlyRate / 30) * days;
+      const rowPenalty = Math.round(principal * (monthlyRate / 100 / 30) * days * 100) / 100;
+      const rowTotal = Math.round((principal + rowPenalty) * 100) / 100;
+      const rateEl = row.querySelector<HTMLElement>('[data-proj-rate]');
+      const penaltyEl = row.querySelector<HTMLElement>('[data-proj-penalty]');
+      const totalEl = row.querySelector<HTMLElement>('[data-proj-total]');
+      if (rateEl) rateEl.textContent = `%${trDecimalFormatter.format(rowRate)}`;
+      if (penaltyEl) penaltyEl.textContent = `₺${trDecimalFormatter.format(rowPenalty)}`;
+      if (totalEl) totalEl.textContent = `₺${trDecimalFormatter.format(rowTotal)}`;
+    });
 
     if (outFormula) {
       outFormula.textContent = `₺${trDecimalFormatter.format(principal)} × (%${trRateFormatter.format(monthlyRate)} / 30) × ${diffDays} gün = ₺${trDecimalFormatter.format(penalty)}`;
@@ -991,6 +1075,36 @@ function initKmkCalculator(): void {
   [amountInput, dueDateInput, payDateInput, rateInput].forEach((input) => {
     input?.addEventListener('input', recalculate);
     input?.addEventListener('change', recalculate);
+  });
+
+  amountPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.kmkPresetAmount;
+      if (amountInput && val) {
+        amountInput.value = val;
+        recalculate();
+      }
+    });
+  });
+
+  addDayBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const addDays = Number(btn.dataset.kmkAddDays ?? '0');
+      if (!dueDateInput || !payDateInput || !Number.isFinite(addDays) || addDays <= 0) return;
+      const baseMs = parseIsoDateUtc(dueDateInput.value) ?? Date.UTC(2026, 10, 1, 12, 0, 0);
+      payDateInput.value = formatIsoDateUtc(baseMs + addDays * 86400000);
+      recalculate();
+    });
+  });
+
+  setTodayBtn?.addEventListener('click', () => {
+    if (!payDateInput) return;
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    payDateInput.value = `${y}-${m}-${day}`;
+    recalculate();
   });
 
   resetRateBtn?.addEventListener('click', () => {
@@ -1285,10 +1399,12 @@ function initContactBuilder(): void {
   const orgInput = document.getElementById('contact-org') as HTMLInputElement | null;
   const buildingsInput = document.getElementById('contact-buildings') as HTMLInputElement | null;
   const unitsInput = document.getElementById('contact-units') as HTMLInputElement | null;
-  const topicSelect = document.getElementById('contact-topic') as HTMLSelectElement | null;
+  const topicField = document.getElementById('contact-topic') as HTMLInputElement | HTMLSelectElement | null;
+  const topicBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-contact-topic-btn]'));
   const notesInput = document.getElementById('contact-notes') as HTMLTextAreaElement | null;
 
   const previewEl = document.getElementById('contact-preview') as HTMLPreElement | null;
+  const subjectPreviewEl = root.querySelector<HTMLElement>('[data-contact-subject-preview]');
   const mailtoBtn = document.getElementById('contact-mailto') as HTMLAnchorElement | null;
   const copyBtn = document.getElementById('contact-copy-btn') as HTMLButtonElement | null;
   const copyEmailBtn = document.getElementById('contact-copy-email') as HTMLButtonElement | null;
@@ -1298,7 +1414,7 @@ function initContactBuilder(): void {
     const org = orgInput?.value.trim() || '[Site / Yönetim Şirketi Adı]';
     const buildings = buildingsInput?.value.trim() || '1';
     const units = unitsInput?.value.trim() || '50';
-    const topic = topicSelect?.value || 'Kurumsal Demo & Teklif Talebi';
+    const topic = topicField?.value || 'Kurumsal Demo & Teklif Talebi';
     const notes = notesInput?.value.trim() || 'Belirtilmedi';
 
     const subject = `[AgyProp] ${topic} — ${org}`;
@@ -1321,6 +1437,9 @@ function initContactBuilder(): void {
 
   function updateComposer(): void {
     const { subject, body } = buildMessage();
+    if (subjectPreviewEl) {
+      subjectPreviewEl.textContent = subject;
+    }
     if (previewEl) {
       previewEl.textContent = `Konu: ${subject}\n\n${body}`;
     }
@@ -1329,7 +1448,23 @@ function initContactBuilder(): void {
     }
   }
 
-  [nameInput, orgInput, buildingsInput, unitsInput, topicSelect, notesInput].forEach((field) => {
+  topicBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.contactTopicBtn;
+      if (!value) return;
+      if (topicField) topicField.value = value;
+      topicBtns.forEach((other) => {
+        const isActive = other === btn;
+        other.setAttribute('aria-pressed', String(isActive));
+        other.classList.toggle('capsule-active', isActive);
+        other.classList.toggle('btn-soft', !isActive);
+        other.classList.toggle('font-medium', !isActive);
+      });
+      updateComposer();
+    });
+  });
+
+  [nameInput, orgInput, buildingsInput, unitsInput, topicField, notesInput].forEach((field) => {
     field?.addEventListener('input', updateComposer);
     field?.addEventListener('change', updateComposer);
   });
@@ -1338,13 +1473,13 @@ function initContactBuilder(): void {
     const { subject, body } = buildMessage();
     const fullText = `Alıcı: ${SITE.company.email}\nKonu: ${subject}\n\n${body}`;
     void copyTextWithFallback(fullText).then((ok) => {
-      if (ok) flashButtonLabel(copyBtn, 'Talep Metni Kopyalandı ✓');
+      if (ok) flashButtonLabel(copyBtn, 'Taslak Kopyalandı ✓');
     });
   });
 
   copyEmailBtn?.addEventListener('click', () => {
     void copyTextWithFallback(SITE.company.email).then((ok) => {
-      if (ok) flashButtonLabel(copyEmailBtn, 'E-posta Kopyalandı ✓');
+      if (ok) flashButtonLabel(copyEmailBtn, 'Kopyalandı ✓');
     });
   });
 
@@ -1354,6 +1489,7 @@ function initContactBuilder(): void {
 export function initInteractiveFeatures(): void {
   initScrollReveal();
   initNavbarScrollSpy();
+  initUtilityButtons();
   initProductShowcase();
   initProductLightbox();
   initTabGroup('[data-role-tab]', '[data-role-panel]', 'roleTab', 'rolePanel');
