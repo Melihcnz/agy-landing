@@ -23,7 +23,7 @@ export const SITE = {
   seo: {
     defaultTitle: 'AgyProp — Apartman ve Site Yönetim Yazılımı',
     defaultDescription:
-      'Apartman ve site yöneticileri için otomatik FIFO aidat takibi, tek tıkla A5 PDF makbuz, KVKK maskeli pano icmali, sakin dekont onayı ve şifreli bulut arşivi. 14 gün ücretsiz deneyin.',
+      'Apartman ve site yöneticileri için banka ekstresi eşleştirme, çoklu kasa & FIFO aidat takibi, pay ölçer, 3 teklifli ihale, KMK icra dosyası, ziyaretçi-kargo, KVKK maskeli pano icmali ve Android/iOS uygulaması. 14 gün ücretsiz deneyin.',
     ogImage: '/og-image.png',
     ogImageAlt: 'AgyProp — Apartman ve Site Yönetim Yazılımı',
   },

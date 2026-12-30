@@ -28,28 +28,28 @@ const pillars = [
     code: '02',
     badge: '6698 KVKK',
     icon: 'lock',
-    title: 'Şifreli TCKN & Maskeli Pano İcmali',
+    title: 'Şifreli TCKN & 3 Modlu KVKK Pano İcmali',
     description:
-      'Hassas kimlik alanları (TCKN) veritabanında şifrelenerek saklanır. Bina girişindeki duyuru panosuna asılan borç-alacak listeleri, sakin ad-soyadları otomatik maskelenmiş ("A*** Y*****") KVKK uyumlu PDF formatında üretilir.',
-    spec: 'Alan düzeyi TCKN şifreleme · Otomatik KVKK maskeli PDF',
+      '11 haneli TCKN algoritma doğrulamasıyla kontrol edilir ve veritabanında şifrelenerek saklanır. Bina panosu icmalleri 3 farklı modda (Maskeli Ad "A*** Y*****", Yalnızca Daire, Açık) üretilir; eski ve yeni kiracı borçları birbirine karıştırılmadan ayrıştırılır.',
+    spec: 'TCKN algoritma & şifreleme · 3 modlu KVKK pano icmali',
   },
   {
     code: '03',
     badge: 'Audit Log',
     icon: 'clock',
-    title: 'Değiştirilemez Denetim Kayıtları',
+    title: 'Değiştirilemez Denetim Kayıtları & Rol Ayrımı',
     description:
-      'Bina ve şirket kapsamındaki her aidat tahakkuku, FIFO tahsilatı, dekont onayı, iptal veya tutar güncellemesi kullanıcı, rol ve zaman damgasıyla kalıcı denetim günlüğüne işlenir. Denetçiler kayıt değiştirmeden tüm geçmişi inceler.',
-    spec: 'Zaman damgalı salt okunur tarihçe · Bağımsız denetçi rolü',
+      'Her aidat tahakkuku, banka ekstresi aktarımı, FIFO tahsilatı, dekont onayı, iptal veya tutar güncellemesi kullanıcı, rol ve zaman damgasıyla kalıcı denetim günlüğüne işlenir. Görevli (STAFF) rolü finansal kasa ve borç ekranlarını kesinlikle göremez.',
+    spec: 'Zaman damgalı salt okunur tarihçe · Katı finansal rol ayrımı',
   },
   {
     code: '04',
     badge: 'Mod-97 & R2',
     icon: 'fileCheck',
-    title: 'TR IBAN Mod-97 & Magic-Byte Dosya Güvenliği',
+    title: 'TR IBAN Mod-97, Magic-Byte & Turnstile',
     description:
-      'Bina banka hesaplarında Türkiye IBAN uzunluğu ve Mod-97 sağlama doğrulaması yapılır. Yüklenen dekont, fatura ve karar defteri dosyaları yalnızca uzantısına göre değil, gerçek ikili dosya imzasına göre denetlenerek Cloudflare R2 arşivine alınır.',
-    spec: 'Gerçek ikili imza kontrolü · Erişim kontrollü şifreli depolama',
+      'Bina banka hesaplarında Türkiye IBAN Mod-97 doğrulaması, kayıt ekranlarında Cloudflare Turnstile bot koruması uygulanır. 12 belge kategorisinde yüklenen PDF/fotoğraflar gerçek ikili imzasına (Magic-Byte) göre denetlenip Cloudflare R2’ye alınır.',
+    spec: 'Cloudflare Turnstile & R2 · Sıfır bağımlılıklı güvenli .xlsx motoru',
   },
   {
     code: '05',
@@ -79,28 +79,28 @@ const maskedPreviewRows = [
 
 const technicalSpecs = [
   {
-    area: 'Aktarım & Web Güvenliği',
-    detail: 'Uçtan uca TLS/HTTPS şifreleme, HSTS, X-Frame-Options DENY ve sıkı İçerik Güvenlik Politikası (CSP).',
+    area: 'Aktarım & Bot Koruması',
+    detail: 'Uçtan uca TLS/HTTPS, HSTS, sıkı İçerik Güvenlik Politikası (CSP) ve self-service kayıtta Cloudflare Turnstile bot koruması.',
     status: 'Aktif',
   },
   {
     area: 'Belge & Dekont Arşivi',
-    detail: 'Magic-Byte ikili imza doğrulamalı, erişim kontrollü Cloudflare R2 şifreli nesne depolama altyapısı.',
+    detail: '12 belge kategorisinde Magic-Byte imza doğrulamalı, otomatik 1920px fotoğraf sıkıştırmalı Cloudflare R2 şifreli depolama.',
     status: 'Doğrulanmış',
   },
   {
     area: 'Erişim & Yetkilendirme',
-    detail: 'Şirket/bina kapsamlı rol bazlı erişim (Yönetici, Ekip Üyesi, Görevli, Salt Okunur Denetçi, Sakin).',
+    detail: 'Şirket/bina kapsamlı 4 katmanlı RBAC: Üst Yönetici, Bina Yöneticisi, Bina Görevlisi (finansal veriler gizli) ve Daire Sakini.',
     status: 'RBAC',
   },
   {
-    area: 'Finansal Bütünlük',
-    detail: 'TR IBAN Mod-97 sağlama kontrolü, kuruş bazlı FIFO mahsup ve değiştirilemez zaman damgalı denetim günlüğü.',
+    area: 'Finansal & Dosya Bütünlüğü',
+    detail: 'TR IBAN Mod-97, 11 haneli TCKN doğrulaması, sıfır bağımlılıklı .xlsx/.csv ayrıştırıcı, FIFO mahsup ve değiştirilemez audit log.',
     status: 'Denetlenebilir',
   },
   {
     area: 'Yasal Uyum & Dışa Aktarım',
-    detail: '6698 sayılı KVKK maskeli icmal, 634 sayılı KMK m.20 uyumu ve tek tıkla CSV / Excel / PDF dışa aktarım.',
+    detail: '6698 KVKK 3 modlu pano icmali, 634 KMK m.20 uyumu, 10 resmi yazdırılabilir belge ve tek tıkla CSV / Excel dışa aktarım.',
     status: 'Uyumlu',
   },
 ] as const;

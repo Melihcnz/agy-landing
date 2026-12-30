@@ -1,10 +1,55 @@
 ---
 /**
- * 6 kartlık aydınlık cam/beyaz modül ızgarası (saf CSS + inline SVG).
- * Hero'daki 8 modül ikonu ve "Tüm özelliklere göz at →" bağlantısının hedefi (#moduller).
+ * 6 kartlık aydınlık cam/beyaz modül ızgarası + tam platform modül haritası.
+ * agy-frontend canlı modülleriyle birebir uyumlu (30+ ekran, 10 resmi PDF belge, 10 WhatsApp şablonu).
  */
 const cardBaseClass =
   'bento-card glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--text-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]';
+
+const ecosystemGroups = [
+  {
+    kicker: 'FİNANS & KMK MUHASEBE',
+    title: 'Uçtan Uca Gelir, Gider & Yasal Takip',
+    items: [
+      'Banka Ekstresi (.xlsx / .csv) Otomatik Daire Eşleştirme',
+      'Çoklu Kasa (Aidat, Demirbaş Fonu, Nakit) & Kasalar Arası Virman',
+      'Otomatik Aylık Aidat & Gider Kuralları + FIFO Mahsup',
+      'İşletme Projesi (Yıllık Bütçe Planı vs. Gerçekleşen)',
+      'Sayaç & Pay Ölçer Okuma (Isınma, Sıcak/Soğuk Su, Elektrik)',
+      'KMK m.20 Gecikme Simülatörü, İhtar Defteri & İcra Dosyası',
+      '3 Teklifli İhale Karşılaştırma & Tedarikçi Cari Hesapları',
+      'Nakit Akışı, Borç Yaşlandırma & Çoklu Bina Portföy Özeti',
+    ],
+  },
+  {
+    kicker: 'SİTE OPERASYONU & İLETİŞİM',
+    title: 'Günlük Saha, Danışma ve Sakin Deneyimi',
+    items: [
+      '6 Haneli Ziyaretçi Giriş Kodu & Danışma Kargo/Kurye Takibi',
+      'Sosyal Tesis Rezervasyonu (Spor, Toplantı, Misafir Otoparkı)',
+      'Taşınma & Tadilat İzinleri + Resmi Borcu Yoktur Belgesi',
+      'Araç & Otopark Yönetimi (TR Plaka, Kumanda & Hızlı "/" Arama)',
+      'Genel Kurul & Yönetim Kurulu Karar Defteri (Görünürlük Kontrollü)',
+      'Daire Başı 1 Oy Kurallı Fotoğraflı Online Anket & Ön Oylama',
+      'Periyodik Bakım & Sigorta Takvimi (Asansör, DASK, Yangın, Jeneratör)',
+      'Demirbaş & Zimmet Envanteri, Görevli Kontrol Listesi & Arıza Talepleri',
+    ],
+  },
+  {
+    kicker: 'BELGELER & WHATSAPP OTOMASYONU',
+    title: '10 Yazdırılabilir Belge & 10 WhatsApp Şablonu',
+    items: [
+      'Numaralı A5 PDF Tahsilat Makbuzu & Cari Ekstre / Bilanço',
+      '3 Modlu KVKK Pano İcmali (Maskeli Ad, Yalnızca Daire, Açık)',
+      'Yazdırılabilir KMK Hukuk/İcra Dosyası & 3 Teklifli İhale Tutanağı',
+      'Yazdırılabilir İşletme Projesi & Pay Ölçer Dağıtım Çizelgesi',
+      'Resmi Borcu Yoktur Yazısı, Taşınma İzni & Demirbaş Zimmet Tutanağı',
+      'Tek Tıkla WhatsApp: Borç Özeti, IBAN, Makbuz & KMK İhtar Mesajı',
+      'Tek Tıkla WhatsApp: Otopark Uyarısı, Ziyaretçi Kodu & Kargo Bildirimi',
+      'Cloudflare R2 Şifreli Belge Arşivi (12 Kategori · Otomatik Foto Sıkıştırma)',
+    ],
+  },
+] as const;
 ---
 
 <section id="moduller" class="py-20 sm:py-28 scroll-mt-24">
@@ -12,31 +57,31 @@ const cardBaseClass =
     <div class="max-w-3xl" data-reveal>
       <p class="editorial-kicker">Platform Modülleri</p>
       <h2 class="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.035em] leading-[1.08] text-[var(--text-primary)]">
-        Finans, analiz, ihale ve mobil operasyon tek mimaride.
+        Finans, KMK icra, saha operasyonu ve mobil tek mimaride.
       </h2>
       <p class="mt-4 text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-        Nakit akışı grafiklerinden çoklu kasa ve 3 teklifli ihaleye, otomatik FIFO mahsubundan Android &amp; iOS uygulamasına kadar güncel tüm modüller.
+        Banka ekstresi eşleştirmeden pay ölçer ve işletme projesine, 3 teklifli ihaleden 6 haneli ziyaretçi koduna kadar 30’dan fazla gerçek modül tek platformda.
       </p>
     </div>
 
     <!-- 6 Kartlık Aydınlık Cam Bento Izgarası -->
     <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- 1. Analiz & Nakit Akışı Grafikleri -->
+      <!-- 1. Banka Ekstresi Otomatik Eşleştirme & Nakit Akışı -->
       <article class={cardBaseClass} tabindex="0" data-reveal>
         <div>
-          <span class="mono-num text-[11px] text-[var(--text-muted)]">01 / ANALİZ</span>
+          <span class="mono-num text-[11px] text-[var(--text-muted)]">01 / EKSTRE &amp; ANALİZ</span>
           <h3 class="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            Nakit Akışı &amp; Borç Yaşlandırma
+            Banka Ekstresi &amp; Nakit Akışı
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Tahsilat trendlerini, 30/60/90 günlük borç yaşlandırmasını ve tedarikçi bazlı gider dağılımını tek bakışta izleyin.
+            Türk bankalarının Excel/CSV ekstrelerini yükleyin; gönderen ve açıklamadan daireleri otomatik eşleştirip FIFO tahsilat olarak işleyin, nakit akışını grafikle izleyin.
           </p>
         </div>
 
         <div class="bento-stage rounded-2xl p-4 min-h-[188px] flex flex-col justify-between">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="font-medium text-[var(--text-primary)]">Tahsilat İvmesi</span>
-            <span class="mono-num font-semibold text-[var(--text-primary)]">%94,2</span>
+            <span class="font-medium text-[var(--text-primary)]">Ekstre Eşleştirme</span>
+            <span class="mono-num font-semibold text-[var(--text-primary)]">Yüksek Güven · %96</span>
           </div>
           <div class="grid grid-cols-6 gap-2 items-end h-24 pt-2">
             <div class="bento-bar-col origin-bottom rounded-t-sm bg-[var(--border-strong)] h-[52%]"></div>
@@ -48,20 +93,20 @@ const cardBaseClass =
           </div>
           <div class="flex items-center justify-between border-t border-[var(--border-hairline)] pt-2.5 mono-num text-[10px] text-[var(--text-muted)]">
             <span>Net Kasa: +₺44.350</span>
-            <span>Geciken: 3 daire</span>
+            <span>Otomatik FIFO ✓</span>
           </div>
         </div>
       </article>
 
-      <!-- 2. Çoklu Kasa & Otomatik FIFO Mahsup -->
+      <!-- 2. Çoklu Kasa, Virman, Otomatik Kurallar & FIFO -->
       <article class={cardBaseClass} tabindex="0" data-reveal data-reveal-delay="1">
         <div>
-          <span class="mono-num text-[11px] text-[var(--text-muted)]">02 / FİNANS</span>
+          <span class="mono-num text-[11px] text-[var(--text-muted)]">02 / KASA &amp; OTOMASYON</span>
           <h3 class="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            Çoklu Kasa &amp; Otomatik FIFO
+            Çoklu Kasa, Kurallar &amp; FIFO
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Banka, nakit ve demirbaş fonunu ayrı tutun; gelen kısmi veya toplu ödemeler en eski borçtan kuruşu kuruşuna kapansın.
+            Aidat bankası, demirbaş fonu ve nakit kasasını virmanla yönetin; aylık otomatik aidat/gider kuralları çalışsın, kısmi ödemeler en eski borçtan kapansın.
           </p>
         </div>
 
@@ -87,7 +132,7 @@ const cardBaseClass =
             <div class="bento-fifo-side bento-fifo-right rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2.5 py-2.5">
               <p class="text-[11px] font-semibold text-[var(--text-primary)]">Aralık</p>
               <span class="mt-1 inline-block rounded-full bg-[var(--bg-track)] px-1.5 py-0.5 text-[9.5px] font-medium text-[var(--text-muted)]">
-                Açık
+                Kural Hazır
               </span>
               <p class="mt-2.5 mono-num text-[11px] text-[var(--text-secondary)]">₺1.575</p>
             </div>
@@ -95,15 +140,15 @@ const cardBaseClass =
         </div>
       </article>
 
-      <!-- 3. 3 Teklifli İhale & Tedarikçi Yönetimi -->
+      <!-- 3. 3 Teklifli İhale, İşletme Projesi & Pay Ölçer -->
       <article class={cardBaseClass} tabindex="0" data-reveal data-reveal-delay="2">
         <div>
-          <span class="mono-num text-[11px] text-[var(--text-muted)]">03 / İHALE</span>
+          <span class="mono-num text-[11px] text-[var(--text-muted)]">03 / İHALE, BÜTÇE &amp; SAYAÇ</span>
           <h3 class="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            3 Teklifli İhale &amp; Tedarikçi
+            3 Teklifli İhale, Bütçe &amp; Sayaç
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Onarım ve bakım alımlarında 3 tedarikçi teklifini yan yana karşılaştırın, yönetim kurulu kararıyla şeffaf biçimde arşivleyin.
+            Onarımlarda 3 tedarikçi teklifini karşılaştırıp A4 tutanak alın; yıllık işletme projesi hazırlayın, ısınma/su/elektrik pay ölçer endekslerini dairelere bölün.
           </p>
         </div>
 
@@ -111,7 +156,7 @@ const cardBaseClass =
           <div class="bento-lift-row flex items-center justify-between gap-2 rounded-xl border border-[var(--text-primary)] bg-[var(--bg-elevated)] px-3 py-2">
             <div class="min-w-0">
               <p class="font-semibold text-[var(--text-primary)] truncate">Anadolu İzolasyon</p>
-              <p class="text-[10px] text-[var(--text-muted)]">Onaylı teklif · 5 yıl garanti</p>
+              <p class="text-[10px] text-[var(--text-muted)]">Onaylı teklif · A4 Tutanak</p>
             </div>
             <span class="mono-num font-semibold text-[var(--text-primary)] shrink-0">₺42.800</span>
           </div>
@@ -122,64 +167,64 @@ const cardBaseClass =
           </div>
 
           <div class="bento-lift-row flex items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-3 py-2">
-            <span class="text-[var(--text-secondary)] truncate">Kuzey Yapı Onarım</span>
-            <span class="mono-num text-[var(--text-muted)] shrink-0">₺51.200</span>
+            <span class="text-[var(--text-secondary)] truncate">Isı Pay Ölçer · 48 Daire</span>
+            <span class="mono-num text-[var(--text-primary)] font-medium shrink-0">Dağıtıldı ✓</span>
           </div>
         </div>
       </article>
 
-      <!-- 4. Dekont Onayı, A5 PDF Makbuz & KVKK Maskeli Raporlama -->
+      <!-- 4. KMK İcra Takibi, 10 Resmi PDF Belge & KVKK İcmali -->
       <article class={cardBaseClass} tabindex="0" data-reveal>
         <div>
-          <span class="mono-num text-[11px] text-[var(--text-muted)]">04 / KMK &amp; KVKK</span>
+          <span class="mono-num text-[11px] text-[var(--text-muted)]">04 / KMK İCRA &amp; BELGELER</span>
           <h3 class="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            A5 PDF Makbuz &amp; KVKK İcmali
+            İcra Takibi, A5 Makbuz &amp; KVKK
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Sakin dekontunu tek tıkla onaylayıp numaralı A5 makbuz gönderin; apartman panosu için ad-soyad maskeli icmal alın.
+            KMK m.20 gecikme tazminatı ve ihtar defterini yönetin; A5 makbuz, 3 modlu KVKK maskeli icmal, Borcu Yoktur yazısı ve icra dosyasını tek tıkla yazdırın.
           </p>
         </div>
 
         <div class="bento-stage rounded-2xl p-3.5 min-h-[188px] flex flex-col justify-center">
           <div class="grid grid-cols-12 gap-2.5 items-center">
             <div class="bento-slip col-span-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-3 space-y-1">
-              <p class="mono-num text-[10px] uppercase text-[var(--text-muted)]">Dekont</p>
-              <p class="mono-num text-xs font-semibold text-[var(--text-primary)]">₺3.150</p>
-              <p class="text-[10px] text-[var(--text-secondary)]">D-12 · A*** Y***</p>
+              <p class="mono-num text-[10px] uppercase text-[var(--text-muted)]">İhtar / İcra</p>
+              <p class="mono-num text-xs font-semibold text-[var(--text-primary)]">KMK m.20</p>
+              <p class="text-[10px] text-[var(--text-secondary)]">Hukuk Dosyası</p>
             </div>
             <div class="bento-receipt col-span-7 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3 space-y-2">
               <div class="flex items-center justify-between text-[10px]">
-                <span class="font-semibold text-[var(--text-primary)]">A5 Makbuz</span>
-                <span class="mono-num text-[var(--text-muted)]">MKB-0418</span>
+                <span class="font-semibold text-[var(--text-primary)]">A5 Makbuz · İcmal</span>
+                <span class="mono-num text-[var(--text-muted)]">10 PDF</span>
               </div>
               <div class="space-y-1">
                 <div class="h-1.5 w-3/4 rounded-full bg-[var(--border-hairline)]"></div>
                 <div class="h-1.5 w-1/2 rounded-full bg-[var(--border-hairline)]"></div>
               </div>
-              <span class="inline-flex items-center gap-1 rounded-full bg-[var(--cta-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--cta-text)]">
-                KVKK Maskeli · PDF
+              <span class="inline-flex items-center gap-1 rounded-full bg-[var(--cta-bg)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--cta-text)] whitespace-nowrap">
+                KVKK · A5 PDF
               </span>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 5. Çoklu Bina Portföyü & 15 Dk Excel Geçişi -->
+      <!-- 5. Site Operasyonu: Ziyaretçi Kodu, Kargo, Tesis & Kararlar -->
       <article class={cardBaseClass} tabindex="0" data-reveal data-reveal-delay="1">
         <div>
-          <span class="mono-num text-[11px] text-[var(--text-muted)]">05 / PORTFÖY</span>
+          <span class="mono-num text-[11px] text-[var(--text-muted)]">05 / SİTE OPERASYONU</span>
           <h3 class="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            Çoklu Bina &amp; Excel’den Geçiş
+            Ziyaretçi, Kargo, Tesis &amp; Anket
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Tüm apartmanları izole kasa ve IBAN ile tek ekrandan yönetin; mevcut Excel tablolarınızı 15 dakikada aktarın.
+            6 haneli ziyaretçi giriş kodu ve kargo takibi, sosyal tesis rezervasyonu, taşınma/tadilat izinleri, karar defteri ve daire başı 1 oy kurallı fotoğraflı anketler.
           </p>
         </div>
 
         <div class="bento-stage rounded-2xl p-4 min-h-[188px] flex flex-col justify-center">
           <div class="flex flex-col items-center w-full">
             <div class="bento-tree-hub inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)]">
-              <span>Yönetim Ofisi</span>
+              <span>Site Operasyon Merkezi</span>
             </div>
 
             <svg
@@ -200,33 +245,33 @@ const cardBaseClass =
             <div class="grid grid-cols-3 gap-2 w-full">
               <div class="bento-tree-node bento-tree-node-1 relative rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-2 text-center">
                 <span class="bento-tree-dot bento-tree-dot-1 pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full"></span>
-                <p class="text-[11px] font-semibold text-[var(--text-primary)]">A Blok</p>
-                <p class="mono-num text-[10px] text-[var(--text-muted)]">24 daire</p>
+                <p class="text-[11px] font-semibold text-[var(--text-primary)]">Kapı &amp; Kargo</p>
+                <p class="mono-num text-[10px] text-[var(--text-muted)]">Kod: 482910</p>
               </div>
               <div class="bento-tree-node bento-tree-node-2 relative rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-2 text-center">
                 <span class="bento-tree-dot bento-tree-dot-2 pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full"></span>
-                <p class="text-[11px] font-semibold text-[var(--text-primary)]">B Blok</p>
-                <p class="mono-num text-[10px] text-[var(--text-muted)]">32 daire</p>
+                <p class="text-[11px] font-semibold text-[var(--text-primary)]">Tesis &amp; İzin</p>
+                <p class="mono-num text-[10px] text-[var(--text-muted)]">Slot Onaylı</p>
               </div>
               <div class="bento-tree-node bento-tree-node-3 relative rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-elevated)] px-2 py-2 text-center">
                 <span class="bento-tree-dot bento-tree-dot-3 pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 h-2 w-2 rounded-full"></span>
-                <p class="text-[11px] font-semibold text-[var(--text-primary)]">C Blok</p>
-                <p class="mono-num text-[10px] text-[var(--text-muted)]">28 daire</p>
+                <p class="text-[11px] font-semibold text-[var(--text-primary)]">Anket &amp; Karar</p>
+                <p class="mono-num text-[10px] text-[var(--text-muted)] whitespace-nowrap">1 Daire · 1 Oy</p>
               </div>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- 6. Android & iOS Native Mobil Uygulama -->
+      <!-- 6. 10 Hazır WhatsApp Mesajı & Android / iOS Senkronu -->
       <article class={cardBaseClass} tabindex="0" data-reveal data-reveal-delay="2">
         <div>
-          <span class="mono-num text-[11px] text-[var(--text-muted)]">06 / MOBİL</span>
+          <span class="mono-num text-[11px] text-[var(--text-muted)]">06 / WHATSAPP &amp; MOBİL</span>
           <h3 class="mt-2 text-lg font-medium tracking-[-0.02em] text-[var(--text-primary)]">
-            Android &amp; iOS Native Deneyim
+            Tek Tıkla WhatsApp &amp; Mobil
           </h3>
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-            Yöneticiler sahadan dekont onaylar, sakinler mobil uygulamadan borç ve makbuzlarını anlık bildirimle takip eder.
+            Borç özeti, IBAN, makbuz, otopark uyarısı, kargo ve ziyaretçi kodunu tek tıkla WhatsApp’tan paylaşın; Android ve iOS uygulamasıyla sahada kesintisiz çalışın.
           </p>
         </div>
 
@@ -236,13 +281,13 @@ const cardBaseClass =
               <div class="flex items-center gap-1">
                 <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
                 <span class="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)]"></span>
-                <span class="mono-num ml-auto text-[9px] text-[var(--text-muted)]">WEB</span>
+                <span class="mono-num ml-auto text-[9px] text-[var(--text-muted)]">10 ŞABLON</span>
               </div>
-              <p class="mono-num text-sm font-semibold text-[var(--text-primary)]">₺142.800</p>
+              <p class="text-xs font-semibold text-[var(--text-primary)]">WhatsApp Paylaşımı</p>
               <div class="h-1.5 w-full rounded-full bg-[var(--border-hairline)] overflow-hidden">
                 <div class="h-full w-[94%] rounded-full bg-[var(--text-primary)]"></div>
               </div>
-              <p class="text-[10px] text-[var(--text-muted)]">Anlık bulut senkronu</p>
+              <p class="text-[10px] text-[var(--text-muted)]">Borç · Makbuz · Kargo · Plaka</p>
             </div>
 
             <div class="bento-device-shift col-span-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-2.5 space-y-1.5 shadow-sm">
@@ -256,6 +301,52 @@ const cardBaseClass =
           </div>
         </div>
       </article>
+    </div>
+
+    <!-- Tam Modül Ekosistemi Haritası (agy-frontend ile %100 birebir kapsam) -->
+    <div class="mt-8 glass-card rounded-3xl p-6 sm:p-8 lg:p-10" data-reveal>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[var(--border-hairline)]">
+        <div>
+          <p class="editorial-kicker">Tam Modül Kapsamı · Ek Ücret Yok</p>
+          <h3 class="mt-2 text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--text-primary)]">
+            AgyProp panelinde hazır gelen tüm finans, operasyon ve belge modülleri.
+          </h3>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <span class="mono-num rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)]">
+            30+ Ekran
+          </span>
+          <span class="mono-num rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)]">
+            10 Resmi PDF Belge
+          </span>
+          <span class="mono-num rounded-full bg-[var(--warm-pill-bg)] px-3 py-1 text-[11px] font-semibold text-[var(--text-primary)]">
+            10 WhatsApp Şablonu
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8">
+        {
+          ecosystemGroups.map((group) => (
+            <div>
+              <p class="editorial-kicker">{group.kicker}</p>
+              <h4 class="mt-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                {group.title}
+              </h4>
+              <ul class="mt-4 space-y-2.5">
+                {group.items.map((item) => (
+                  <li class="flex items-start gap-2.5 text-xs sm:text-[13px] text-[var(--text-secondary)] leading-snug">
+                    <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-primary)]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
